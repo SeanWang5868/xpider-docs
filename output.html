@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output files &mdash; xpider 0.6.0.dev3</title>
+  <title>Output files &mdash; xpider 0.6.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/documentation_options.js?v=a40b6b46"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -113,31 +113,35 @@
 <td><p>all</p></td>
 <td><p>One row per contact, for spreadsheets</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restraints.json</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpider.log</span></code></p></td>
+<td><p>all</p></td>
+<td><p>The screen output, warnings of XPID and gemmi, and the traceback of any error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restraints.json</span></code></p></td>
 <td><p>restrain, refine</p></td>
 <td><p>The external restraints</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restraints.yaml</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restraints.yaml</span></code></p></td>
 <td><p>restrain, refine</p></td>
 <td><p>Servalcat input that loads <code class="docutils literal notranslate"><span class="pre">restraints.json</span></code> (<code class="docutils literal notranslate"><span class="pre">servalcat</span> <span class="pre">refine_xtal_norefmac</span> <span class="pre">...</span> <span class="pre">--config</span> <span class="pre">restraints.yaml</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_H.cif</span></code></p></td>
-<td><p>all</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_H.cif</span></code></p></td>
+<td><p>restrain, refine</p></td>
 <td><p>The model with every hydrogen atom; OH, SH and NH3+ hydrogens and Asn/Gln/His flips from the polar network</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conformer_networks.json</span></code></p></td>
-<td><p>all</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conformer_networks.json</span></code></p></td>
+<td><p>restrain, refine</p></td>
 <td><p>Polar-network choices per alternative conformation, when the model has any</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">candidates.json</span></code>, <code class="docutils literal notranslate"><span class="pre">light.json</span></code></p></td>
-<td><p>all</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">candidates.json</span></code>, <code class="docutils literal notranslate"><span class="pre">light.json</span></code></p></td>
+<td><p>restrain, refine</p></td>
 <td><p>Intermediate results of the search and of the light model</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code></p></td>
 <td><p>refine</p></td>
 <td><p>Servalcat runs with the restraints, and without them (<code class="docutils literal notranslate"><span class="pre">--control</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--conformers</span></code> with data</p></td>
 <td><p>Omit maps and alternative models</p></td>
 </tr>
@@ -213,13 +217,16 @@ quantities below and compared with the restraint dictionary interval for its don
 </tr>
 </tbody>
 </table>
-<p><code class="docutils literal notranslate"><span class="pre">detect</span></code> reports only detected contacts, so only <code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">too_close</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">detect</span></code> reports only detected contacts, so only <code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">too_close</span></code> and
+<code class="docutils literal notranslate"><span class="pre">unrestrainable</span></code>. Its hydrogen atoms come from the monomer library, while <code class="docutils literal notranslate"><span class="pre">restrain</span></code> uses the hydrogen
+positions chosen by the polar network, so the category of an OH or SH donor can differ between the two.</p>
 <p><code class="docutils literal notranslate"><span class="pre">level</span></code> is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.</p>
 </section>
 <section id="probability-p">
 <h2>Probability P<a class="headerlink" href="#probability-p" title="Link to this heading"></a></h2>
-<p><em>P</em> is the probability that the interaction exists. <code class="docutils literal notranslate"><span class="pre">p_source</span></code> records where it came from:</p>
+<p><em>P</em> is the probability that the interaction exists. <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code> always give it; <code class="docutils literal notranslate"><span class="pre">detect</span></code> gives
+it only with <code class="docutils literal notranslate"><span class="pre">--light</span></code>. <code class="docutils literal notranslate"><span class="pre">p_source</span></code> records where it came from:</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 25.0%" />

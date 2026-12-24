@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.6.0.dev3</title>
+  <title>Commands &mdash; xpider 0.6.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/documentation_options.js?v=a40b6b46"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -55,6 +55,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#xpider-restrain">xpider restrain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xpider-refine">xpider refine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#options-common-to-detect-restrain-and-refine">Options common to detect, restrain and refine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#screen-output-and-log">Screen output and log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 </ul>
 </li>
@@ -106,20 +107,28 @@ model, Servalcat and chapi. See <a class="reference internal" href="installation
 </section>
 <section id="xpider-detect">
 <h2>xpider detect<a class="headerlink" href="#xpider-detect" title="Link to this heading"></a></h2>
-<p>Lists the XH-π interactions that XPID detects in the model at its standard thresholds, with the probability
-<em>P</em> that each exists and its category (<code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> or <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, see <a class="reference internal" href="output.html"><span class="doc">Output files</span></a>).
-No restraints are written.</p>
+<p>Lists the XH-π interactions that XPID detects in the model at its standard thresholds and compares each one
+with the restraint dictionary (<code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> or <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, see <a class="reference internal" href="output.html"><span class="doc">Output files</span></a>). Hydrogen atoms
+come from the monomer library; rotatable OH, SH and NH3+ hydrogens take the library’s default torsion. Each
+alternative conformation is detected separately. No restraints are written.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>detect<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>detect/
+xpider<span class="w"> </span>detect<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>detect/<span class="w"> </span>--light<span class="w"> </span>--jobs<span class="w"> </span><span class="m">8</span>
 </pre></div>
 </div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--light</span></code></dt><dd><p>Also estimate the probability <em>P</em> that each interaction exists, with the light model. This runs 200 XPID
+detections on perturbed copies of the model, so it takes much longer; <code class="docutils literal notranslate"><span class="pre">--jobs</span></code> runs them in parallel.</p>
+</dd>
+</dl>
 </section>
 <section id="xpider-restrain">
 <h2>xpider restrain<a class="headerlink" href="#xpider-restrain" title="Link to this heading"></a></h2>
-<p>Runs <code class="docutils literal notranslate"><span class="pre">detect</span></code>, then:</p>
+<p>Runs the detection, then:</p>
 <ul class="simple">
+<li><p>estimates <em>P</em> for each donor atom with the light model;</p></li>
 <li><p>finds near misses: donor atoms that XPID detects only with relaxed thresholds (<code class="docutils literal notranslate"><span class="pre">potential</span></code>);</p></li>
 <li><p>places the hydrogen atoms of OH, SH and NH3+ groups and the flips of Asn, Gln and His by a search over the
-polar network;</p></li>
+polar network (<code class="docutils literal notranslate"><span class="pre">detect</span></code> uses the library’s default positions instead);</p></li>
 <li><p>compares each contact with the restraint dictionary and assigns a category;</p></li>
 <li><p>writes restraints for <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">potential</span></code> contacts, weighted by <em>P</em>.</p></li>
 </ul>
@@ -173,11 +182,35 @@ stops without one. Repeat for several ligands.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code></dt><dd><p>JSON file that changes settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;weights&quot;:</span> <span class="pre">&quot;W2&quot;}</span></code>. Unknown keys stop the run. Every output
 records the full settings and a digest of them.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the conformer search (default 1).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
+cores). The results do not depend on the number of processes.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Log progress.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Also print the warnings of XPID and gemmi, and the full traceback of an error. Without <code class="docutils literal notranslate"><span class="pre">-v</span></code> they are
+written only to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
 </dd>
 </dl>
+</section>
+<section id="screen-output-and-log">
+<h2>Screen output and log<a class="headerlink" href="#screen-output-and-log" title="Link to this heading"></a></h2>
+<p>Each command prints one line per step, with its result and time, and a summary at the end. The same lines,
+the warnings of XPID and gemmi (for example hydrogen atoms that could not be placed on a glycan), and the
+traceback of any error go to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.6.1.dev0: XH-pi interaction detection, evaluation and refinement
+Command: xpider detect 3lzr/3lzr.cif -o detect/
+Started 2026-12-24 17:33 on ysbltest
+
+Reading the model ................................. 2 conformers                            0.0 s
+  2540 atoms, 2 chains, 44 aromatic residues, 2.73 A
+Hydrogens from the monomer library ................ 2400 H                                  0.1 s
+XPID detection and dictionary comparison .......... 54 XH-pi                                0.6 s
+
+54 XH-pi detected: 31 good, 17 poor geometry, 6 too close
+Wrote report.md, xpider.json, sites.csv in detect/
+Finished in 0.8 s
+</pre></div>
+</div>
+<p>On an error xpider prints one line, <code class="docutils literal notranslate"><span class="pre">xpider:</span> <span class="pre">error:</span> <span class="pre">...</span></code>, points to the log, and exits with status 2. A failed
+refinement run exits with status 1.</p>
 </section>
 <section id="settings">
 <h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>

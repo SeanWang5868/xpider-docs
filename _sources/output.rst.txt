@@ -17,6 +17,9 @@ Output files
    * - ``sites.csv``
      - all
      - One row per contact, for spreadsheets
+   * - ``xpider.log``
+     - all
+     - The screen output, warnings of XPID and gemmi, and the traceback of any error
    * - ``restraints.json``
      - restrain, refine
      - The external restraints
@@ -24,13 +27,13 @@ Output files
      - restrain, refine
      - Servalcat input that loads ``restraints.json`` (``servalcat refine_xtal_norefmac ... --config restraints.yaml``)
    * - ``model_H.cif``
-     - all
+     - restrain, refine
      - The model with every hydrogen atom; OH, SH and NH3+ hydrogens and Asn/Gln/His flips from the polar network
    * - ``conformer_networks.json``
-     - all
+     - restrain, refine
      - Polar-network choices per alternative conformation, when the model has any
    * - ``candidates.json``, ``light.json``
-     - all
+     - restrain, refine
      - Intermediate results of the search and of the light model
    * - ``refine_xhpi/``, ``refine_control/``
      - refine
@@ -88,7 +91,9 @@ quantities below and compared with the restraint dictionary interval for its don
      - Atoms missing, or a donor class or ring type that the dictionary does not cover
      - no
 
-``detect`` reports only detected contacts, so only ``good``, ``poor_geometry`` and ``too_close``.
+``detect`` reports only detected contacts, so only ``good``, ``poor_geometry``, ``too_close`` and
+``unrestrainable``. Its hydrogen atoms come from the monomer library, while ``restrain`` uses the hydrogen
+positions chosen by the polar network, so the category of an OH or SH donor can differ between the two.
 
 ``level`` is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.
@@ -97,7 +102,8 @@ quantities below and compared with the restraint dictionary interval for its don
 Probability P
 -------------
 
-*P* is the probability that the interaction exists. ``p_source`` records where it came from:
+*P* is the probability that the interaction exists. ``restrain`` and ``refine`` always give it; ``detect`` gives
+it only with ``--light``. ``p_source`` records where it came from:
 
 .. list-table::
    :header-rows: 1

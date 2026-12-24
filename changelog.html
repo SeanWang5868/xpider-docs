@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog &mdash; xpider 0.6.0.dev3</title>
+  <title>Changelog &mdash; xpider 0.6.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/documentation_options.js?v=a40b6b46"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -55,7 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#in-development">0.6.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#in-development">0.6.1 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">0.6.0 (in development)</a></li>
 </ul>
 </li>
 </ul>
@@ -86,7 +87,21 @@
   <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading"></a></h1>
 <section id="in-development">
-<h2>0.6.0 (in development)<a class="headerlink" href="#in-development" title="Link to this heading"></a></h2>
+<h2>0.6.1 (in development)<a class="headerlink" href="#in-development" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">detect</span></code> runs only the XPID detection, with hydrogens from the monomer library, and the comparison with
+the dictionary. It no longer runs the near-miss search, the polar network or the light model; 5FJJ (30,000
+atoms) takes 8 s instead of more than 20 min. <code class="docutils literal notranslate"><span class="pre">--light</span></code> adds <em>P</em>.</p></li>
+<li><p>The 200 perturbed detections of the light model run in parallel with <code class="docutils literal notranslate"><span class="pre">--jobs</span></code> (default 4); the result does
+not depend on the number of processes.</p></li>
+<li><p>Each command prints its steps with results and times, and writes <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code>. Warnings of XPID and gemmi
+go to the log (<code class="docutils literal notranslate"><span class="pre">-v</span></code> also prints them). Errors are reported in one line with exit status 2.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">refine</span></code> reports failed Servalcat runs and exits with status 1. Paths of data and ligand files may be
+relative.</p></li>
+</ul>
+</section>
+<section id="id1">
+<h2>0.6.0 (in development)<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>First release as xpider. Earlier versions were developed under the name xhpi-rescue.</p>
 <ul class="simple">
 <li><p>Commands <code class="docutils literal notranslate"><span class="pre">check</span></code>, <code class="docutils literal notranslate"><span class="pre">detect</span></code>, <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code>.</p></li>

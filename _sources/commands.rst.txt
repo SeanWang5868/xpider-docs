@@ -22,23 +22,30 @@ model, Servalcat and chapi. See :doc:`installation`.
 xpider detect
 -------------
 
-Lists the XH-π interactions that XPID detects in the model at its standard thresholds, with the probability
-*P* that each exists and its category (``good``, ``poor_geometry`` or ``too_close``, see :doc:`output`).
-No restraints are written.
+Lists the XH-π interactions that XPID detects in the model at its standard thresholds and compares each one
+with the restraint dictionary (``good``, ``poor_geometry`` or ``too_close``, see :doc:`output`). Hydrogen atoms
+come from the monomer library; rotatable OH, SH and NH3+ hydrogens take the library's default torsion. Each
+alternative conformation is detected separately. No restraints are written.
 
 .. code-block:: sh
 
    xpider detect model.cif -o detect/
+   xpider detect model.cif -o detect/ --light --jobs 8
+
+``--light``
+   Also estimate the probability *P* that each interaction exists, with the light model. This runs 200 XPID
+   detections on perturbed copies of the model, so it takes much longer; ``--jobs`` runs them in parallel.
 
 
 xpider restrain
 ---------------
 
-Runs ``detect``, then:
+Runs the detection, then:
 
+- estimates *P* for each donor atom with the light model;
 - finds near misses: donor atoms that XPID detects only with relaxed thresholds (``potential``);
 - places the hydrogen atoms of OH, SH and NH3+ groups and the flips of Asn, Gln and His by a search over the
-  polar network;
+  polar network (``detect`` uses the library's default positions instead);
 - compares each contact with the restraint dictionary and assigns a category;
 - writes restraints for ``too_close``, ``poor_geometry`` and ``potential`` contacts, weighted by *P*.
 
@@ -96,9 +103,37 @@ Options common to detect, restrain and refine
    JSON file that changes settings, for example ``{"weights": "W2"}``. Unknown keys stop the run. Every output
    records the full settings and a digest of them.
 ``--jobs N``
-   Processes for the conformer search (default 1).
+   Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
+   cores). The results do not depend on the number of processes.
 ``-v``
-   Log progress.
+   Also print the warnings of XPID and gemmi, and the full traceback of an error. Without ``-v`` they are
+   written only to ``xpider.log`` in the output directory.
+
+
+Screen output and log
+---------------------
+
+Each command prints one line per step, with its result and time, and a summary at the end. The same lines,
+the warnings of XPID and gemmi (for example hydrogen atoms that could not be placed on a glycan), and the
+traceback of any error go to ``xpider.log`` in the output directory.
+
+.. code-block:: text
+
+   xpider 0.6.1.dev0: XH-pi interaction detection, evaluation and refinement
+   Command: xpider detect 3lzr/3lzr.cif -o detect/
+   Started 2026-12-24 17:33 on ysbltest
+
+   Reading the model ................................. 2 conformers                            0.0 s
+     2540 atoms, 2 chains, 44 aromatic residues, 2.73 A
+   Hydrogens from the monomer library ................ 2400 H                                  0.1 s
+   XPID detection and dictionary comparison .......... 54 XH-pi                                0.6 s
+
+   54 XH-pi detected: 31 good, 17 poor geometry, 6 too close
+   Wrote report.md, xpider.json, sites.csv in detect/
+   Finished in 0.8 s
+
+On an error xpider prints one line, ``xpider: error: ...``, points to the log, and exits with status 2. A failed
+refinement run exits with status 1.
 
 
 Settings

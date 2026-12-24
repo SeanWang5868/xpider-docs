@@ -10,6 +10,9 @@ SH and NH3+ groups use the hydrogen position of the library's default torsion, s
 the polar-network search. Only atoms with occupancy of at least 0.9 are used; each alternative conformation is
 copied to occupancy 1 and detected on its own.
 
+``detect`` stops here: it measures each detected contact on the model with library hydrogens and compares it
+with the restraint dictionary. ``restrain`` and ``refine`` continue as below.
+
 Contacts that XPID does not detect at the standard thresholds are searched again with relaxed thresholds, up to
 +0.3 Å in distance and +10° in angle. These are the ``potential`` contacts.
 
@@ -33,6 +36,10 @@ For detected contacts on X-ray models, *P* comes from the light model: a gradien
 geometry, the stability of the detection under 200 coordinate perturbations scaled by the DPI, B-factors,
 occupancy, resolution and Rfree. It was trained on contacts in lower-resolution structures, each labelled by
 whether the interaction is present in a higher-resolution structure of the same protein.
+
+The 200 perturbed detections take most of the time of ``restrain``. They are independent of each other, and
+``--jobs`` runs them in parallel; the perturbations are drawn in the same order, so the result does not depend
+on the number of processes.
 
 For contacts found only with relaxed thresholds, the light model's output is recalibrated on these contacts.
 When the light model cannot run, a logistic model on the geometry, threshold level and resolution is used.

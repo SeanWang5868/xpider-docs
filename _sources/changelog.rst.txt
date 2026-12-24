@@ -1,6 +1,19 @@
 Changelog
 =========
 
+0.6.1 (in development)
+----------------------
+
+- ``detect`` runs only the XPID detection, with hydrogens from the monomer library, and the comparison with
+  the dictionary. It no longer runs the near-miss search, the polar network or the light model; 5FJJ (30,000
+  atoms) takes 8 s instead of more than 20 min. ``--light`` adds *P*.
+- The 200 perturbed detections of the light model run in parallel with ``--jobs`` (default 4); the result does
+  not depend on the number of processes.
+- Each command prints its steps with results and times, and writes ``xpider.log``. Warnings of XPID and gemmi
+  go to the log (``-v`` also prints them). Errors are reported in one line with exit status 2.
+- ``refine`` reports failed Servalcat runs and exits with status 1. Paths of data and ligand files may be
+  relative.
+
 0.6.0 (in development)
 ----------------------
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Method &mdash; xpider 0.6.0.dev3</title>
+  <title>Method &mdash; xpider 0.6.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/documentation_options.js?v=a40b6b46"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -99,6 +99,8 @@ For methyl groups, whose hydrogens can rotate freely, XPID searches the cone of 
 SH and NH3+ groups use the hydrogen position of the library’s default torsion, so detection does not depend on
 the polar-network search. Only atoms with occupancy of at least 0.9 are used; each alternative conformation is
 copied to occupancy 1 and detected on its own.</p>
+<p><code class="docutils literal notranslate"><span class="pre">detect</span></code> stops here: it measures each detected contact on the model with library hydrogens and compares it
+with the restraint dictionary. <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code> continue as below.</p>
 <p>Contacts that XPID does not detect at the standard thresholds are searched again with relaxed thresholds, up to
 +0.3 Å in distance and +10° in angle. These are the <code class="docutils literal notranslate"><span class="pre">potential</span></code> contacts.</p>
 </section>
@@ -117,6 +119,9 @@ pooled with related classes.</p>
 geometry, the stability of the detection under 200 coordinate perturbations scaled by the DPI, B-factors,
 occupancy, resolution and Rfree. It was trained on contacts in lower-resolution structures, each labelled by
 whether the interaction is present in a higher-resolution structure of the same protein.</p>
+<p>The 200 perturbed detections take most of the time of <code class="docutils literal notranslate"><span class="pre">restrain</span></code>. They are independent of each other, and
+<code class="docutils literal notranslate"><span class="pre">--jobs</span></code> runs them in parallel; the perturbations are drawn in the same order, so the result does not depend
+on the number of processes.</p>
 <p>For contacts found only with relaxed thresholds, the light model’s output is recalibrated on these contacts.
 When the light model cannot run, a logistic model on the geometry, threshold level and resolution is used.</p>
 <p>The parameter files record the training data and their sha256 is written into every output.</p>
