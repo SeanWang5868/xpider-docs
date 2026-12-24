@@ -104,7 +104,8 @@ Options common to detect, restrain and refine
    records the full settings and a digest of them.
 ``--jobs N``
    Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
-   cores). The results do not depend on the number of processes.
+   cores). The results do not depend on the number of processes. For models of more than about 10,000 atoms a
+   larger number, such as ``--jobs 8``, shortens the run if the computer has the cores.
 ``-v``
    Also print the information messages of XPID and gemmi, repeated warnings, and the full traceback of an
    error. Without ``-v`` they are written only to ``xpider.log`` in the output directory.
@@ -120,7 +121,7 @@ and the traceback of any error.
 
 .. code-block:: text
 
-   xpider 0.6.2.dev0: XH-pi interaction detection, evaluation and refinement
+   xpider 0.6.4.dev0: XH-pi interaction detection, evaluation and refinement
    Command: xpider detect 3lzr/3lzr.cif -o detect/
    Started 2026-12-24 17:33 on workstation
 

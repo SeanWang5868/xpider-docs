@@ -1,8 +1,28 @@
 Changelog
 =========
 
-0.6.2 (in development)
+0.6.4 (in development)
 ----------------------
+
+- Contacts with a ring that has alternative conformations are now restrained. ``restrain``, ``refine`` and ``detect`` reported
+  them as ``unrestrainable`` (atoms not found), because the ring atoms of all conformations were counted together.
+  The ring is now taken from the atoms of the contact's own conformation and the atoms they share; a conformation
+  with missing ring atoms is still ``unrestrainable``.
+- After refinement, contacts of alternative conformations are measured and detected in their own conformation, and
+  each has its own entry in ``xpider.json`` (altloc label at the end of its name). Before, the first conformation was
+  measured for all of them.
+
+0.6.3
+-----
+
+- The polar-network search is about six times faster on large models: distance searches look only at nearby
+  atoms, rings and groups. For alternative conformations only the groups that depend on them are searched
+  again, instead of the whole network. The results are unchanged.
+- ``restrain`` and ``refine`` no longer stop when the report lists a suspect side chain with missing atoms, which
+  has no rotamer percentile.
+
+0.6.2
+-----
 
 - Warnings, including those of XPID and gemmi, are printed under the step that raised them, one line each;
   repeated warnings are printed once and counted. Warnings of the light model's worker processes are left out.

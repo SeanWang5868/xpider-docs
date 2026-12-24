@@ -96,9 +96,10 @@ Alternative conformations
 -------------------------
 
 Each alternative conformation is detected, measured and restrained on its own, and the restraints carry its
-altloc label. Restraints never connect atoms of different conformations. A conformation whose atoms in a residue
-all have occupancy 0 is treated as absent. The conformer search does not move residues with alternative
-conformations.
+altloc label. Restraints never connect atoms of different conformations. When only one of the two residues has
+alternative conformations, its atoms carry the label and the other residue is restrained to each conformation
+that makes the contact. A conformation whose atoms in a residue all have occupancy 0 is treated as absent. The
+conformer search does not move residues with alternative conformations.
 
 
 Conformer search

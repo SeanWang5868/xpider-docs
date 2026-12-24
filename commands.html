@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.6.2.dev0</title>
+  <title>Commands &mdash; xpider 0.6.4.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=debdd0a9"></script>
+      <script src="_static/documentation_options.js?v=2bd0a777"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -183,7 +183,8 @@ stops without one. Repeat for several ligands.</p>
 records the full settings and a digest of them.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
-cores). The results do not depend on the number of processes.</p>
+cores). The results do not depend on the number of processes. For models of more than about 10,000 atoms a
+larger number, such as <code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">8</span></code>, shortens the run if the computer has the cores.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Also print the information messages of XPID and gemmi, repeated warnings, and the full traceback of an
 error. Without <code class="docutils literal notranslate"><span class="pre">-v</span></code> they are written only to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
@@ -196,7 +197,7 @@ error. Without <code class="docutils literal notranslate"><span class="pre">-v</
 those of XPID and gemmi, are printed under the step that raised them, one line each; a warning with the same
 text is printed only once. <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory holds the same lines, every warning in full,
 and the traceback of any error.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.6.2.dev0: XH-pi interaction detection, evaluation and refinement
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.6.4.dev0: XH-pi interaction detection, evaluation and refinement
 Command: xpider detect 3lzr/3lzr.cif -o detect/
 Started 2026-12-24 17:33 on workstation
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Method &mdash; xpider 0.6.2.dev0</title>
+  <title>Method &mdash; xpider 0.6.4.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=debdd0a9"></script>
+      <script src="_static/documentation_options.js?v=2bd0a777"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -167,9 +167,10 @@ conformations exist only in the xpider branch of Servalcat.</p>
 <section id="alternative-conformations">
 <h2>Alternative conformations<a class="headerlink" href="#alternative-conformations" title="Link to this heading"></a></h2>
 <p>Each alternative conformation is detected, measured and restrained on its own, and the restraints carry its
-altloc label. Restraints never connect atoms of different conformations. A conformation whose atoms in a residue
-all have occupancy 0 is treated as absent. The conformer search does not move residues with alternative
-conformations.</p>
+altloc label. Restraints never connect atoms of different conformations. When only one of the two residues has
+alternative conformations, its atoms carry the label and the other residue is restrained to each conformation
+that makes the contact. A conformation whose atoms in a residue all have occupancy 0 is treated as absent. The
+conformer search does not move residues with alternative conformations.</p>
 </section>
 <section id="conformer-search">
 <h2>Conformer search<a class="headerlink" href="#conformer-search" title="Link to this heading"></a></h2>
