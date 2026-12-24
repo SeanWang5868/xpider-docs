@@ -121,7 +121,7 @@ traceback of any error go to ``xpider.log`` in the output directory.
 
    xpider 0.6.1.dev0: XH-pi interaction detection, evaluation and refinement
    Command: xpider detect 3lzr/3lzr.cif -o detect/
-   Started 2026-12-24 17:33 on ysbltest
+   Started 2026-12-24 17:33 on workstation
 
    Reading the model ................................. 2 conformers                            0.0 s
      2540 atoms, 2 chains, 44 aromatic residues, 2.73 A
