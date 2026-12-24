@@ -18,6 +18,18 @@ higher-resolution structure of the same protein.
 Reading the categories
 ----------------------
 
+The categories compare each contact with the restraint dictionary entry for its donor class and ring type, for
+example methyl above a Phe ring or aliphatic C-H above a Tyr ring (61 entries; see :doc:`method`). There is no
+single cut-off: each entry has its own interval for each quantity, from the 5th to the 95th percentile of the
+same contacts in structures at 1.6 Å or better. ``d``, ``dH`` and ``h`` have a lower and an upper bound,
+``rho`` and ``theta`` only an upper bound, ``psi`` and the distances to the ring atoms only a lower bound. For
+methyl above Phe, for example, ``d`` must lie between 3.54 and 4.39 Å, ``theta`` below 42.7° and ``psi`` above
+120.3°.
+
+By construction about 5% of well-determined contacts fall outside each one-sided bound, and six quantities are
+checked, so many correct contacts are ``poor_geometry`` by a small margin. The size of the excess, shown in the
+report, matters more than the category.
+
 ``too_close``
    The donor is closer to the ring than in 95% of the same contacts in high-resolution structures, or closer
    to a ring atom than allowed. A large deviation often points to a local error, such as a misplaced side

@@ -1,8 +1,16 @@
 Changelog
 =========
 
-0.6.1 (in development)
+0.6.2 (in development)
 ----------------------
+
+- Warnings, including those of XPID and gemmi, are printed under the step that raised them, one line each;
+  repeated warnings are printed once and counted. Warnings of the light model's worker processes are left out.
+  Errors leave their traceback in ``xpider.log`` only.
+- Handbook: the dictionary intervals per donor class and ring type, and how to read the categories.
+
+0.6.1
+-----
 
 - ``detect`` runs only the XPID detection, with hydrogens from the monomer library, and the comparison with
   the dictionary. It no longer runs the near-miss search, the polar network or the light model; 5FJJ (30,000

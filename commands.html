@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.6.1.dev0</title>
+  <title>Commands &mdash; xpider 0.6.2.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a40b6b46"></script>
+      <script src="_static/documentation_options.js?v=debdd0a9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -185,17 +185,18 @@ records the full settings and a digest of them.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
 cores). The results do not depend on the number of processes.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Also print the warnings of XPID and gemmi, and the full traceback of an error. Without <code class="docutils literal notranslate"><span class="pre">-v</span></code> they are
-written only to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Also print the information messages of XPID and gemmi, repeated warnings, and the full traceback of an
+error. Without <code class="docutils literal notranslate"><span class="pre">-v</span></code> they are written only to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
 </dd>
 </dl>
 </section>
 <section id="screen-output-and-log">
 <h2>Screen output and log<a class="headerlink" href="#screen-output-and-log" title="Link to this heading"></a></h2>
-<p>Each command prints one line per step, with its result and time, and a summary at the end. The same lines,
-the warnings of XPID and gemmi (for example hydrogen atoms that could not be placed on a glycan), and the
-traceback of any error go to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.6.1.dev0: XH-pi interaction detection, evaluation and refinement
+<p>Each command prints one line per step, with its result and time, and a summary at the end. Warnings, including
+those of XPID and gemmi, are printed under the step that raised them, one line each; a warning with the same
+text is printed only once. <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory holds the same lines, every warning in full,
+and the traceback of any error.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.6.2.dev0: XH-pi interaction detection, evaluation and refinement
 Command: xpider detect 3lzr/3lzr.cif -o detect/
 Started 2026-12-24 17:33 on workstation
 
@@ -209,6 +210,25 @@ Wrote report.md, xpider.json, sites.csv in detect/
 Finished in 0.8 s
 </pre></div>
 </div>
+<p>A larger model, PDB entry 5FJJ, whose glycan NAG V/2 cannot get all its hydrogen atoms:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Reading the model ................................. 2 conformers                            0.2 s
+  29832 atoms, 35 chains, 404 aromatic residues, 1.95 A
+Hydrogens from the monomer library ................ 26484 H                                 1.1 s
+XPID detection and dictionary comparison ..........
+  Warning: Skipping H preparation for model 0 V/NAG 2 (atom O4): Placing of hydrogen bonded to V/NAG 2/O4
+  failed: tetrahedral configuration with four co-planar atoms.
+  Warning: Removed 4 explicit connection(s) to quarantined residue V/NAG 2 from the H-preparation working copy.
+  Warning: Bad explicit link detected in model 0; retrying without explicit connections.
+                                                    501 XH-pi                               5.9 s
+
+501 XH-pi detected: 291 good, 141 poor geometry, 69 too close
+Wrote report.md, xpider.json, sites.csv in detect/
+6 warnings, 3 repeated ones not shown again; all in detect/xpider.log
+Finished in 7.4 s
+</pre></div>
+</div>
+<p>The repeated warnings come from the second conformation. The warnings of the light model’s perturbed
+detections repeat those of the detection and are not shown.</p>
 <p>On an error xpider prints one line, <code class="docutils literal notranslate"><span class="pre">xpider:</span> <span class="pre">error:</span> <span class="pre">...</span></code>, points to the log, and exits with status 2. A failed
 refinement run exits with status 1.</p>
 </section>

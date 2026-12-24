@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interpreting the results &mdash; xpider 0.6.1.dev0</title>
+  <title>Interpreting the results &mdash; xpider 0.6.2.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a40b6b46"></script>
+      <script src="_static/documentation_options.js?v=debdd0a9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -102,6 +102,16 @@ higher-resolution structure of the same protein.</p>
 </section>
 <section id="reading-the-categories">
 <h2>Reading the categories<a class="headerlink" href="#reading-the-categories" title="Link to this heading"></a></h2>
+<p>The categories compare each contact with the restraint dictionary entry for its donor class and ring type, for
+example methyl above a Phe ring or aliphatic C-H above a Tyr ring (61 entries; see <a class="reference internal" href="method.html"><span class="doc">Method</span></a>). There is no
+single cut-off: each entry has its own interval for each quantity, from the 5th to the 95th percentile of the
+same contacts in structures at 1.6 Å or better. <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">dH</span></code> and <code class="docutils literal notranslate"><span class="pre">h</span></code> have a lower and an upper bound,
+<code class="docutils literal notranslate"><span class="pre">rho</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code> only an upper bound, <code class="docutils literal notranslate"><span class="pre">psi</span></code> and the distances to the ring atoms only a lower bound. For
+methyl above Phe, for example, <code class="docutils literal notranslate"><span class="pre">d</span></code> must lie between 3.54 and 4.39 Å, <code class="docutils literal notranslate"><span class="pre">theta</span></code> below 42.7° and <code class="docutils literal notranslate"><span class="pre">psi</span></code> above
+120.3°.</p>
+<p>By construction about 5% of well-determined contacts fall outside each one-sided bound, and six quantities are
+checked, so many correct contacts are <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> by a small margin. The size of the excess, shown in the
+report, matters more than the category.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">too_close</span></code></dt><dd><p>The donor is closer to the ring than in 95% of the same contacts in high-resolution structures, or closer
 to a ring atom than allowed. A large deviation often points to a local error, such as a misplaced side

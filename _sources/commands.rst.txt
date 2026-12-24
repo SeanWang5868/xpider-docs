@@ -106,20 +106,21 @@ Options common to detect, restrain and refine
    Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
    cores). The results do not depend on the number of processes.
 ``-v``
-   Also print the warnings of XPID and gemmi, and the full traceback of an error. Without ``-v`` they are
-   written only to ``xpider.log`` in the output directory.
+   Also print the information messages of XPID and gemmi, repeated warnings, and the full traceback of an
+   error. Without ``-v`` they are written only to ``xpider.log`` in the output directory.
 
 
 Screen output and log
 ---------------------
 
-Each command prints one line per step, with its result and time, and a summary at the end. The same lines,
-the warnings of XPID and gemmi (for example hydrogen atoms that could not be placed on a glycan), and the
-traceback of any error go to ``xpider.log`` in the output directory.
+Each command prints one line per step, with its result and time, and a summary at the end. Warnings, including
+those of XPID and gemmi, are printed under the step that raised them, one line each; a warning with the same
+text is printed only once. ``xpider.log`` in the output directory holds the same lines, every warning in full,
+and the traceback of any error.
 
 .. code-block:: text
 
-   xpider 0.6.1.dev0: XH-pi interaction detection, evaluation and refinement
+   xpider 0.6.2.dev0: XH-pi interaction detection, evaluation and refinement
    Command: xpider detect 3lzr/3lzr.cif -o detect/
    Started 2026-12-24 17:33 on workstation
 
@@ -131,6 +132,28 @@ traceback of any error go to ``xpider.log`` in the output directory.
    54 XH-pi detected: 31 good, 17 poor geometry, 6 too close
    Wrote report.md, xpider.json, sites.csv in detect/
    Finished in 0.8 s
+
+A larger model, PDB entry 5FJJ, whose glycan NAG V/2 cannot get all its hydrogen atoms:
+
+.. code-block:: text
+
+   Reading the model ................................. 2 conformers                            0.2 s
+     29832 atoms, 35 chains, 404 aromatic residues, 1.95 A
+   Hydrogens from the monomer library ................ 26484 H                                 1.1 s
+   XPID detection and dictionary comparison ..........
+     Warning: Skipping H preparation for model 0 V/NAG 2 (atom O4): Placing of hydrogen bonded to V/NAG 2/O4
+     failed: tetrahedral configuration with four co-planar atoms.
+     Warning: Removed 4 explicit connection(s) to quarantined residue V/NAG 2 from the H-preparation working copy.
+     Warning: Bad explicit link detected in model 0; retrying without explicit connections.
+                                                       501 XH-pi                               5.9 s
+
+   501 XH-pi detected: 291 good, 141 poor geometry, 69 too close
+   Wrote report.md, xpider.json, sites.csv in detect/
+   6 warnings, 3 repeated ones not shown again; all in detect/xpider.log
+   Finished in 7.4 s
+
+The repeated warnings come from the second conformation. The warnings of the light model's perturbed
+detections repeat those of the detection and are not shown.
 
 On an error xpider prints one line, ``xpider: error: ...``, points to the log, and exits with status 2. A failed
 refinement run exits with status 1.

@@ -23,8 +23,12 @@ Restraint dictionary
 The dictionary gives, for each donor class (for example aliphatic C-H, methyl, hydroxyl) and ring type, the
 interval of each quantity (``d``, ``dH``, ``h``, ``rho``, ``theta``, ``psi``) and the closest allowed distance to
 each ring atom. It was derived from 230,860 XH-π interactions detected in 4,211 crystal structures at 1.6 Å
-resolution or better. The interval is the 5th to 95th percentile. Classes with fewer than 200 observations are
-pooled with related classes.
+resolution or better. The interval is the 5th to 95th percentile. A combination of donor class and ring type
+with fewer than 200 observations uses the entry for the same donor class and ring size, and if there is none, the
+entry for the donor element and ring size. The dictionary has 61 entries: 13 donor classes (methyl, aliphatic
+C-H, aromatic C-H, backbone Cα-H, backbone N-H, amide NH2, OH and SH, Trp NE1-H, non-standard residues, and four
+by element) and the rings of Phe, Tyr, Trp (five- and six-membered) and His, plus generic five- and six-membered
+rings.
 
 
 Probability
