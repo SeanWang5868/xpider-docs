@@ -1,0 +1,335 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Output files &mdash; xpider 0.6.0.dev3</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Method" href="method.html" />
+    <link rel="prev" title="Commands" href="commands.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/xpider-color.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Output files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#contacts-and-categories">Contacts and categories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#probability-p">Probability P</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#xpider-json">xpider.json</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="method.html">Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpreting.html">Interpreting the results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xpider</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Output files</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="output-files">
+<h1>Output files<a class="headerlink" href="#output-files" title="Link to this heading"></a></h1>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 15.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Commands</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">report.md</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Counts per category and a table of the contacts, for reading</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpider.json</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Every result with the settings, their digest, the input’s sha256 and the versions used</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sites.csv</span></code></p></td>
+<td><p>all</p></td>
+<td><p>One row per contact, for spreadsheets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restraints.json</span></code></p></td>
+<td><p>restrain, refine</p></td>
+<td><p>The external restraints</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restraints.yaml</span></code></p></td>
+<td><p>restrain, refine</p></td>
+<td><p>Servalcat input that loads <code class="docutils literal notranslate"><span class="pre">restraints.json</span></code> (<code class="docutils literal notranslate"><span class="pre">servalcat</span> <span class="pre">refine_xtal_norefmac</span> <span class="pre">...</span> <span class="pre">--config</span> <span class="pre">restraints.yaml</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_H.cif</span></code></p></td>
+<td><p>all</p></td>
+<td><p>The model with every hydrogen atom; OH, SH and NH3+ hydrogens and Asn/Gln/His flips from the polar network</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conformer_networks.json</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Polar-network choices per alternative conformation, when the model has any</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">candidates.json</span></code>, <code class="docutils literal notranslate"><span class="pre">light.json</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Intermediate results of the search and of the light model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code></p></td>
+<td><p>refine</p></td>
+<td><p>Servalcat runs with the restraints, and without them (<code class="docutils literal notranslate"><span class="pre">--control</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--conformers</span></code> with data</p></td>
+<td><p>Omit maps and alternative models</p></td>
+</tr>
+</tbody>
+</table>
+<section id="contacts-and-categories">
+<h2>Contacts and categories<a class="headerlink" href="#contacts-and-categories" title="Link to this heading"></a></h2>
+<p>A contact is one donor atom and one ring, in one alternative conformation. Its geometry is measured with the
+quantities below and compared with the restraint dictionary interval for its donor class and ring type.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d</span></code></p></td>
+<td><p>Donor atom X to the ring centroid (Å)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dH</span></code></p></td>
+<td><p>Hydrogen to the ring centroid (Å)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p>Height of X above the ring plane (Å)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho</span></code></p></td>
+<td><p>Distance between the ring centroid and the projection of X onto the ring plane (Å)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">theta</span></code></p></td>
+<td><p>Angle between the ring normal and the centroid-to-X vector (degrees)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psi</span></code></p></td>
+<td><p>X-H···centroid angle (degrees)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 65.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Restrained</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">too_close</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">dH</span></code> or <code class="docutils literal notranslate"><span class="pre">h</span></code> below the dictionary interval, or X or H closer to a ring atom than allowed</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code></p></td>
+<td><p>Detected by XPID; some quantity outside the dictionary interval</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">potential</span></code></p></td>
+<td><p>Not detected at the standard thresholds; detected with relaxed thresholds (up to +0.3 Å and +10°)</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">good</span></code></p></td>
+<td><p>Detected; every quantity inside the interval</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unrestrainable</span></code></p></td>
+<td><p>Atoms missing, or a donor class or ring type that the dictionary does not cover</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">detect</span></code> reports only detected contacts, so only <code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">too_close</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">level</span></code> is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
+2 +0.2 Å and +7°, 3 +0.3 Å and +10°.</p>
+</section>
+<section id="probability-p">
+<h2>Probability P<a class="headerlink" href="#probability-p" title="Link to this heading"></a></h2>
+<p><em>P</em> is the probability that the interaction exists. <code class="docutils literal notranslate"><span class="pre">p_source</span></code> records where it came from:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">p_source</span></code></p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light</span></code></p></td>
+<td><p>The light model’s probability for the donor atom (detected contacts)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">light_platt</span></code></p></td>
+<td><p>The light model’s probability, calibrated for contacts found only with relaxed thresholds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fallback</span></code></p></td>
+<td><p>A logistic model on the XPID geometry, threshold level and resolution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detected_geometry</span></code></p></td>
+<td><p>Detected contact without a light-model probability (for example a cryo-EM model): a logistic model on the
+geometry and resolution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detected_default</span></code></p></td>
+<td><p>Detected contact without a light-model probability, when no geometry model is available: 0.877</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base_rate</span></code></p></td>
+<td><p>None of the above: 0.121, the share of near misses present at higher resolution in the training set</p></td>
+</tr>
+</tbody>
+</table>
+<p>The light model needs the diffraction precision indicator (DPI), so it runs only on X-ray models.</p>
+</section>
+<section id="xpider-json">
+<h2>xpider.json<a class="headerlink" href="#xpider-json" title="Link to this heading"></a></h2>
+<p>Top-level keys:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">schema</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;xpider/result</span> <span class="pre">1.0&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mode</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;detect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;restrain&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">metadata</span></code></dt><dd><p>Versions, settings and digest, input file and sha256, resolution, monomer library, parameter files and their
+sha256, light-model status, alternative conformations</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">summary</span></code></dt><dd><p>Number of contacts per category, number restrained</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sites</span></code></dt><dd><p>One entry per contact (below)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">suspects</span></code></dt><dd><p>Side chains with a probability of at least 0.5 that the deposited rotamer is wrong (hint only)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">network_hints</span></code></dt><dd><p>Asn/Gln/His flips preferred by the polar network (hint only, not applied)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">conformers</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>: rotamer and flip candidates</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">refine</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">refine</span></code>: Servalcat version, settings, and results of each run, and the comparison with the control</p>
+</dd>
+</dl>
+<p>Main keys of a contact:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">site</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">donor-&gt;ring:ringN</span></code>, for example <code class="docutils literal notranslate"><span class="pre">A/52-&gt;A/36:ring1</span></code> (chain/residue number)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">donor_atom</span></code>, <code class="docutils literal notranslate"><span class="pre">h_atom</span></code>, <code class="docutils literal notranslate"><span class="pre">donor_res</span></code>, <code class="docutils literal notranslate"><span class="pre">ring_res</span></code>, <code class="docutils literal notranslate"><span class="pre">ring_id</span></code></dt><dd><p>Donor atom and the hydrogen used; residue names; ring number (Trp has two rings)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">altloc</span></code>, <code class="docutils literal notranslate"><span class="pre">occupancy</span></code></dt><dd><p>Alternative conformation and its occupancy (empty when there is none)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">detected</span></code>, <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code></dt><dd><p>See above</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">p_source</span></code></dt><dd><p>See above</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sigma</span></code></dt><dd><p>σ (Å) of every restraint on this atom</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deviations</span></code></dt><dd><p>For each quantity: <code class="docutils literal notranslate"><span class="pre">value</span></code>, dictionary interval <code class="docutils literal notranslate"><span class="pre">lo</span></code> and <code class="docutils literal notranslate"><span class="pre">hi</span></code>, <code class="docutils literal notranslate"><span class="pre">excess</span></code> beyond the interval (0 inside,
+negative below <code class="docutils literal notranslate"><span class="pre">lo</span></code>), and <code class="docutils literal notranslate"><span class="pre">percentile</span></code> in the high-resolution reference set</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">restrained</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code></dt><dd><p>Whether the restraint file holds restraints for this atom, and why not</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="commands.html" class="btn btn-neutral float-left" title="Commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="method.html" class="btn btn-neutral float-right" title="Method" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sean Wang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

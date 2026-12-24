@@ -1,0 +1,99 @@
+Method
+======
+
+Detection
+---------
+
+xpider uses XPID 2.1.15 to detect XH-π interactions. Hydrogen atoms are added from the CCP4 monomer library.
+For methyl groups, whose hydrogens can rotate freely, XPID searches the cone of possible hydrogen positions. OH,
+SH and NH3+ groups use the hydrogen position of the library's default torsion, so detection does not depend on
+the polar-network search. Only atoms with occupancy of at least 0.9 are used; each alternative conformation is
+copied to occupancy 1 and detected on its own.
+
+Contacts that XPID does not detect at the standard thresholds are searched again with relaxed thresholds, up to
++0.3 Å in distance and +10° in angle. These are the ``potential`` contacts.
+
+
+Restraint dictionary
+--------------------
+
+The dictionary gives, for each donor class (for example aliphatic C-H, methyl, hydroxyl) and ring type, the
+interval of each quantity (``d``, ``dH``, ``h``, ``rho``, ``theta``, ``psi``) and the closest allowed distance to
+each ring atom. It was derived from 230,860 XH-π interactions detected in 4,211 crystal structures at 1.6 Å
+resolution or better. The interval is the 5th to 95th percentile. Classes with fewer than 200 observations are
+pooled with related classes.
+
+
+Probability
+-----------
+
+*P* is estimated for each donor atom.
+
+For detected contacts on X-ray models, *P* comes from the light model: a gradient-boosted classifier on the XPID
+geometry, the stability of the detection under 200 coordinate perturbations scaled by the DPI, B-factors,
+occupancy, resolution and Rfree. It was trained on contacts in lower-resolution structures, each labelled by
+whether the interaction is present in a higher-resolution structure of the same protein.
+
+For contacts found only with relaxed thresholds, the light model's output is recalibrated on these contacts.
+When the light model cannot run, a logistic model on the geometry, threshold level and resolution is used.
+
+The parameter files record the training data and their sha256 is written into every output.
+
+
+Polar network
+-------------
+
+The directions of OH, SH and NH3+ hydrogens, the protonation state of His and the flips of Asn, Gln and His are
+chosen together, in groups of interacting residues, by maximising a score. The score counts hydrogen bonds,
+penalises clashes, and adds a term for each XH-π interaction made by a hydroxyl hydrogen. For OH and SH hydrogens
+it also includes
+
+- an intrinsic torsion energy: threefold for Ser, Thr and Cys, twofold for Tyr (the hydrogen prefers the plane of
+  the ring);
+- a Coulomb energy with ff14SB charges and a distance-dependent dielectric (ε = 4r).
+
+On 203 neutron structures, where the hydrogen (or deuterium) positions are observed, these two terms raised the
+share of OH and SH hydrogens placed within 30° of the observed direction from 41% to 52%, measured on the half of
+the structures that was not used to choose the weights.
+
+The choices are written into ``model_H.cif``. Flips are reported as hints and are not applied.
+
+
+Restraints
+----------
+
+Each restrained contact gets
+
+- an interval restraint on the distance from X and from H to the ring centroid;
+- interval restraints on the height above the ring plane and the in-plane offset;
+- lower-bound restraints between X, H and each ring atom.
+
+The interval is the dictionary interval. Every restraint on a donor atom has the same σ, set by *P*. With the
+default weights (``W1``) σ = 0.05 Å / √P, so a contact with *P* = 1 gets σ = 0.05 Å and one with *P* = 0.25 gets
+σ = 0.1 Å. By default only the donor atom with the highest *P* is restrained for each pair of donor residue and
+ring.
+
+OH and SH hydrogens are also restrained to their hydrogen-bond acceptor from the polar network
+(H···acceptor 1.6 to 2.2 Å, σ 0.035 Å). This restraint is at least twice as strong as any XH-π restraint, so a
+hydrogen bond wins over an XH-π interaction for the same hydrogen. Their torsion is free (σ 60°).
+
+The restraint types (``cinte``, ``cplh``, ``cplr``, ``inte``, ``tors_sigma``) and the ``alt`` field for alternative
+conformations exist only in the xpider branch of Servalcat.
+
+
+Alternative conformations
+-------------------------
+
+Each alternative conformation is detected, measured and restrained on its own, and the restraints carry its
+altloc label. Restraints never connect atoms of different conformations. A conformation whose atoms in a residue
+all have occupancy 0 is treated as absent. The conformer search does not move residues with alternative
+conformations.
+
+
+Conformer search
+----------------
+
+With ``--conformers``, xpider searches rotamers and Asn/Gln/His flips that would restore an XH-π interaction,
+using Coot's headless API. Each candidate gets a prior probability. With data, the candidate and the deposited
+conformation are compared on omit maps. No candidate is applied, because on the training set the omit-map
+comparison was not reliable enough: the area under the ROC curve was 0.80 for rotamers and 0.67 for flips.

@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; xpider 0.6.0.dev3</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quick start" href="quickstart.html" />
+    <link rel="prev" title="xpider" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/xpider-color.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-the-installation">Check the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="method.html">Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpreting.html">Interpreting the results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xpider</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Python 3.11</p></li>
+<li><p>XPID 2.1.15 (XH-π detection)</p></li>
+<li><p>gemmi 0.7.5, numpy 2, scikit-learn 1.9.1, lightgbm 4.7.0, joblib, pandas (installed with xpider)</p></li>
+<li><p>CCP4, for the monomer library (<code class="docutils literal notranslate"><span class="pre">CLIBD_MON</span></code>)</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">refine</span></code>: the xpider branch of Servalcat, which adds the XH-π restraint types</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>: Coot’s headless API (chapi), as shipped with CCP4</p></li>
+</ul>
+</section>
+<section id="install">
+<h2>Install<a class="headerlink" href="#install" title="Link to this heading"></a></h2>
+<p>The xpider repository is private until publication.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>xpider<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>xpider
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"xpid @ git+https://github.com/SeanWang5868/xpid.git@v2.1.15"</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/SeanWang5868/xpider.git
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>./xpider
+</pre></div>
+</div>
+<p>Set up CCP4 in the same shell. Its setup script sets <code class="docutils literal notranslate"><span class="pre">CCP4</span></code> and <code class="docutils literal notranslate"><span class="pre">CLIBD_MON</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/path/to/ccp4/bin/ccp4.setup-sh
+</pre></div>
+</div>
+<p>For refinement, point xpider to the Servalcat executable of the xpider branch:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">XPIDER_SERVALCAT</span><span class="o">=</span>/path/to/servalcat
+</pre></div>
+</div>
+</section>
+<section id="check-the-installation">
+<h2>Check the installation<a class="headerlink" href="#check-the-installation" title="Link to this heading"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>check
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> prints one line per component. <code class="docutils literal notranslate"><span class="pre">detect</span></code> and <code class="docutils literal notranslate"><span class="pre">restrain</span></code> need XPID 2.1.15 and the monomer library;
+the exit status is 0 when both are found. Without the light model, <em>P</em> comes from geometry models. <code class="docutils literal notranslate"><span class="pre">refine</span></code>
+also needs <code class="docutils literal notranslate"><span class="pre">servalcat</span></code> (the xpider branch), and <code class="docutils literal notranslate"><span class="pre">--conformers</span></code> needs <code class="docutils literal notranslate"><span class="pre">chapi</span></code>.</p>
+</section>
+<section id="environment-variables">
+<h2>Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">CCP4</span></code></dt><dd><p>CCP4 installation. Used to find the monomer library and chapi.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">CLIBD_MON</span></code></dt><dd><p>Monomer library. Overrides the one under <code class="docutils literal notranslate"><span class="pre">$CCP4</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">XPIDER_CCP4</span></code></dt><dd><p>CCP4 installation for xpider only. Overrides <code class="docutils literal notranslate"><span class="pre">CCP4</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">XPIDER_SERVALCAT</span></code></dt><dd><p>Servalcat executable. Without it, <code class="docutils literal notranslate"><span class="pre">servalcat</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is used.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">XPIDER_SCRATCH_ROOT</span></code></dt><dd><p>Directory for temporary files of the conformer search.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="xpider" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quick start" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sean Wang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

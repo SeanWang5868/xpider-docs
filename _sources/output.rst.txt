@@ -1,0 +1,168 @@
+Output files
+============
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - File
+     - Commands
+     - Content
+   * - ``report.md``
+     - all
+     - Counts per category and a table of the contacts, for reading
+   * - ``xpider.json``
+     - all
+     - Every result with the settings, their digest, the input's sha256 and the versions used
+   * - ``sites.csv``
+     - all
+     - One row per contact, for spreadsheets
+   * - ``restraints.json``
+     - restrain, refine
+     - The external restraints
+   * - ``restraints.yaml``
+     - restrain, refine
+     - Servalcat input that loads ``restraints.json`` (``servalcat refine_xtal_norefmac ... --config restraints.yaml``)
+   * - ``model_H.cif``
+     - all
+     - The model with every hydrogen atom; OH, SH and NH3+ hydrogens and Asn/Gln/His flips from the polar network
+   * - ``conformer_networks.json``
+     - all
+     - Polar-network choices per alternative conformation, when the model has any
+   * - ``candidates.json``, ``light.json``
+     - all
+     - Intermediate results of the search and of the light model
+   * - ``refine_xhpi/``, ``refine_control/``
+     - refine
+     - Servalcat runs with the restraints, and without them (``--control``)
+   * - ``alternatives/``
+     - ``--conformers`` with data
+     - Omit maps and alternative models
+
+
+Contacts and categories
+-----------------------
+
+A contact is one donor atom and one ring, in one alternative conformation. Its geometry is measured with the
+quantities below and compared with the restraint dictionary interval for its donor class and ring type.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 85
+
+   * - Quantity
+     - Definition
+   * - ``d``
+     - Donor atom X to the ring centroid (Å)
+   * - ``dH``
+     - Hydrogen to the ring centroid (Å)
+   * - ``h``
+     - Height of X above the ring plane (Å)
+   * - ``rho``
+     - Distance between the ring centroid and the projection of X onto the ring plane (Å)
+   * - ``theta``
+     - Angle between the ring normal and the centroid-to-X vector (degrees)
+   * - ``psi``
+     - X-H···centroid angle (degrees)
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 65 15
+
+   * - Category
+     - Meaning
+     - Restrained
+   * - ``too_close``
+     - ``d``, ``dH`` or ``h`` below the dictionary interval, or X or H closer to a ring atom than allowed
+     - yes
+   * - ``poor_geometry``
+     - Detected by XPID; some quantity outside the dictionary interval
+     - yes
+   * - ``potential``
+     - Not detected at the standard thresholds; detected with relaxed thresholds (up to +0.3 Å and +10°)
+     - yes
+   * - ``good``
+     - Detected; every quantity inside the interval
+     - no
+   * - ``unrestrainable``
+     - Atoms missing, or a donor class or ring type that the dictionary does not cover
+     - no
+
+``detect`` reports only detected contacts, so only ``good``, ``poor_geometry`` and ``too_close``.
+
+``level`` is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
+2 +0.2 Å and +7°, 3 +0.3 Å and +10°.
+
+
+Probability P
+-------------
+
+*P* is the probability that the interaction exists. ``p_source`` records where it came from:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - ``p_source``
+     - Meaning
+   * - ``light``
+     - The light model's probability for the donor atom (detected contacts)
+   * - ``light_platt``
+     - The light model's probability, calibrated for contacts found only with relaxed thresholds
+   * - ``fallback``
+     - A logistic model on the XPID geometry, threshold level and resolution
+   * - ``detected_geometry``
+     - Detected contact without a light-model probability (for example a cryo-EM model): a logistic model on the
+       geometry and resolution
+   * - ``detected_default``
+     - Detected contact without a light-model probability, when no geometry model is available: 0.877
+   * - ``base_rate``
+     - None of the above: 0.121, the share of near misses present at higher resolution in the training set
+
+The light model needs the diffraction precision indicator (DPI), so it runs only on X-ray models.
+
+
+xpider.json
+-----------
+
+Top-level keys:
+
+``schema``
+   ``"xpider/result 1.0"``
+``mode``
+   ``"detect"`` or ``"restrain"``
+``metadata``
+   Versions, settings and digest, input file and sha256, resolution, monomer library, parameter files and their
+   sha256, light-model status, alternative conformations
+``summary``
+   Number of contacts per category, number restrained
+``sites``
+   One entry per contact (below)
+``suspects``
+   Side chains with a probability of at least 0.5 that the deposited rotamer is wrong (hint only)
+``network_hints``
+   Asn/Gln/His flips preferred by the polar network (hint only, not applied)
+``conformers``
+   With ``--conformers``: rotamer and flip candidates
+``refine``
+   With ``refine``: Servalcat version, settings, and results of each run, and the comparison with the control
+
+Main keys of a contact:
+
+``site``
+   ``donor->ring:ringN``, for example ``A/52->A/36:ring1`` (chain/residue number)
+``donor_atom``, ``h_atom``, ``donor_res``, ``ring_res``, ``ring_id``
+   Donor atom and the hydrogen used; residue names; ring number (Trp has two rings)
+``altloc``, ``occupancy``
+   Alternative conformation and its occupancy (empty when there is none)
+``detected``, ``level``, ``category``
+   See above
+``p``, ``p_source``
+   See above
+``sigma``
+   σ (Å) of every restraint on this atom
+``deviations``
+   For each quantity: ``value``, dictionary interval ``lo`` and ``hi``, ``excess`` beyond the interval (0 inside,
+   negative below ``lo``), and ``percentile`` in the high-resolution reference set
+``restrained``, ``reason``
+   Whether the restraint file holds restraints for this atom, and why not

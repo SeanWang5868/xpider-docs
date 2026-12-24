@@ -1,0 +1,62 @@
+Installation
+============
+
+Requirements
+------------
+
+- Python 3.11
+- XPID 2.1.15 (XH-π detection)
+- gemmi 0.7.5, numpy 2, scikit-learn 1.9.1, lightgbm 4.7.0, joblib, pandas (installed with xpider)
+- CCP4, for the monomer library (``CLIBD_MON``)
+- For ``refine``: the xpider branch of Servalcat, which adds the XH-π restraint types
+- For ``--conformers``: Coot's headless API (chapi), as shipped with CCP4
+
+Install
+-------
+
+The xpider repository is private until publication.
+
+.. code-block:: sh
+
+   conda create -n xpider python=3.11
+   conda activate xpider
+   pip install "xpid @ git+https://github.com/SeanWang5868/xpid.git@v2.1.15"
+   git clone https://github.com/SeanWang5868/xpider.git
+   pip install -e ./xpider
+
+Set up CCP4 in the same shell. Its setup script sets ``CCP4`` and ``CLIBD_MON``:
+
+.. code-block:: sh
+
+   source /path/to/ccp4/bin/ccp4.setup-sh
+
+For refinement, point xpider to the Servalcat executable of the xpider branch:
+
+.. code-block:: sh
+
+   export XPIDER_SERVALCAT=/path/to/servalcat
+
+Check the installation
+----------------------
+
+.. code-block:: sh
+
+   xpider check
+
+``check`` prints one line per component. ``detect`` and ``restrain`` need XPID 2.1.15 and the monomer library;
+the exit status is 0 when both are found. Without the light model, *P* comes from geometry models. ``refine``
+also needs ``servalcat`` (the xpider branch), and ``--conformers`` needs ``chapi``.
+
+Environment variables
+---------------------
+
+``CCP4``
+   CCP4 installation. Used to find the monomer library and chapi.
+``CLIBD_MON``
+   Monomer library. Overrides the one under ``$CCP4``.
+``XPIDER_CCP4``
+   CCP4 installation for xpider only. Overrides ``CCP4``.
+``XPIDER_SERVALCAT``
+   Servalcat executable. Without it, ``servalcat`` on ``PATH`` is used.
+``XPIDER_SCRATCH_ROOT``
+   Directory for temporary files of the conformer search.

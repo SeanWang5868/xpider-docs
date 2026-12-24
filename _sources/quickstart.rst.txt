@@ -1,0 +1,105 @@
+Quick start
+===========
+
+This example uses PDB entry 3LZR, a 2.73 Å crystal structure with two chains. The script in ``examples/``
+downloads the model and the structure factors and converts the structure factors to MTZ:
+
+.. code-block:: sh
+
+   python examples/get_example.py
+   # wrote 3lzr/3lzr.cif and 3lzr/3lzr.mtz
+
+Any other entry works the same way, for example ``python examples/get_example.py 1OM6``.
+
+
+Detect
+------
+
+.. code-block:: sh
+
+   xpider detect 3lzr/3lzr.cif -o detect/
+
+.. code-block:: text
+
+   54 XH-pi detected: 31 good, 17 poor geometry, 6 too close -> detect/report.md
+
+The run takes about 70 s, most of it for the light model. ``detect/report.md`` lists each interaction,
+starting with the ones furthest from the dictionary:
+
+.. code-block:: text
+
+   | donor        | ring            | conf | category  | P    | d (A) | theta (deg) |
+   |--------------|-----------------|------|-----------|------|-------|-------------|
+   | A/25 ILE CD1 | B/132 HIS ring1 |      | too_close | 0.93 | 3.44  | 36.9        |
+   | B/25 ILE CG2 | A/132 HIS ring1 |      | too_close | 0.87 | 3.30  | 22.8        |
+   | B/68 ILE CD1 | B/96 TYR ring1  |      | too_close | 0.87 | 3.69  | 38.5        |
+
+Ile A/25 CD1 sits 3.44 Å from the centroid of His B/132, closer than the dictionary allows, and the light model
+gives this interaction a probability of 0.93.
+
+
+Restrain
+--------
+
+.. code-block:: sh
+
+   xpider restrain 3lzr/3lzr.cif -o restrain/
+
+.. code-block:: text
+
+   99 sites: 13 too close, 17 poor geometry, 38 potential, 31 good; 62 restrained
+   -> restrain/report.md
+
+``restrain`` adds 38 near misses (``potential``) and writes restraints for 62 donor atoms. The report gives,
+for each restrained atom, the threshold level at which it was found, *P*, the σ of its restraints, and its
+largest deviations from the dictionary in length and in angle (the angle column is left out here):
+
+.. code-block:: text
+
+   | donor        | ring            | category  | level | P    | sigma (A) | length beyond    |
+   |--------------|-----------------|-----------|-------|------|-----------|------------------|
+   | A/25 ILE CD1 | B/132 HIS ring1 | too_close | 0     | 0.93 | 0.052     | d -0.04          |
+   | B/25 ILE CG2 | A/132 HIS ring1 | too_close | 0     | 0.87 | 0.054     | x_ring_min -0.22 |
+   | B/15 MET CE  | B/143 PHE ring1 | too_close | 2     | 0.30 | 0.091     | h -0.13          |
+
+``x_ring_min -0.22`` means that Ile B/25 CG2 is 0.22 Å closer to one ring atom than the dictionary's lower
+bound. The report also lists side chains whose rotamer is probably wrong and Asn/Gln/His flips preferred by the
+polar network. Neither is applied to the model.
+
+The restraints can be used in your own Servalcat run (the xpider branch):
+
+.. code-block:: sh
+
+   servalcat refine_xtal_norefmac --model restrain/model_H.cif --hklin 3lzr/3lzr.mtz -s xray \
+       --hydrogen yes --hout --config restrain/restraints.yaml -o refined
+
+
+Refine
+------
+
+.. code-block:: sh
+
+   xpider refine 3lzr/3lzr.cif 3lzr/3lzr.mtz -o refine/ --control --threads 4
+
+.. code-block:: text
+
+   99 sites: 13 too close, 17 poor geometry, 38 potential, 31 good; 62 restrained
+   -> refine/report.md
+   refined: Rfree 0.2319 (control 0.2323)
+
+With ``--control``, the report ends with a comparison of the two runs:
+
+.. code-block:: text
+
+   |                                       | control | XH-pi restraints |
+   |---------------------------------------|---------|------------------|
+   | Rfree                                 | 0.2323  | 0.2319           |
+   | bond r.m.s.d. (A)                     | 0.0125  | 0.0125           |
+   | XH-pi detected (all)                  | 44      | 46               |
+   | restrained sites detected             | 31      | 33               |
+   | severe clashes at restrained residues | 0       | 0                |
+
+The refined models are ``refine/refine_xhpi/refined.mmcif`` and ``refine/refine_control/refined.mmcif``.
+Here Rfree dropped by 0.0004. Do not expect more than this: on the training set the mean change in Rfree was
+close to zero (see :doc:`validation`). More detected XH-π interactions after refinement are expected from the
+restraints and do not show that they are right; see :doc:`interpreting`.

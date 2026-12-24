@@ -1,0 +1,12 @@
+Limitations
+===========
+
+- The diffraction data do not confirm individual XH-π restraints at 1.5 to 3 Å resolution. Do not expect
+  Rfree to improve.
+- Conformational changes (rotamers, Asn/Gln/His flips) are suggested but never applied.
+- The light model needs the DPI, so it runs only on X-ray models. Cryo-EM models get *P* from a geometry model,
+  and refinement against cryo-EM maps has not been evaluated.
+- The restraint dictionary covers the rings of Phe, Tyr, Trp and His. Contacts with other rings (ligands,
+  nucleic-acid bases) are reported as ``unrestrainable``.
+- Refinement needs the xpider branch of Servalcat, which is not part of the Servalcat release.
+- Lys NH3+ takes part in the polar-network search but is never an XH-π donor, as in XPID.

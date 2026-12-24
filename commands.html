@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commands &mdash; xpider 0.6.0.dev3</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Output files" href="output.html" />
+    <link rel="prev" title="Quick start" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/xpider-color.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#xpider-check">xpider check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#xpider-detect">xpider detect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#xpider-restrain">xpider restrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#xpider-refine">xpider refine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#options-common-to-detect-restrain-and-refine">Options common to detect, restrain and refine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="method.html">Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpreting.html">Interpreting the results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xpider</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Commands</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="commands">
+<h1>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h1>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider check
+xpider detect   MODEL -o DIR [options]
+xpider restrain MODEL [DATA] -o DIR [options]
+xpider refine   MODEL DATA -o DIR [options]
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MODEL</span></code> is an mmCIF or PDB file. <code class="docutils literal notranslate"><span class="pre">DATA</span></code> is an MTZ file with amplitudes or intensities and free-set flags.
+Hydrogen atoms in the input are removed and rebuilt.</p>
+<section id="xpider-check">
+<h2>xpider check<a class="headerlink" href="#xpider-check" title="Link to this heading"></a></h2>
+<p>Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the light
+model, Servalcat and chapi. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>.</p>
+</section>
+<section id="xpider-detect">
+<h2>xpider detect<a class="headerlink" href="#xpider-detect" title="Link to this heading"></a></h2>
+<p>Lists the XH-π interactions that XPID detects in the model at its standard thresholds, with the probability
+<em>P</em> that each exists and its category (<code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> or <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, see <a class="reference internal" href="output.html"><span class="doc">Output files</span></a>).
+No restraints are written.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>detect<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>detect/
+</pre></div>
+</div>
+</section>
+<section id="xpider-restrain">
+<h2>xpider restrain<a class="headerlink" href="#xpider-restrain" title="Link to this heading"></a></h2>
+<p>Runs <code class="docutils literal notranslate"><span class="pre">detect</span></code>, then:</p>
+<ul class="simple">
+<li><p>finds near misses: donor atoms that XPID detects only with relaxed thresholds (<code class="docutils literal notranslate"><span class="pre">potential</span></code>);</p></li>
+<li><p>places the hydrogen atoms of OH, SH and NH3+ groups and the flips of Asn, Gln and His by a search over the
+polar network;</p></li>
+<li><p>compares each contact with the restraint dictionary and assigns a category;</p></li>
+<li><p>writes restraints for <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">potential</span></code> contacts, weighted by <em>P</em>.</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>restrain<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>restrain/
+xpider<span class="w"> </span>restrain<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>restrain/<span class="w"> </span>--conformers
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">DATA</span></code> is only used with <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--conformers</span></code></dt><dd><p>Search rotamer changes and Asn/Gln/His flips that would restore an XH-π interaction. Without data the
+candidates are listed with a prior probability. With data each candidate is also judged on omit maps, and
+the best candidate of each residue group is written as an alternative model in <code class="docutils literal notranslate"><span class="pre">alternatives/</span></code>. The input
+model is never changed. Needs chapi, and with data also Servalcat.</p>
+</dd>
+</dl>
+</section>
+<section id="xpider-refine">
+<h2>xpider refine<a class="headerlink" href="#xpider-refine" title="Link to this heading"></a></h2>
+<p>Runs <code class="docutils literal notranslate"><span class="pre">restrain</span></code>, then refines the model with Servalcat using the restraints.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>refine<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>refine/
+xpider<span class="w"> </span>refine<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>refine/<span class="w"> </span>--control<span class="w"> </span>--ncycle<span class="w"> </span><span class="m">10</span>
+xpider<span class="w"> </span>refine<span class="w"> </span>model.cif<span class="w"> </span>--halfmaps<span class="w"> </span>half1.mrc<span class="w"> </span>half2.mrc<span class="w"> </span>--resolution<span class="w"> </span><span class="m">3</span>.2<span class="w"> </span>-o<span class="w"> </span>refine/
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--control</span></code></dt><dd><p>Also refine without XH-π restraints, with the same settings, and add a comparison table to the report.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--ncycle</span> <span class="pre">N</span></code></dt><dd><p>Refinement cycles (default 10).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--refine-h</span> <span class="pre">on|off</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">on</span></code> lets the X-ray data move hydrogen atoms. With the default <code class="docutils literal notranslate"><span class="pre">off</span></code>, hydrogen atoms move only under the
+geometric restraints, including the XH-π and hydrogen-bond restraints.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--ligand</span> <span class="pre">LIG.cif</span></code></dt><dd><p>Restraint dictionary of a ligand that is not in the monomer library (for example from AceDRG). Servalcat
+stops without one. Repeat for several ligands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--halfmaps</span> <span class="pre">H1</span> <span class="pre">H2</span></code>, <code class="docutils literal notranslate"><span class="pre">--map</span> <span class="pre">MAP</span></code>, <code class="docutils literal notranslate"><span class="pre">--resolution</span> <span class="pre">R</span></code></dt><dd><p>Cryo-EM data instead of an MTZ file. Refinement against cryo-EM maps has not been evaluated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--servalcat</span> <span class="pre">PATH</span></code></dt><dd><p>Servalcat executable (default <code class="docutils literal notranslate"><span class="pre">$XPIDER_SERVALCAT</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--threads</span> <span class="pre">N</span></code></dt><dd><p>OpenMP threads per Servalcat run (default 1).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--conformers</span></code></dt><dd><p>As for <code class="docutils literal notranslate"><span class="pre">restrain</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="options-common-to-detect-restrain-and-refine">
+<h2>Options common to detect, restrain and refine<a class="headerlink" href="#options-common-to-detect-restrain-and-refine" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">DIR</span></code></dt><dd><p>Output directory. Created if needed; files in it are overwritten.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code></dt><dd><p>JSON file that changes settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;weights&quot;:</span> <span class="pre">&quot;W2&quot;}</span></code>. Unknown keys stop the run. Every output
+records the full settings and a digest of them.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the conformer search (default 1).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Log progress.</p>
+</dd>
+</dl>
+</section>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>The settings that can be changed with <code class="docutils literal notranslate"><span class="pre">--config</span></code>, with their defaults:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">weights</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;W1&quot;</span></code>)</dt><dd><p>Restraint weight scheme. <code class="docutils literal notranslate"><span class="pre">W1</span></code>: σ = 0.05 Å / √P; <code class="docutils literal notranslate"><span class="pre">W2</span></code>: twice that; <code class="docutils literal notranslate"><span class="pre">WP</span></code>: σ = 0.05 Å / P, at most 0.5 Å.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">one_atom_per_pair</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code>)</dt><dd><p>Restrain only the donor atom with the highest <em>P</em> for each pair of donor residue and ring.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">refine_h</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>As <code class="docutils literal notranslate"><span class="pre">--refine-h</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">oh_torsion_weight</span></code>, <code class="docutils literal notranslate"><span class="pre">oh_elec_weight</span></code> (<code class="docutils literal notranslate"><span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</dt><dd><p>Weights of the torsion and electrostatic terms when the polar-network search chooses the direction of OH and
+SH hydrogens. <code class="docutils literal notranslate"><span class="pre">0</span></code> turns a term off.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hbond_interval</span></code>, <code class="docutils literal notranslate"><span class="pre">hbond_sigma</span></code> (<code class="docutils literal notranslate"><span class="pre">[1.6,</span> <span class="pre">2.2]</span></code>, <code class="docutils literal notranslate"><span class="pre">0.035</span></code>)</dt><dd><p>H···acceptor distance interval (Å) and σ of the hydrogen-bond restraint on OH and SH hydrogens.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">multi_conformer</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code>)</dt><dd><p>Detect and restrain every alternative conformation separately.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">light</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> does not use the light model; <em>P</em> then comes from the geometry models.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>As the options of the same name.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="Quick start" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="output.html" class="btn btn-neutral float-right" title="Output files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sean Wang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

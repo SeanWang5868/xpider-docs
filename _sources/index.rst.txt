@@ -1,0 +1,31 @@
+xpider
+======
+
+.. image:: _static/xpider-explained-color.svg
+   :alt: xpider: XH-π interaction detection, evaluation and refinement
+   :width: 600px
+
+xpider finds XH-π interactions in macromolecular models, compares their geometry with a restraint dictionary
+derived from high-resolution crystal structures, and writes external restraints for refinement with Servalcat.
+
+An XH-π interaction is a contact between a donor group X-H (C-H, N-H, O-H or S-H) and the face of an aromatic
+ring (Phe, Tyr, Trp, His). At medium and low resolution these contacts are often distorted or lost during model
+building and refinement, because the diffraction data do not define the positions of the hydrogen atoms.
+
+For every donor atom near a ring, xpider estimates the probability *P* that the interaction exists, and weights
+the restraint by *P*. The restraints act as a chemical prior. They are not checked by the data: on the training
+set they did not change Rfree.
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Contents
+
+   installation
+   quickstart
+   commands
+   output
+   method
+   interpreting
+   validation
+   limitations
+   changelog

@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick start &mdash; xpider 0.6.0.dev3</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0cb175b6"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Commands" href="commands.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/xpider-color.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#detect">Detect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#restrain">Restrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#refine">Refine</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="method.html">Method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpreting.html">Interpreting the results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xpider</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quick start</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quick-start">
+<h1>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h1>
+<p>This example uses PDB entry 3LZR, a 2.73 Å crystal structure with two chains. The script in <code class="docutils literal notranslate"><span class="pre">examples/</span></code>
+downloads the model and the structure factors and converts the structure factors to MTZ:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/get_example.py
+<span class="c1"># wrote 3lzr/3lzr.cif and 3lzr/3lzr.mtz</span>
+</pre></div>
+</div>
+<p>Any other entry works the same way, for example <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/get_example.py</span> <span class="pre">1OM6</span></code>.</p>
+<section id="detect">
+<h2>Detect<a class="headerlink" href="#detect" title="Link to this heading"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>detect<span class="w"> </span>3lzr/3lzr.cif<span class="w"> </span>-o<span class="w"> </span>detect/
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>54 XH-pi detected: 31 good, 17 poor geometry, 6 too close -&gt; detect/report.md
+</pre></div>
+</div>
+<p>The run takes about 70 s, most of it for the light model. <code class="docutils literal notranslate"><span class="pre">detect/report.md</span></code> lists each interaction,
+starting with the ones furthest from the dictionary:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>| donor        | ring            | conf | category  | P    | d (A) | theta (deg) |
+|--------------|-----------------|------|-----------|------|-------|-------------|
+| A/25 ILE CD1 | B/132 HIS ring1 |      | too_close | 0.93 | 3.44  | 36.9        |
+| B/25 ILE CG2 | A/132 HIS ring1 |      | too_close | 0.87 | 3.30  | 22.8        |
+| B/68 ILE CD1 | B/96 TYR ring1  |      | too_close | 0.87 | 3.69  | 38.5        |
+</pre></div>
+</div>
+<p>Ile A/25 CD1 sits 3.44 Å from the centroid of His B/132, closer than the dictionary allows, and the light model
+gives this interaction a probability of 0.93.</p>
+</section>
+<section id="restrain">
+<h2>Restrain<a class="headerlink" href="#restrain" title="Link to this heading"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>restrain<span class="w"> </span>3lzr/3lzr.cif<span class="w"> </span>-o<span class="w"> </span>restrain/
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>99 sites: 13 too close, 17 poor geometry, 38 potential, 31 good; 62 restrained
+-&gt; restrain/report.md
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">restrain</span></code> adds 38 near misses (<code class="docutils literal notranslate"><span class="pre">potential</span></code>) and writes restraints for 62 donor atoms. The report gives,
+for each restrained atom, the threshold level at which it was found, <em>P</em>, the σ of its restraints, and its
+largest deviations from the dictionary in length and in angle (the angle column is left out here):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>| donor        | ring            | category  | level | P    | sigma (A) | length beyond    |
+|--------------|-----------------|-----------|-------|------|-----------|------------------|
+| A/25 ILE CD1 | B/132 HIS ring1 | too_close | 0     | 0.93 | 0.052     | d -0.04          |
+| B/25 ILE CG2 | A/132 HIS ring1 | too_close | 0     | 0.87 | 0.054     | x_ring_min -0.22 |
+| B/15 MET CE  | B/143 PHE ring1 | too_close | 2     | 0.30 | 0.091     | h -0.13          |
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">x_ring_min</span> <span class="pre">-0.22</span></code> means that Ile B/25 CG2 is 0.22 Å closer to one ring atom than the dictionary’s lower
+bound. The report also lists side chains whose rotamer is probably wrong and Asn/Gln/His flips preferred by the
+polar network. Neither is applied to the model.</p>
+<p>The restraints can be used in your own Servalcat run (the xpider branch):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>servalcat<span class="w"> </span>refine_xtal_norefmac<span class="w"> </span>--model<span class="w"> </span>restrain/model_H.cif<span class="w"> </span>--hklin<span class="w"> </span>3lzr/3lzr.mtz<span class="w"> </span>-s<span class="w"> </span>xray<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hydrogen<span class="w"> </span>yes<span class="w"> </span>--hout<span class="w"> </span>--config<span class="w"> </span>restrain/restraints.yaml<span class="w"> </span>-o<span class="w"> </span>refined
+</pre></div>
+</div>
+</section>
+<section id="refine">
+<h2>Refine<a class="headerlink" href="#refine" title="Link to this heading"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>refine<span class="w"> </span>3lzr/3lzr.cif<span class="w"> </span>3lzr/3lzr.mtz<span class="w"> </span>-o<span class="w"> </span>refine/<span class="w"> </span>--control<span class="w"> </span>--threads<span class="w"> </span><span class="m">4</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>99 sites: 13 too close, 17 poor geometry, 38 potential, 31 good; 62 restrained
+-&gt; refine/report.md
+refined: Rfree 0.2319 (control 0.2323)
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">--control</span></code>, the report ends with a comparison of the two runs:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>|                                       | control | XH-pi restraints |
+|---------------------------------------|---------|------------------|
+| Rfree                                 | 0.2323  | 0.2319           |
+| bond r.m.s.d. (A)                     | 0.0125  | 0.0125           |
+| XH-pi detected (all)                  | 44      | 46               |
+| restrained sites detected             | 31      | 33               |
+| severe clashes at restrained residues | 0       | 0                |
+</pre></div>
+</div>
+<p>The refined models are <code class="docutils literal notranslate"><span class="pre">refine/refine_xhpi/refined.mmcif</span></code> and <code class="docutils literal notranslate"><span class="pre">refine/refine_control/refined.mmcif</span></code>.
+Here Rfree dropped by 0.0004. Do not expect more than this: on the training set the mean change in Rfree was
+close to zero (see <a class="reference internal" href="validation.html"><span class="doc">Validation</span></a>). More detected XH-π interactions after refinement are expected from the
+restraints and do not show that they are right; see <a class="reference internal" href="interpreting.html"><span class="doc">Interpreting the results</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="commands.html" class="btn btn-neutral float-right" title="Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sean Wang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

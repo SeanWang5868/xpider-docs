@@ -1,0 +1,49 @@
+Validation
+==========
+
+Data
+----
+
+xpider was developed on pairs of crystal structures of the same protein, one at lower and one at higher
+resolution. The pairs were split by protein family into training, development and test sets. All parameters
+and defaults were chosen on the training set. The development set is used once, to check the released
+version; the test set has not been used.
+
+
+Acceptance on the training set
+------------------------------
+
+The defaults (weights, hydrogen refinement, one atom per residue and ring) were chosen on 76 training structures:
+38 synthetic data sets, made from a known model so that the true interactions are known, and 38 real pairs.
+Each setting was refined with and without the XH-π restraints, and had to pass four rules:
+
+- false interactions added: at most half the number of true interactions recovered;
+- mean change in Rfree at most +0.001, and the upper end of its 95% confidence interval at most +0.002;
+- clashes at restrained residues at most 1.5 times the control;
+- bond r.m.s.d. at most 1.10 times the control.
+
+The results for release 0.6.0 will be added here.
+
+
+Hydrogen directions of OH and SH groups
+---------------------------------------
+
+On 203 neutron structures (6,283 OH and SH groups), the share of hydrogens placed within 30° of the observed
+direction was:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Polar network
+     - All
+     - Near an aromatic ring
+   * - Without the torsion and Coulomb terms
+     - 40.7%
+     - 44.9%
+   * - With torsion and Coulomb terms (default)
+     - 51.5%
+     - 56.3%
+
+These numbers are for the half of the structures not used to choose the weights (102 structures). The 95%
+confidence interval of the improvement is 8.6 to 13.0 percentage points. By residue, Tyr went from 47% to 62%,
+Ser from 37% to 47%, Thr from 41% to 51% and Cys from 31% to 34%.

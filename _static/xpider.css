@@ -1,0 +1,6 @@
+/* white panel behind the colour logo at the top of the side bar */
+.wy-side-nav-search { background-color: #ffffff; }
+.wy-side-nav-search .wy-dropdown > a img.logo, .wy-side-nav-search > a img.logo { max-width: 180px; }
+.wy-side-nav-search > div.version { color: #5b6770; }
+.wy-side-nav-search input[type="text"] { border-color: #0083C6; }
+a { color: #0083C6; }

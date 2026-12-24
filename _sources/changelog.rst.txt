@@ -1,0 +1,16 @@
+Changelog
+=========
+
+0.6.0 (in development)
+----------------------
+
+First release as xpider. Earlier versions were developed under the name xhpi-rescue.
+
+- Commands ``check``, ``detect``, ``restrain`` and ``refine``.
+- Detection with XPID 2.1.15: cone search for methyl groups only; OH, SH and NH3+ use the library's default
+  hydrogen.
+- *P* per donor atom, from the light model or from geometry models.
+- Alternative conformations detected and restrained separately.
+- Torsion and Coulomb terms in the polar-network search for OH and SH hydrogens.
+- Defaults chosen on the training set: W1 weights, no X-ray term on hydrogens, one restrained atom per donor
+  residue and ring.

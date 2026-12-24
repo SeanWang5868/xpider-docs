@@ -1,0 +1,48 @@
+Interpreting the results
+========================
+
+What the restraints do
+----------------------
+
+The restraints move a donor atom, and its hydrogen, towards the geometry seen in high-resolution structures. A
+restrained atom typically moves 0.1 to 0.3 Å. At 1.5 to 3 Å resolution this changes the structure factors so
+little that the data cannot tell a correct restraint from a wrong one. Rfree therefore stays almost the same
+whether the restraint is right or not.
+
+For the same reason, an interaction that is present after refinement with the restraints is not evidence that
+it exists. The restraints were designed to do no harm: on the training set Rfree, the bond r.m.s.d. and the
+number of clashes did not change, and few of the additional interactions were clearly absent from a
+higher-resolution structure of the same protein.
+
+
+Reading the categories
+----------------------
+
+``too_close``
+   The donor is closer to the ring than in 95% of the same contacts in high-resolution structures, or closer
+   to a ring atom than allowed. A large deviation often points to a local error, such as a misplaced side
+   chain. Look at the density.
+``poor_geometry``
+   The interaction is detected but some quantity lies outside the dictionary interval (5th to 95th
+   percentile). Small deviations are common at low resolution.
+``potential``
+   A near miss. The restraint will pull it towards an XH-π geometry with a weight set by *P*. Contacts with low
+   *P* get weak restraints; inspect them before trusting them.
+``good``
+   Nothing to do.
+
+
+Probability P
+-------------
+
+*P* is calibrated on the training set: of all contacts given *P* = 0.3, about 30% were present in the
+higher-resolution structure. With the default weights, a contact with *P* = 1 gets σ = 0.05 Å and one with
+*P* = 0.1 gets σ = 0.16 Å.
+
+
+Hints
+-----
+
+Suspect side chains, polar-network flips and conformer candidates (``--conformers``) are hints. xpider never
+applies them. Check each one against the map. The alternative models written by ``--conformers`` with data are
+meant for inspection in Coot.
