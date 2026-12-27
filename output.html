@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output files &mdash; xpider 0.6.4.dev0</title>
+  <title>Output files &mdash; xpider 0.7.0.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2bd0a777"></script>
+      <script src="_static/documentation_options.js?v=47855553"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -127,21 +127,26 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_H.cif</span></code></p></td>
 <td><p>restrain, refine</p></td>
-<td><p>The model with every hydrogen atom; OH, SH and NH3+ hydrogens and Asn/Gln/His flips from the polar network</p></td>
+<td><p>The model with every hydrogen atom, OH and SH hydrogens in the chosen direction. Heavy atoms are not changed;
+Asn/Gln/His flips are not applied</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conformer_networks.json</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">oh_directions.json</span></code></p></td>
+<td><p>restrain, refine</p></td>
+<td><p>Direction of every OH and SH hydrogen, per alternative conformation, with its energy terms</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conformer_networks.json</span></code></p></td>
 <td><p>restrain, refine</p></td>
 <td><p>Polar-network choices per alternative conformation, when the model has any</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">candidates.json</span></code>, <code class="docutils literal notranslate"><span class="pre">light.json</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">candidates.json</span></code>, <code class="docutils literal notranslate"><span class="pre">light.json</span></code></p></td>
 <td><p>restrain, refine</p></td>
 <td><p>Intermediate results of the search and of the light model</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code></p></td>
 <td><p>refine</p></td>
 <td><p>Servalcat runs with the restraints, and without them (<code class="docutils literal notranslate"><span class="pre">--control</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--conformers</span></code> with data</p></td>
 <td><p>Omit maps and alternative models</p></td>
 </tr>
@@ -175,7 +180,7 @@ quantities below and compared with the restraint dictionary interval for its don
 <td><p>Distance between the ring centroid and the projection of X onto the ring plane (Å)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">theta</span></code></p></td>
-<td><p>Angle between the ring normal and the centroid-to-X vector (degrees)</p></td>
+<td><p>Angle between the X-H bond and the ring normal (degrees)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psi</span></code></p></td>
 <td><p>X-H···centroid angle (degrees)</p></td>
@@ -218,8 +223,9 @@ quantities below and compared with the restraint dictionary interval for its don
 </tbody>
 </table>
 <p><code class="docutils literal notranslate"><span class="pre">detect</span></code> reports only detected contacts, so only <code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">too_close</span></code> and
-<code class="docutils literal notranslate"><span class="pre">unrestrainable</span></code>. Its hydrogen atoms come from the monomer library, while <code class="docutils literal notranslate"><span class="pre">restrain</span></code> uses the hydrogen
-positions chosen by the polar network, so the category of an OH or SH donor can differ between the two.</p>
+<code class="docutils literal notranslate"><span class="pre">unrestrainable</span></code>. It takes OH and SH hydrogens as they are in the model, or from the monomer library if they are
+missing, while <code class="docutils literal notranslate"><span class="pre">restrain</span></code> chooses their direction. An OH or SH donor can therefore be listed by one and not by the
+other, or in another category.</p>
 <p><code class="docutils literal notranslate"><span class="pre">level</span></code> is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.</p>
 </section>
@@ -238,28 +244,32 @@ it only with <code class="docutils literal notranslate"><span class="pre">--ligh
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light</span></code></p></td>
-<td><p>The light model’s probability for the donor atom (detected contacts)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light_v2</span></code></p></td>
+<td><p>The light model (C-H and N-H donors)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">light_platt</span></code></p></td>
-<td><p>The light model’s probability, calibrated for contacts found only with relaxed thresholds</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">light_v2_nodpi</span></code></p></td>
+<td><p>The light model without DPI and Rfree, for X-ray models whose DPI cannot be calculated</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fallback</span></code></p></td>
-<td><p>A logistic model on the XPID geometry, threshold level and resolution</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">oh_ring</span></code></p></td>
+<td><p>OH and SH donors: calibrated value for the detection level</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detected_geometry</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fallback</span></code></p></td>
+<td><p>Near miss without a light-model probability: a logistic model on the XPID geometry, threshold level and
+resolution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detected_geometry</span></code></p></td>
 <td><p>Detected contact without a light-model probability (for example a cryo-EM model): a logistic model on the
 geometry and resolution</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detected_default</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detected_default</span></code></p></td>
 <td><p>Detected contact without a light-model probability, when no geometry model is available: 0.877</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base_rate</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_rate</span></code></p></td>
 <td><p>None of the above: 0.121, the share of near misses present at higher resolution in the training set</p></td>
 </tr>
 </tbody>
 </table>
-<p>The light model needs the diffraction precision indicator (DPI), so it runs only on X-ray models.</p>
+<p>With the setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">light</span></code> and <code class="docutils literal notranslate"><span class="pre">light_platt</span></code> (near misses) mark the light model of xpider 0.6.</p>
 </section>
 <section id="xpider-json">
 <h2>xpider.json<a class="headerlink" href="#xpider-json" title="Link to this heading"></a></h2>
@@ -282,7 +292,8 @@ sha256, light-model status, alternative conformations</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">conformers</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>: rotamer and flip candidates</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">refine</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">refine</span></code>: Servalcat version, settings, and results of each run, and the comparison with the control</p>
+<dt><code class="docutils literal notranslate"><span class="pre">refine</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">refine</span></code>: Servalcat version, settings, the number of XH-π before refinement (<code class="docutils literal notranslate"><span class="pre">start</span></code>), the results of
+each run (<code class="docutils literal notranslate"><span class="pre">arms</span></code>), and the comparison with the control</p>
 </dd>
 </dl>
 <p>Main keys of a contact:</p>
@@ -296,6 +307,11 @@ sha256, light-model status, alternative conformations</p>
 <dt><code class="docutils literal notranslate"><span class="pre">detected</span></code>, <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code></dt><dd><p>See above</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">p_source</span></code></dt><dd><p>See above</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">h_choice</span></code>, <code class="docutils literal notranslate"><span class="pre">h_partner</span></code>, <code class="docutils literal notranslate"><span class="pre">p_ring</span></code></dt><dd><p>OH and SH donors in <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code>: what the hydrogen points at (<code class="docutils literal notranslate"><span class="pre">ring</span></code>, <code class="docutils literal notranslate"><span class="pre">acceptor</span></code>, <code class="docutils literal notranslate"><span class="pre">shared</span></code>,
+<code class="docutils literal notranslate"><span class="pre">none</span></code> or <code class="docutils literal notranslate"><span class="pre">undecided</span></code>), its strongest partner, and the share of the likely directions that point at a ring</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">h_source</span></code></dt><dd><p>OH and SH donors in <code class="docutils literal notranslate"><span class="pre">detect</span></code>: <code class="docutils literal notranslate"><span class="pre">model</span></code> or <code class="docutils literal notranslate"><span class="pre">library</span></code></p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">sigma</span></code></dt><dd><p>σ (Å) of every restraint on this atom</p>
 </dd>

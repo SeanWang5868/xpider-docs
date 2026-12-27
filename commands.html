@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.6.4.dev0</title>
+  <title>Commands &mdash; xpider 0.7.0.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2bd0a777"></script>
+      <script src="_static/documentation_options.js?v=47855553"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -99,7 +99,7 @@ xpider refine   MODEL DATA -o DIR [options]
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">MODEL</span></code> is an mmCIF or PDB file. <code class="docutils literal notranslate"><span class="pre">DATA</span></code> is an MTZ file with amplitudes or intensities and free-set flags.
-Hydrogen atoms in the input are removed and rebuilt.</p>
+Hydrogen atoms in the input are removed and rebuilt. <code class="docutils literal notranslate"><span class="pre">detect</span></code> keeps the OH and SH hydrogens of the input.</p>
 <section id="xpider-check">
 <h2>xpider check<a class="headerlink" href="#xpider-check" title="Link to this heading"></a></h2>
 <p>Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the light
@@ -109,26 +109,26 @@ model, Servalcat and chapi. See <a class="reference internal" href="installation
 <h2>xpider detect<a class="headerlink" href="#xpider-detect" title="Link to this heading"></a></h2>
 <p>Lists the XH-π interactions that XPID detects in the model at its standard thresholds and compares each one
 with the restraint dictionary (<code class="docutils literal notranslate"><span class="pre">good</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> or <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, see <a class="reference internal" href="output.html"><span class="doc">Output files</span></a>). Hydrogen atoms
-come from the monomer library; rotatable OH, SH and NH3+ hydrogens take the library’s default torsion. Each
-alternative conformation is detected separately. No restraints are written.</p>
+come from the monomer library, except the OH and SH hydrogens that the model already has: these stay where they are.
+Missing ones take the library’s default torsion. The report says how many came from the model. Each alternative
+conformation is detected separately. No restraints are written.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>detect<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>detect/
-xpider<span class="w"> </span>detect<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>detect/<span class="w"> </span>--light<span class="w"> </span>--jobs<span class="w"> </span><span class="m">8</span>
+xpider<span class="w"> </span>detect<span class="w"> </span>model.cif<span class="w"> </span>-o<span class="w"> </span>detect/<span class="w"> </span>--light
 </pre></div>
 </div>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">--light</span></code></dt><dd><p>Also estimate the probability <em>P</em> that each interaction exists, with the light model. This runs 200 XPID
-detections on perturbed copies of the model, so it takes much longer; <code class="docutils literal notranslate"><span class="pre">--jobs</span></code> runs them in parallel.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">--light</span></code></dt><dd><p>Also estimate the probability <em>P</em> that each interaction exists, with the light model (see
+<a class="reference internal" href="method.html"><span class="doc">Method</span></a>). This adds a few seconds.</p>
 </dd>
 </dl>
 </section>
 <section id="xpider-restrain">
 <h2>xpider restrain<a class="headerlink" href="#xpider-restrain" title="Link to this heading"></a></h2>
-<p>Runs the detection, then:</p>
 <ul class="simple">
-<li><p>estimates <em>P</em> for each donor atom with the light model;</p></li>
-<li><p>finds near misses: donor atoms that XPID detects only with relaxed thresholds (<code class="docutils literal notranslate"><span class="pre">potential</span></code>);</p></li>
-<li><p>places the hydrogen atoms of OH, SH and NH3+ groups and the flips of Asn, Gln and His by a search over the
-polar network (<code class="docutils literal notranslate"><span class="pre">detect</span></code> uses the library’s default positions instead);</p></li>
+<li><p>Chooses one direction for each OH and SH hydrogen (see <a class="reference internal" href="method.html"><span class="doc">Method</span></a>);</p></li>
+<li><p>detects XH-π interactions, and near misses: donor atoms that XPID detects only with relaxed thresholds
+(<code class="docutils literal notranslate"><span class="pre">potential</span></code>);</p></li>
+<li><p>estimates <em>P</em> for each donor atom;</p></li>
 <li><p>compares each contact with the restraint dictionary and assigns a category;</p></li>
 <li><p>writes restraints for <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, <code class="docutils literal notranslate"><span class="pre">poor_geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">potential</span></code> contacts, weighted by <em>P</em>.</p></li>
 </ul>
@@ -159,7 +159,7 @@ xpider<span class="w"> </span>refine<span class="w"> </span>model.cif<span class
 <dt><code class="docutils literal notranslate"><span class="pre">--ncycle</span> <span class="pre">N</span></code></dt><dd><p>Refinement cycles (default 10).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--refine-h</span> <span class="pre">on|off</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">on</span></code> lets the X-ray data move hydrogen atoms. With the default <code class="docutils literal notranslate"><span class="pre">off</span></code>, hydrogen atoms move only under the
-geometric restraints, including the XH-π and hydrogen-bond restraints.</p>
+geometric restraints, including the XH-π restraints and the torsions of OH and SH groups.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--ligand</span> <span class="pre">LIG.cif</span></code></dt><dd><p>Restraint dictionary of a ligand that is not in the monomer library (for example from AceDRG). Servalcat
 stops without one. Repeat for several ligands.</p>
@@ -182,54 +182,55 @@ stops without one. Repeat for several ligands.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code></dt><dd><p>JSON file that changes settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;weights&quot;:</span> <span class="pre">&quot;W2&quot;}</span></code>. Unknown keys stop the run. Every output
 records the full settings and a digest of them.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
-cores). The results do not depend on the number of processes. For models of more than about 10,000 atoms a
-larger number, such as <code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">8</span></code>, shortens the run if the computer has the cores.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the conformer search, and for the light model with the setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code> (default 4, or
+fewer if the computer has fewer cores). The results do not depend on the number of processes.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Also print the information messages of XPID and gemmi, repeated warnings, and the full traceback of an
+<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Print every message of XPID and gemmi in full when it comes, the short steps, and the full traceback of an
 error. Without <code class="docutils literal notranslate"><span class="pre">-v</span></code> they are written only to <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory.</p>
 </dd>
 </dl>
 </section>
 <section id="screen-output-and-log">
 <h2>Screen output and log<a class="headerlink" href="#screen-output-and-log" title="Link to this heading"></a></h2>
-<p>Each command prints one line per step, with its result and time, and a summary at the end. Warnings, including
-those of XPID and gemmi, are printed under the step that raised them, one line each; a warning with the same
-text is printed only once. <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory holds the same lines, every warning in full,
-and the traceback of any error.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.6.4.dev0: XH-pi interaction detection, evaluation and refinement
-Command: xpider detect 3lzr/3lzr.cif -o detect/
-Started 2026-12-24 17:33 on workstation
+<p>Each command prints its steps in numbered sections, with their results and times, and a summary at the end. On a
+terminal the refinement shows its cycle and Rfree while it runs. <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory also has the
+short steps that the screen leaves out, every warning in full, and the traceback of any error.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.7.0: XH-pi interaction detection, evaluation and refinement
+Command: xpider detect 5fjj.cif -o detect/
+Started 2026-12-27 10:15 on workstation
 
-Reading the model ................................. 2 conformers                            0.0 s
-  2540 atoms, 2 chains, 44 aromatic residues, 2.73 A
-Hydrogens from the monomer library ................ 2400 H                                  0.1 s
-XPID detection and dictionary comparison .......... 54 XH-pi                                0.6 s
-
-54 XH-pi detected: 31 good, 17 poor geometry, 6 too close
-Wrote report.md, xpider.json, sites.csv in detect/
-Finished in 0.8 s
-</pre></div>
-</div>
-<p>A larger model, PDB entry 5FJJ, whose glycan NAG V/2 cannot get all its hydrogen atoms:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Reading the model ................................. 2 conformers                            0.2 s
+[1/2] Model
   29832 atoms, 35 chains, 404 aromatic residues, 1.95 A
-Hydrogens from the monomer library ................ 26484 H                                 1.1 s
-XPID detection and dictionary comparison ..........
-  Warning: Skipping H preparation for model 0 V/NAG 2 (atom O4): Placing of hydrogen bonded to V/NAG 2/O4
-  failed: tetrahedral configuration with four co-planar atoms.
-  Warning: Removed 4 explicit connection(s) to quarantined residue V/NAG 2 from the H-preparation working copy.
-  Warning: Bad explicit link detected in model 0; retrying without explicit connections.
-                                                    501 XH-pi                               5.9 s
+  Alternative conformations: A, B
 
-501 XH-pi detected: 291 good, 141 poor geometry, 69 too close
-Wrote report.md, xpider.json, sites.csv in detect/
-6 warnings, 3 repeated ones not shown again; all in detect/xpider.log
-Finished in 7.4 s
+[2/2] XH-pi detection
+  Hydrogens ...................................... 26484 H, 0 OH/SH as in the model        0.5 s
+  XPID detection ................................. 447 XH-pi (501 donor atoms)             2.1 s
+
+Notes
+  V/NAG 2 got no hydrogens and is not tested as a donor (H on O4 cannot be placed)
+  All 6 warnings in full: detect/xpider.log
+
+501 contacts detected
+  291 good, 141 poor geometry, 69 too close
+Output in detect/
+  report.md, xpider.json, sites.csv
+Finished in 3.0 s
 </pre></div>
 </div>
-<p>The repeated warnings come from the second conformation. The warnings of the light model’s perturbed
-detections repeat those of the detection and are not shown.</p>
+<p>The counts have two units. <em>XH-pi</em> counts pairs of a donor residue and a ring. <em>Contacts</em> and <em>donor atoms</em> count
+donor atoms, each with its nearest ring and in each alternative conformation; two atoms of one residue can touch
+the same ring. <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code> give the XH-pi of the conformation with the highest occupancy, before and
+after refinement.</p>
+<p>The notes sum up the warnings of XPID and gemmi. Warnings that only follow from another one, such as a link removed
+because its residue got no hydrogens, are in the log only.</p>
+<p>After a refinement, a table compares the model before and after it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>                         Rwork       Rfree       XH-pi
+start                   0.1965      0.2448          46
+control                 0.1659      0.2328          44
+with restraints         0.1659      0.2326          46
+</pre></div>
+</div>
 <p>On an error xpider prints one line, <code class="docutils literal notranslate"><span class="pre">xpider:</span> <span class="pre">error:</span> <span class="pre">...</span></code>, points to the log, and exits with status 2. A failed
 refinement run exits with status 1.</p>
 </section>
@@ -243,14 +244,20 @@ refinement run exits with status 1.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">refine_h</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>As <code class="docutils literal notranslate"><span class="pre">--refine-h</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">oh_torsion_weight</span></code>, <code class="docutils literal notranslate"><span class="pre">oh_elec_weight</span></code> (<code class="docutils literal notranslate"><span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</dt><dd><p>Weights of the torsion and electrostatic terms when the polar-network search chooses the direction of OH and
-SH hydrogens. <code class="docutils literal notranslate"><span class="pre">0</span></code> turns a term off.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">oh_direction</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;energy&quot;</span></code>)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;energy&quot;</span></code>: one direction for each OH and SH hydrogen, chosen before the detection. <code class="docutils literal notranslate"><span class="pre">&quot;network&quot;</span></code>: the behaviour of
+xpider 0.6, which detects with the library’s default direction and restrains the direction chosen by the polar network.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">hbond_interval</span></code>, <code class="docutils literal notranslate"><span class="pre">hbond_sigma</span></code> (<code class="docutils literal notranslate"><span class="pre">[1.6,</span> <span class="pre">2.2]</span></code>, <code class="docutils literal notranslate"><span class="pre">0.035</span></code>)</dt><dd><p>H···acceptor distance interval (Å) and σ of the hydrogen-bond restraint on OH and SH hydrogens.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">oh_ring_p</span></code> (<code class="docutils literal notranslate"><span class="pre">0.5</span></code>)</dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">&quot;energy&quot;</span></code>: the P(ring) that an OH or SH donor needs to get XH-π restraints.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">oh_torsion_weight</span></code>, <code class="docutils literal notranslate"><span class="pre">oh_elec_weight</span></code> (<code class="docutils literal notranslate"><span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">&quot;network&quot;</span></code>: weights of the torsion and electrostatic terms in the choice of the direction. <code class="docutils literal notranslate"><span class="pre">0</span></code> turns a term
+off.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hbond_interval</span></code>, <code class="docutils literal notranslate"><span class="pre">hbond_sigma</span></code> (<code class="docutils literal notranslate"><span class="pre">[1.6,</span> <span class="pre">2.2]</span></code>, <code class="docutils literal notranslate"><span class="pre">0.035</span></code>)</dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">&quot;network&quot;</span></code>: H···acceptor distance interval (Å) and σ of the hydrogen-bond restraint on OH and SH hydrogens.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">multi_conformer</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code>)</dt><dd><p>Detect and restrain every alternative conformation separately.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">light</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> does not use the light model; <em>P</em> then comes from the geometry models.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">light</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;v2&quot;</span></code>)</dt><dd><p>Light model. <code class="docutils literal notranslate"><span class="pre">&quot;v1&quot;</span></code> is the slower model of xpider 0.6. <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> uses none; <em>P</em> then comes from the geometry
+models.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>As the options of the same name.</p>
 </dd>

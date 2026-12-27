@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Limitations &mdash; xpider 0.6.4.dev0</title>
+  <title>Limitations &mdash; xpider 0.7.0.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2bd0a777"></script>
+      <script src="_static/documentation_options.js?v=47855553"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -87,12 +87,15 @@
 <li><p>The diffraction data do not confirm individual XH-π restraints at 1.5 to 3 Å resolution. Do not expect
 Rfree to improve.</p></li>
 <li><p>Conformational changes (rotamers, Asn/Gln/His flips) are suggested but never applied.</p></li>
-<li><p>The light model needs the DPI, so it runs only on X-ray models. Cryo-EM models get <em>P</em> from a geometry model,
+<li><p>The direction of an OH or SH hydrogen that has a ring but no hydrogen-bond acceptor nearby is uncertain
+(see <a class="reference internal" href="validation.html"><span class="doc">Validation</span></a>).</p></li>
+<li><p>Contacts between symmetry copies of the model are not searched.</p></li>
+<li><p>The light model was trained on X-ray models only. Cryo-EM models get <em>P</em> from a geometry model,
 and refinement against cryo-EM maps has not been evaluated.</p></li>
 <li><p>The restraint dictionary covers the rings of Phe, Tyr, Trp and His. Contacts with other rings (ligands,
 nucleic-acid bases) are reported as <code class="docutils literal notranslate"><span class="pre">unrestrainable</span></code>.</p></li>
 <li><p>Refinement needs the xpider branch of Servalcat, which is not part of the Servalcat release.</p></li>
-<li><p>Lys NH3+ takes part in the polar-network search but is never an XH-π donor, as in XPID.</p></li>
+<li><p>Lys NH3+ is never an XH-π donor, as in XPID.</p></li>
 </ul>
 </section>
 

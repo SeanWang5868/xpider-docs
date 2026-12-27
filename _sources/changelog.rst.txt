@@ -1,8 +1,44 @@
 Changelog
 =========
 
-0.6.4 (in development)
+0.7.0 (in development)
 ----------------------
+
+- **P no longer needs perturbed copies of the model.** The new light model takes the geometry of the contact itself and
+  its distance from the detection limits, relative to the coordinate error. ``restrain`` takes 6 s instead of 39 s
+  for 1OM6 and 14 s instead of 146 s for 1Y5I. X-ray models without a DPI now also get P from a light model.
+- The setting ``light`` takes ``"v2"`` (new, default), ``"v1"`` (the model of 0.6) or ``"off"``. ``"auto"`` is no
+  longer accepted.
+- **Each OH and SH hydrogen gets one direction before the detection**, from an energy with hydrogen bonds, rings,
+  water, charges, repulsion and the torsion. The same direction is used for detection, P, ``model_H.cif``, the
+  restraints and the counts before and after refinement. Before, detection used the library's default direction and the
+  restraints another one. The setting ``"oh_direction": "network"`` gives the behaviour of 0.6.
+- In refinement the chosen OH and SH torsions are restrained (σ 10°) instead of the H···acceptor distance. An OH or SH
+  donor gets XH-π restraints only if its hydrogen points at the ring (setting ``oh_ring_p``).
+- P of OH and SH donors is calibrated for the new directions: 0.62, 0.18, 0.10 and 0.02 at level 0, 1, 2 and 3.
+- ``detect`` uses the OH and SH hydrogens of the input model when it has them, and the report says so. Before, they
+  were always rebuilt.
+- New file ``oh_directions.json``; new columns ``h_choice``, ``h_partner`` and ``p_ring`` in ``sites.csv``; new section
+  on OH and SH hydrogens in ``report.md``.
+- The report and the handbook described ``theta`` wrongly. It is the angle between the X-H bond and the ring normal; the
+  values were right.
+- Handbook: results of the acceptance tests, and corrections on Asn/Gln/His flips (never applied to ``model_H.cif``),
+  contacts between symmetry copies (not searched) and the development set (not used yet).
+
+0.6.5
+-----
+
+- New screen output: numbered sections, progress of long steps on a terminal (perturbed models, refinement cycle
+  and Rfree), and a table of Rwork, Rfree and the number of XH-pi before and after refinement. Short steps are only
+  in ``xpider.log``.
+- Warnings are summed up as notes at the end; ``-v`` prints each one in full when it comes.
+- XH-pi counts on the screen use one unit, donor residue and ring, before and after refinement.
+- ``refine`` against cryo-EM maps reports FSCaverage. Before, it failed when writing the report, because there is no
+  Rfree.
+- The monomer library is selected before the light model runs, so that both always use the same one.
+
+0.6.4
+-----
 
 - Contacts with a ring that has alternative conformations are now restrained. ``restrain``, ``refine`` and ``detect`` reported
   them as ``unrestrainable`` (atoms not found), because the ring atoms of all conformations were counted together.

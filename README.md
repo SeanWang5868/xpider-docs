@@ -1,4 +1,4 @@
 # xpider handbook
 
 Built HTML of the xpider handbook, served by GitHub Pages. The source is in docs/ of the xpider repository
-(built from commit 2057ded).
+(built from commit 8f7c777).

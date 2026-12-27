@@ -9,7 +9,7 @@ Commands
    xpider refine   MODEL DATA -o DIR [options]
 
 ``MODEL`` is an mmCIF or PDB file. ``DATA`` is an MTZ file with amplitudes or intensities and free-set flags.
-Hydrogen atoms in the input are removed and rebuilt.
+Hydrogen atoms in the input are removed and rebuilt. ``detect`` keeps the OH and SH hydrogens of the input.
 
 
 xpider check
@@ -24,28 +24,27 @@ xpider detect
 
 Lists the XH-π interactions that XPID detects in the model at its standard thresholds and compares each one
 with the restraint dictionary (``good``, ``poor_geometry`` or ``too_close``, see :doc:`output`). Hydrogen atoms
-come from the monomer library; rotatable OH, SH and NH3+ hydrogens take the library's default torsion. Each
-alternative conformation is detected separately. No restraints are written.
+come from the monomer library, except the OH and SH hydrogens that the model already has: these stay where they are.
+Missing ones take the library's default torsion. The report says how many came from the model. Each alternative
+conformation is detected separately. No restraints are written.
 
 .. code-block:: sh
 
    xpider detect model.cif -o detect/
-   xpider detect model.cif -o detect/ --light --jobs 8
+   xpider detect model.cif -o detect/ --light
 
 ``--light``
-   Also estimate the probability *P* that each interaction exists, with the light model. This runs 200 XPID
-   detections on perturbed copies of the model, so it takes much longer; ``--jobs`` runs them in parallel.
+   Also estimate the probability *P* that each interaction exists, with the light model (see
+   :doc:`method`). This adds a few seconds.
 
 
 xpider restrain
 ---------------
 
-Runs the detection, then:
-
-- estimates *P* for each donor atom with the light model;
-- finds near misses: donor atoms that XPID detects only with relaxed thresholds (``potential``);
-- places the hydrogen atoms of OH, SH and NH3+ groups and the flips of Asn, Gln and His by a search over the
-  polar network (``detect`` uses the library's default positions instead);
+- Chooses one direction for each OH and SH hydrogen (see :doc:`method`);
+- detects XH-π interactions, and near misses: donor atoms that XPID detects only with relaxed thresholds
+  (``potential``);
+- estimates *P* for each donor atom;
 - compares each contact with the restraint dictionary and assigns a category;
 - writes restraints for ``too_close``, ``poor_geometry`` and ``potential`` contacts, weighted by *P*.
 
@@ -80,7 +79,7 @@ Runs ``restrain``, then refines the model with Servalcat using the restraints.
    Refinement cycles (default 10).
 ``--refine-h on|off``
    ``on`` lets the X-ray data move hydrogen atoms. With the default ``off``, hydrogen atoms move only under the
-   geometric restraints, including the XH-π and hydrogen-bond restraints.
+   geometric restraints, including the XH-π restraints and the torsions of OH and SH groups.
 ``--ligand LIG.cif``
    Restraint dictionary of a ligand that is not in the monomer library (for example from AceDRG). Servalcat
    stops without one. Repeat for several ligands.
@@ -103,58 +102,60 @@ Options common to detect, restrain and refine
    JSON file that changes settings, for example ``{"weights": "W2"}``. Unknown keys stop the run. Every output
    records the full settings and a digest of them.
 ``--jobs N``
-   Processes for the light model and the conformer search (default 4, or fewer if the computer has fewer
-   cores). The results do not depend on the number of processes. For models of more than about 10,000 atoms a
-   larger number, such as ``--jobs 8``, shortens the run if the computer has the cores.
+   Processes for the conformer search, and for the light model with the setting ``"light": "v1"`` (default 4, or
+   fewer if the computer has fewer cores). The results do not depend on the number of processes.
 ``-v``
-   Also print the information messages of XPID and gemmi, repeated warnings, and the full traceback of an
+   Print every message of XPID and gemmi in full when it comes, the short steps, and the full traceback of an
    error. Without ``-v`` they are written only to ``xpider.log`` in the output directory.
 
 
 Screen output and log
 ---------------------
 
-Each command prints one line per step, with its result and time, and a summary at the end. Warnings, including
-those of XPID and gemmi, are printed under the step that raised them, one line each; a warning with the same
-text is printed only once. ``xpider.log`` in the output directory holds the same lines, every warning in full,
-and the traceback of any error.
+Each command prints its steps in numbered sections, with their results and times, and a summary at the end. On a
+terminal the refinement shows its cycle and Rfree while it runs. ``xpider.log`` in the output directory also has the
+short steps that the screen leaves out, every warning in full, and the traceback of any error.
 
 .. code-block:: text
 
-   xpider 0.6.4.dev0: XH-pi interaction detection, evaluation and refinement
-   Command: xpider detect 3lzr/3lzr.cif -o detect/
-   Started 2026-12-24 17:33 on workstation
+   xpider 0.7.0: XH-pi interaction detection, evaluation and refinement
+   Command: xpider detect 5fjj.cif -o detect/
+   Started 2026-12-27 10:15 on workstation
 
-   Reading the model ................................. 2 conformers                            0.0 s
-     2540 atoms, 2 chains, 44 aromatic residues, 2.73 A
-   Hydrogens from the monomer library ................ 2400 H                                  0.1 s
-   XPID detection and dictionary comparison .......... 54 XH-pi                                0.6 s
-
-   54 XH-pi detected: 31 good, 17 poor geometry, 6 too close
-   Wrote report.md, xpider.json, sites.csv in detect/
-   Finished in 0.8 s
-
-A larger model, PDB entry 5FJJ, whose glycan NAG V/2 cannot get all its hydrogen atoms:
-
-.. code-block:: text
-
-   Reading the model ................................. 2 conformers                            0.2 s
+   [1/2] Model
      29832 atoms, 35 chains, 404 aromatic residues, 1.95 A
-   Hydrogens from the monomer library ................ 26484 H                                 1.1 s
-   XPID detection and dictionary comparison ..........
-     Warning: Skipping H preparation for model 0 V/NAG 2 (atom O4): Placing of hydrogen bonded to V/NAG 2/O4
-     failed: tetrahedral configuration with four co-planar atoms.
-     Warning: Removed 4 explicit connection(s) to quarantined residue V/NAG 2 from the H-preparation working copy.
-     Warning: Bad explicit link detected in model 0; retrying without explicit connections.
-                                                       501 XH-pi                               5.9 s
+     Alternative conformations: A, B
 
-   501 XH-pi detected: 291 good, 141 poor geometry, 69 too close
-   Wrote report.md, xpider.json, sites.csv in detect/
-   6 warnings, 3 repeated ones not shown again; all in detect/xpider.log
-   Finished in 7.4 s
+   [2/2] XH-pi detection
+     Hydrogens ...................................... 26484 H, 0 OH/SH as in the model        0.5 s
+     XPID detection ................................. 447 XH-pi (501 donor atoms)             2.1 s
 
-The repeated warnings come from the second conformation. The warnings of the light model's perturbed
-detections repeat those of the detection and are not shown.
+   Notes
+     V/NAG 2 got no hydrogens and is not tested as a donor (H on O4 cannot be placed)
+     All 6 warnings in full: detect/xpider.log
+
+   501 contacts detected
+     291 good, 141 poor geometry, 69 too close
+   Output in detect/
+     report.md, xpider.json, sites.csv
+   Finished in 3.0 s
+
+The counts have two units. *XH-pi* counts pairs of a donor residue and a ring. *Contacts* and *donor atoms* count
+donor atoms, each with its nearest ring and in each alternative conformation; two atoms of one residue can touch
+the same ring. ``restrain`` and ``refine`` give the XH-pi of the conformation with the highest occupancy, before and
+after refinement.
+
+The notes sum up the warnings of XPID and gemmi. Warnings that only follow from another one, such as a link removed
+because its residue got no hydrogens, are in the log only.
+
+After a refinement, a table compares the model before and after it:
+
+.. code-block:: text
+
+                              Rwork       Rfree       XH-pi
+     start                   0.1965      0.2448          46
+     control                 0.1659      0.2328          44
+     with restraints         0.1659      0.2326          46
 
 On an error xpider prints one line, ``xpider: error: ...``, points to the log, and exits with status 2. A failed
 refinement run exits with status 1.
@@ -171,14 +172,20 @@ The settings that can be changed with ``--config``, with their defaults:
    Restrain only the donor atom with the highest *P* for each pair of donor residue and ring.
 ``refine_h`` (``false``)
    As ``--refine-h``.
+``oh_direction`` (``"energy"``)
+   ``"energy"``: one direction for each OH and SH hydrogen, chosen before the detection. ``"network"``: the behaviour of
+   xpider 0.6, which detects with the library's default direction and restrains the direction chosen by the polar network.
+``oh_ring_p`` (``0.5``)
+   With ``"energy"``: the P(ring) that an OH or SH donor needs to get XH-π restraints.
 ``oh_torsion_weight``, ``oh_elec_weight`` (``1.0``, ``1.0``)
-   Weights of the torsion and electrostatic terms when the polar-network search chooses the direction of OH and
-   SH hydrogens. ``0`` turns a term off.
+   With ``"network"``: weights of the torsion and electrostatic terms in the choice of the direction. ``0`` turns a term
+   off.
 ``hbond_interval``, ``hbond_sigma`` (``[1.6, 2.2]``, ``0.035``)
-   H···acceptor distance interval (Å) and σ of the hydrogen-bond restraint on OH and SH hydrogens.
+   With ``"network"``: H···acceptor distance interval (Å) and σ of the hydrogen-bond restraint on OH and SH hydrogens.
 ``multi_conformer`` (``true``)
    Detect and restrain every alternative conformation separately.
-``light`` (``"auto"``)
-   ``"off"`` does not use the light model; *P* then comes from the geometry models.
+``light`` (``"v2"``)
+   Light model. ``"v1"`` is the slower model of xpider 0.6. ``"off"`` uses none; *P* then comes from the geometry
+   models.
 ``ncycle`` (``10``), ``control`` (``false``), ``conformers`` (``false``)
    As the options of the same name.

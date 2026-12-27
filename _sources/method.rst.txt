@@ -5,16 +5,42 @@ Detection
 ---------
 
 xpider uses XPID 2.1.15 to detect XH-π interactions. Hydrogen atoms are added from the CCP4 monomer library.
-For methyl groups, whose hydrogens can rotate freely, XPID searches the cone of possible hydrogen positions. OH,
-SH and NH3+ groups use the hydrogen position of the library's default torsion, so detection does not depend on
-the polar-network search. Only atoms with occupancy of at least 0.9 are used; each alternative conformation is
+For methyl groups, whose hydrogens can rotate freely, XPID searches the cone of possible hydrogen positions. OH and
+SH hydrogens have one direction each, chosen before the detection (see `Direction of OH and SH hydrogens`_). Lys NH3+
+is not a donor. Only atoms with occupancy of at least 0.9 are used; each alternative conformation is
 copied to occupancy 1 and detected on its own.
 
-``detect`` stops here: it measures each detected contact on the model with library hydrogens and compares it
-with the restraint dictionary. ``restrain`` and ``refine`` continue as below.
+``detect`` describes the model as it is: OH and SH hydrogens present in the model are used where they are, and missing
+ones take the library's default torsion. It measures each detected contact, compares it with the restraint
+dictionary, and stops. ``restrain`` and ``refine`` continue as below.
 
 Contacts that XPID does not detect at the standard thresholds are searched again with relaxed thresholds, up to
 +0.3 Å in distance and +10° in angle. These are the ``potential`` contacts.
+
+
+Direction of OH and SH hydrogens
+--------------------------------
+
+The hydrogen of Ser, Thr, Tyr and Cys can turn about the C-O or C-S bond, and diffraction data rarely show it. It can point
+at a hydrogen-bond acceptor, at a ring, or at neither. ``restrain`` and ``refine`` choose one direction for each of them
+before anything else, and use it for the detection, *P*, the restraints and the counts after refinement.
+
+The direction is the one with the lowest energy, on a grid of 10°. The energy has six terms:
+
+- the torsion energy of the C-O or C-S bond;
+- the Coulomb energy with ff14SB charges and a distance-dependent dielectric (ε = 4r);
+- repulsion between the hydrogen and every other atom;
+- hydrogen bonds, by type of donor and acceptor, distance and angles;
+- the XH-π interaction with each aromatic ring, by height, sideways shift and angle;
+- water molecules, which can accept from the group or donate to its O or S.
+
+The hydrogen-bond and ring terms were fitted, together with the Coulomb term, to quantum-chemical energies
+(r²SCAN-3c) of 206 donor-partner pairs from high-resolution structures. OH and SH groups close to each other are solved
+together. Hydrogen positions of the input model are not used.
+
+The energy also gives the share of the likely directions that point at a ring, P(ring). It says where the hydrogen
+points. It is not the probability *P* of the contact. When no direction is clearly better, the choice is
+``undecided``.
 
 
 Restraint dictionary
@@ -34,40 +60,41 @@ rings.
 Probability
 -----------
 
-*P* is estimated for each donor atom.
+*P* is estimated for each donor atom. It is the probability that the contact is also present in a
+higher-resolution structure of the same protein.
 
-For detected contacts on X-ray models, *P* comes from the light model: a gradient-boosted classifier on the XPID
-geometry, the stability of the detection under 200 coordinate perturbations scaled by the DPI, B-factors,
-occupancy, resolution and Rfree. It was trained on contacts in lower-resolution structures, each labelled by
-whether the interaction is present in a higher-resolution structure of the same protein.
+**C-H and N-H donors.** *P* comes from the light model, a gradient-boosted classifier. Its inputs are
 
-The 200 perturbed detections take most of the time of ``restrain``. They are independent of each other, and
-``--jobs`` runs them in parallel; the perturbations are drawn in the same order, so the result does not depend
-on the number of processes.
+- the XPID geometry, and the threshold level at which the contact is detected;
+- the distance of each quantity from its detection limit, divided by its expected error. The error follows from the DPI and
+  the B-factors of the two residues;
+- the share of 256 small random rotations of the two residues, scaled by the same error, in which the contact is still
+  detected;
+- B-factors, occupancy, residue types, donor class, resolution and Rfree.
 
-For contacts found only with relaxed thresholds, the light model's output is recalibrated on these contacts.
-When the light model cannot run, a logistic model on the geometry, threshold level and resolution is used.
+It was trained on 140,545 contacts from 781 pairs of structures of the same protein, one at lower and one at higher
+resolution. Each contact in the lower-resolution structure is labelled by whether the higher-resolution structure has
+it. A second model without DPI and Rfree is used for X-ray models whose DPI cannot be calculated.
 
-The parameter files record the training data and their sha256 is written into every output.
+**OH and SH donors.** *P* depends only on the level at which the contact is detected with the chosen hydrogen
+direction: 0.62 at the standard thresholds, and 0.18, 0.10 and 0.02 at levels 1, 2 and 3. These are the shares of 827
+training contacts that are present at higher resolution.
+
+**Cryo-EM models.** The light model does not apply. *P* of C-H and N-H donors comes from a logistic model on the geometry,
+threshold level and resolution.
+
+The light model of xpider 0.6, which ran XPID on 200 perturbed copies of the model, is still available with the
+setting ``"light": "v1"``. Both have the same accuracy; the new one is about 40 to 120 times faster.
+
+The sha256 of every parameter file is written into every output.
 
 
 Polar network
 -------------
 
-The directions of OH, SH and NH3+ hydrogens, the protonation state of His and the flips of Asn, Gln and His are
-chosen together, in groups of interacting residues, by maximising a score. The score counts hydrogen bonds,
-penalises clashes, and adds a term for each XH-π interaction made by a hydroxyl hydrogen. For OH and SH hydrogens
-it also includes
-
-- an intrinsic torsion energy: threefold for Ser, Thr and Cys, twofold for Tyr (the hydrogen prefers the plane of
-  the ring);
-- a Coulomb energy with ff14SB charges and a distance-dependent dielectric (ε = 4r).
-
-On 203 neutron structures, where the hydrogen (or deuterium) positions are observed, these two terms raised the
-share of OH and SH hydrogens placed within 30° of the observed direction from 41% to 52%, measured on the half of
-the structures that was not used to choose the weights.
-
-The choices are written into ``model_H.cif``. Flips are reported as hints and are not applied.
+The protonation state of His and the flips of Asn, Gln and His are examined together with the NH3+, OH and SH groups
+around them, by maximising a score that counts hydrogen bonds and penalises clashes. Flips are reported as hints and
+are never applied. The directions of NH3+ hydrogens and the protonation of His are written into ``model_H.cif``.
 
 
 Restraints
@@ -84,11 +111,11 @@ default weights (``W1``) σ = 0.05 Å / √P, so a contact with *P* = 1 gets σ 
 σ = 0.1 Å. By default only the donor atom with the highest *P* is restrained for each pair of donor residue and
 ring.
 
-OH and SH hydrogens are also restrained to their hydrogen-bond acceptor from the polar network
-(H···acceptor 1.6 to 2.2 Å, σ 0.035 Å). This restraint is at least twice as strong as any XH-π restraint, so a
-hydrogen bond wins over an XH-π interaction for the same hydrogen. Their torsion is free (σ 60°).
+Every OH and SH hydrogen with a decided direction is held there by a torsion restraint (σ 10°), whether it points at an
+acceptor or at a ring. An OH or SH donor gets XH-π restraints only if P(ring) is at least 0.5, so that they do not pull
+the hydrogen out of a hydrogen bond. Undecided groups keep the torsion of the monomer library.
 
-The restraint types (``cinte``, ``cplh``, ``cplr``, ``inte``, ``tors_sigma``) and the ``alt`` field for alternative
+The restraint types (``cinte``, ``cplh``, ``cplr``, ``inte``, ``tors_sigma``, ``tors``) and the ``alt`` field for alternative
 conformations exist only in the xpider branch of Servalcat.
 
 

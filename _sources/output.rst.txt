@@ -28,7 +28,11 @@ Output files
      - Servalcat input that loads ``restraints.json`` (``servalcat refine_xtal_norefmac ... --config restraints.yaml``)
    * - ``model_H.cif``
      - restrain, refine
-     - The model with every hydrogen atom; OH, SH and NH3+ hydrogens and Asn/Gln/His flips from the polar network
+     - The model with every hydrogen atom, OH and SH hydrogens in the chosen direction. Heavy atoms are not changed;
+       Asn/Gln/His flips are not applied
+   * - ``oh_directions.json``
+     - restrain, refine
+     - Direction of every OH and SH hydrogen, per alternative conformation, with its energy terms
    * - ``conformer_networks.json``
      - restrain, refine
      - Polar-network choices per alternative conformation, when the model has any
@@ -64,7 +68,7 @@ quantities below and compared with the restraint dictionary interval for its don
    * - ``rho``
      - Distance between the ring centroid and the projection of X onto the ring plane (Å)
    * - ``theta``
-     - Angle between the ring normal and the centroid-to-X vector (degrees)
+     - Angle between the X-H bond and the ring normal (degrees)
    * - ``psi``
      - X-H···centroid angle (degrees)
 
@@ -92,8 +96,9 @@ quantities below and compared with the restraint dictionary interval for its don
      - no
 
 ``detect`` reports only detected contacts, so only ``good``, ``poor_geometry``, ``too_close`` and
-``unrestrainable``. Its hydrogen atoms come from the monomer library, while ``restrain`` uses the hydrogen
-positions chosen by the polar network, so the category of an OH or SH donor can differ between the two.
+``unrestrainable``. It takes OH and SH hydrogens as they are in the model, or from the monomer library if they are
+missing, while ``restrain`` chooses their direction. An OH or SH donor can therefore be listed by one and not by the
+other, or in another category.
 
 ``level`` is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.
@@ -111,12 +116,15 @@ it only with ``--light``. ``p_source`` records where it came from:
 
    * - ``p_source``
      - Meaning
-   * - ``light``
-     - The light model's probability for the donor atom (detected contacts)
-   * - ``light_platt``
-     - The light model's probability, calibrated for contacts found only with relaxed thresholds
+   * - ``light_v2``
+     - The light model (C-H and N-H donors)
+   * - ``light_v2_nodpi``
+     - The light model without DPI and Rfree, for X-ray models whose DPI cannot be calculated
+   * - ``oh_ring``
+     - OH and SH donors: calibrated value for the detection level
    * - ``fallback``
-     - A logistic model on the XPID geometry, threshold level and resolution
+     - Near miss without a light-model probability: a logistic model on the XPID geometry, threshold level and
+       resolution
    * - ``detected_geometry``
      - Detected contact without a light-model probability (for example a cryo-EM model): a logistic model on the
        geometry and resolution
@@ -125,7 +133,7 @@ it only with ``--light``. ``p_source`` records where it came from:
    * - ``base_rate``
      - None of the above: 0.121, the share of near misses present at higher resolution in the training set
 
-The light model needs the diffraction precision indicator (DPI), so it runs only on X-ray models.
+With the setting ``"light": "v1"``, ``light`` and ``light_platt`` (near misses) mark the light model of xpider 0.6.
 
 
 xpider.json
@@ -151,7 +159,8 @@ Top-level keys:
 ``conformers``
    With ``--conformers``: rotamer and flip candidates
 ``refine``
-   With ``refine``: Servalcat version, settings, and results of each run, and the comparison with the control
+   With ``refine``: Servalcat version, settings, the number of XH-π before refinement (``start``), the results of
+   each run (``arms``), and the comparison with the control
 
 Main keys of a contact:
 
@@ -165,6 +174,11 @@ Main keys of a contact:
    See above
 ``p``, ``p_source``
    See above
+``h_choice``, ``h_partner``, ``p_ring``
+   OH and SH donors in ``restrain`` and ``refine``: what the hydrogen points at (``ring``, ``acceptor``, ``shared``,
+   ``none`` or ``undecided``), its strongest partner, and the share of the likely directions that point at a ring
+``h_source``
+   OH and SH donors in ``detect``: ``model`` or ``library``
 ``sigma``
    σ (Å) of every restraint on this atom
 ``deviations``

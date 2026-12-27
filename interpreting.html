@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interpreting the results &mdash; xpider 0.6.4.dev0</title>
+  <title>Interpreting the results &mdash; xpider 0.7.0.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2bd0a777"></script>
+      <script src="_static/documentation_options.js?v=47855553"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -132,6 +132,9 @@ percentile). Small deviations are common at low resolution.</p>
 <p><em>P</em> is calibrated on the training set: of all contacts given <em>P</em> = 0.3, about 30% were present in the
 higher-resolution structure. With the default weights, a contact with <em>P</em> = 1 gets σ = 0.05 Å and one with
 <em>P</em> = 0.1 gets σ = 0.16 Å.</p>
+<p><em>P</em> of an OH or SH donor and P(ring) answer different questions. P(ring) says whether the hydrogen, in this model, points
+at the ring rather than at an acceptor. <em>P</em> says how often such a contact is also seen at higher resolution. A contact with
+P(ring) below 0.5 is listed and not restrained.</p>
 </section>
 <section id="hints">
 <h2>Hints<a class="headerlink" href="#hints" title="Link to this heading"></a></h2>
