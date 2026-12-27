@@ -104,6 +104,18 @@ other, or in another category.
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.
 
 
+Contacts with symmetry copies
+-----------------------------
+
+With ``--sym-contacts``, contacts with symmetry copies of the model are listed too. The ring is in the model and the donor in
+a copy. ``symmetry`` is the code of this copy, for example ``3_565``: symmetry operation 3 of the space group, then a shift
+of 0, 1 and 0 unit cells (each digit minus 5). ``1_555`` is the model itself. For contacts inside the model the
+field is empty. A copy can belong to the crystal packing or to the biological assembly; xpider does not tell them apart.
+
+A donor atom can have one contact inside the model and one with a copy. Each is listed. The categories have the same meaning
+as above, but none of these contacts is restrained.
+
+
 Probability P
 -------------
 
@@ -132,6 +144,8 @@ it only with ``--light``. ``p_source`` records where it came from:
      - Detected contact without a light-model probability, when no geometry model is available: 0.877
    * - ``base_rate``
      - None of the above: 0.121, the share of near misses present at higher resolution in the training set
+   * - ``symmetry_copy``
+     - Contact with a symmetry copy: no *P*
 
 With the setting ``"light": "v1"``, ``light`` and ``light_platt`` (near misses) mark the light model of xpider 0.6.
 
@@ -149,7 +163,8 @@ Top-level keys:
    Versions, settings and digest, input file and sha256, resolution, monomer library, parameter files and their
    sha256, light-model status, alternative conformations
 ``summary``
-   Number of contacts per category, number restrained
+   Number of contacts per category, number restrained, and with ``--sym-contacts`` the number of contacts with symmetry
+   copies, which are part of the other counts
 ``sites``
    One entry per contact (below)
 ``suspects``
@@ -170,6 +185,8 @@ Main keys of a contact:
    Donor atom and the hydrogen used; residue names; ring number (Trp has two rings)
 ``altloc``, ``occupancy``
    Alternative conformation and its occupancy (empty when there is none)
+``symmetry``
+   With ``--sym-contacts``: symmetry code of the copy that the donor is in, empty for contacts inside the model
 ``detected``, ``level``, ``category``
    See above
 ``p``, ``p_source``

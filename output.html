@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output files &mdash; xpider 0.7.0.dev0</title>
+  <title>Output files &mdash; xpider 0.7.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=47855553"></script>
+      <script src="_static/documentation_options.js?v=d8c7c1c9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -52,6 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Output files</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#contacts-and-categories">Contacts and categories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#contacts-with-symmetry-copies">Contacts with symmetry copies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#probability-p">Probability P</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xpider-json">xpider.json</a></li>
 </ul>
@@ -229,6 +230,15 @@ other, or in another category.</p>
 <p><code class="docutils literal notranslate"><span class="pre">level</span></code> is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.</p>
 </section>
+<section id="contacts-with-symmetry-copies">
+<h2>Contacts with symmetry copies<a class="headerlink" href="#contacts-with-symmetry-copies" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>, contacts with symmetry copies of the model are listed too. The ring is in the model and the donor in
+a copy. <code class="docutils literal notranslate"><span class="pre">symmetry</span></code> is the code of this copy, for example <code class="docutils literal notranslate"><span class="pre">3_565</span></code>: symmetry operation 3 of the space group, then a shift
+of 0, 1 and 0 unit cells (each digit minus 5). <code class="docutils literal notranslate"><span class="pre">1_555</span></code> is the model itself. For contacts inside the model the
+field is empty. A copy can belong to the crystal packing or to the biological assembly; xpider does not tell them apart.</p>
+<p>A donor atom can have one contact inside the model and one with a copy. Each is listed. The categories have the same meaning
+as above, but none of these contacts is restrained.</p>
+</section>
 <section id="probability-p">
 <h2>Probability P<a class="headerlink" href="#probability-p" title="Link to this heading"></a></h2>
 <p><em>P</em> is the probability that the interaction exists. <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code> always give it; <code class="docutils literal notranslate"><span class="pre">detect</span></code> gives
@@ -267,6 +277,9 @@ geometry and resolution</p></td>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_rate</span></code></p></td>
 <td><p>None of the above: 0.121, the share of near misses present at higher resolution in the training set</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symmetry_copy</span></code></p></td>
+<td><p>Contact with a symmetry copy: no <em>P</em></p></td>
+</tr>
 </tbody>
 </table>
 <p>With the setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">light</span></code> and <code class="docutils literal notranslate"><span class="pre">light_platt</span></code> (near misses) mark the light model of xpider 0.6.</p>
@@ -282,7 +295,8 @@ geometry and resolution</p></td>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata</span></code></dt><dd><p>Versions, settings and digest, input file and sha256, resolution, monomer library, parameter files and their
 sha256, light-model status, alternative conformations</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">summary</span></code></dt><dd><p>Number of contacts per category, number restrained</p>
+<dt><code class="docutils literal notranslate"><span class="pre">summary</span></code></dt><dd><p>Number of contacts per category, number restrained, and with <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> the number of contacts with symmetry
+copies, which are part of the other counts</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">sites</span></code></dt><dd><p>One entry per contact (below)</p>
 </dd>
@@ -303,6 +317,8 @@ each run (<code class="docutils literal notranslate"><span class="pre">arms</spa
 <dt><code class="docutils literal notranslate"><span class="pre">donor_atom</span></code>, <code class="docutils literal notranslate"><span class="pre">h_atom</span></code>, <code class="docutils literal notranslate"><span class="pre">donor_res</span></code>, <code class="docutils literal notranslate"><span class="pre">ring_res</span></code>, <code class="docutils literal notranslate"><span class="pre">ring_id</span></code></dt><dd><p>Donor atom and the hydrogen used; residue names; ring number (Trp has two rings)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">altloc</span></code>, <code class="docutils literal notranslate"><span class="pre">occupancy</span></code></dt><dd><p>Alternative conformation and its occupancy (empty when there is none)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">symmetry</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>: symmetry code of the copy that the donor is in, empty for contacts inside the model</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">detected</span></code>, <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code></dt><dd><p>See above</p>
 </dd>

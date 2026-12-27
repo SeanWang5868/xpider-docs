@@ -1,8 +1,21 @@
 Changelog
 =========
 
-0.7.0 (in development)
+0.7.1 (in development)
 ----------------------
+
+- New option ``--monlib DIR`` for all commands: the monomer library to use, instead of ``$CLIBD_MON`` or the one of CCP4. XPID,
+  the hydrogen atoms, Servalcat and chapi all use it. With it, ``detect`` runs without CCP4.
+- ``xpider check`` also looks for the rotamer tables of CCP4, which ``restrain`` and ``refine`` need. Without them these
+  commands now stop with a clear message.
+- New option ``--sym-contacts`` for ``detect``, ``restrain`` and ``refine``: also list the XH-π contacts with symmetry copies of the
+  model (crystal packing), as in XPID. They are detected at the standard thresholds and compared with the dictionary. They
+  get no P and no restraints. The other contacts, their P and the restraints do not change.
+- With ``--sym-contacts``, ``xpider.json`` and ``sites.csv`` give the symmetry code of the copy (``symmetry``), and ``refine``
+  counts these contacts in a column of their own.
+
+0.7.0
+-----
 
 - **P no longer needs perturbed copies of the model.** The new light model takes the geometry of the contact itself and
   its distance from the detection limits, relative to the coordinate error. ``restrain`` takes 6 s instead of 39 s

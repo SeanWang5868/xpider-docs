@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation &mdash; xpider 0.7.0.dev0</title>
+  <title>Installation &mdash; xpider 0.7.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=47855553"></script>
+      <script src="_static/documentation_options.js?v=d8c7c1c9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -95,7 +95,7 @@
 <li><p>Python 3.11</p></li>
 <li><p>XPID 2.1.15 (XH-π detection)</p></li>
 <li><p>gemmi 0.7.5, numpy 2, scikit-learn 1.9.1, lightgbm 4.7.0, joblib, pandas (installed with xpider)</p></li>
-<li><p>CCP4, for the monomer library (<code class="docutils literal notranslate"><span class="pre">CLIBD_MON</span></code>)</p></li>
+<li><p>CCP4, for the monomer library and the rotamer tables. Another monomer library can be given with <code class="docutils literal notranslate"><span class="pre">--monlib</span></code></p></li>
 <li><p>For <code class="docutils literal notranslate"><span class="pre">refine</span></code>: the xpider branch of Servalcat, which adds the XH-π restraint types</p></li>
 <li><p>For <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>: Coot’s headless API (chapi), as shipped with CCP4</p></li>
 </ul>
@@ -114,6 +114,9 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/path/to/ccp4/bin/ccp4.setup-sh
 </pre></div>
 </div>
+<p>To use another <a class="reference external" href="https://github.com/MonomerLibrary/monomers">monomer library</a>, give its folder, the one that holds
+<code class="docutils literal notranslate"><span class="pre">ener_lib.cif</span></code>, with <code class="docutils literal notranslate"><span class="pre">--monlib</span></code>. <code class="docutils literal notranslate"><span class="pre">detect</span></code> then runs without CCP4. <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code> still need the rotamer
+tables of CCP4, and <code class="docutils literal notranslate"><span class="pre">--conformers</span></code> also needs its chapi.</p>
 <p>For refinement, point xpider to the Servalcat executable of the xpider branch:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">XPIDER_SERVALCAT</span><span class="o">=</span>/path/to/servalcat
 </pre></div>
@@ -124,18 +127,21 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>check
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">check</span></code> prints one line per component. <code class="docutils literal notranslate"><span class="pre">detect</span></code> and <code class="docutils literal notranslate"><span class="pre">restrain</span></code> need XPID 2.1.15 and the monomer library;
-the exit status is 0 when both are found. Without the light model, <em>P</em> comes from geometry models. <code class="docutils literal notranslate"><span class="pre">refine</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> prints one line per component. <code class="docutils literal notranslate"><span class="pre">detect</span></code> and <code class="docutils literal notranslate"><span class="pre">restrain</span></code> need XPID 2.1.15 and the monomer library, and
+<code class="docutils literal notranslate"><span class="pre">restrain</span></code> also the rotamer tables; the exit status is 0 when all three are found. Without the light model, <em>P</em>
+comes from geometry models. <code class="docutils literal notranslate"><span class="pre">refine</span></code>
 also needs <code class="docutils literal notranslate"><span class="pre">servalcat</span></code> (the xpider branch), and <code class="docutils literal notranslate"><span class="pre">--conformers</span></code> needs <code class="docutils literal notranslate"><span class="pre">chapi</span></code>.</p>
 </section>
 <section id="environment-variables">
 <h2>Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">CCP4</span></code></dt><dd><p>CCP4 installation. Used to find the monomer library and chapi.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">CCP4</span></code></dt><dd><p>CCP4 installation. Used to find the monomer library, the rotamer tables and chapi.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">CLIBD_MON</span></code></dt><dd><p>Monomer library. Overrides the one under <code class="docutils literal notranslate"><span class="pre">$CCP4</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">CLIBD_MON</span></code></dt><dd><p>Monomer library. Overrides the one under <code class="docutils literal notranslate"><span class="pre">$CCP4</span></code>. The option <code class="docutils literal notranslate"><span class="pre">--monlib</span></code> overrides both.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">XPIDER_CCP4</span></code></dt><dd><p>CCP4 installation for xpider only. Overrides <code class="docutils literal notranslate"><span class="pre">CCP4</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">XPIDER_ROTAMER_TABLES</span></code></dt><dd><p>Folder with the rotamer tables <code class="docutils literal notranslate"><span class="pre">rota8000-*.data</span></code>. Overrides the one of CCP4.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">XPIDER_SERVALCAT</span></code></dt><dd><p>Servalcat executable. Without it, <code class="docutils literal notranslate"><span class="pre">servalcat</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is used.</p>
 </dd>

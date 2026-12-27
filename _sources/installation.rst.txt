@@ -7,7 +7,7 @@ Requirements
 - Python 3.11
 - XPID 2.1.15 (XH-π detection)
 - gemmi 0.7.5, numpy 2, scikit-learn 1.9.1, lightgbm 4.7.0, joblib, pandas (installed with xpider)
-- CCP4, for the monomer library (``CLIBD_MON``)
+- CCP4, for the monomer library and the rotamer tables. Another monomer library can be given with ``--monlib``
 - For ``refine``: the xpider branch of Servalcat, which adds the XH-π restraint types
 - For ``--conformers``: Coot's headless API (chapi), as shipped with CCP4
 
@@ -30,6 +30,10 @@ Set up CCP4 in the same shell. Its setup script sets ``CCP4`` and ``CLIBD_MON``:
 
    source /path/to/ccp4/bin/ccp4.setup-sh
 
+To use another `monomer library <https://github.com/MonomerLibrary/monomers>`_, give its folder, the one that holds
+``ener_lib.cif``, with ``--monlib``. ``detect`` then runs without CCP4. ``restrain`` and ``refine`` still need the rotamer
+tables of CCP4, and ``--conformers`` also needs its chapi.
+
 For refinement, point xpider to the Servalcat executable of the xpider branch:
 
 .. code-block:: sh
@@ -43,19 +47,22 @@ Check the installation
 
    xpider check
 
-``check`` prints one line per component. ``detect`` and ``restrain`` need XPID 2.1.15 and the monomer library;
-the exit status is 0 when both are found. Without the light model, *P* comes from geometry models. ``refine``
+``check`` prints one line per component. ``detect`` and ``restrain`` need XPID 2.1.15 and the monomer library, and
+``restrain`` also the rotamer tables; the exit status is 0 when all three are found. Without the light model, *P*
+comes from geometry models. ``refine``
 also needs ``servalcat`` (the xpider branch), and ``--conformers`` needs ``chapi``.
 
 Environment variables
 ---------------------
 
 ``CCP4``
-   CCP4 installation. Used to find the monomer library and chapi.
+   CCP4 installation. Used to find the monomer library, the rotamer tables and chapi.
 ``CLIBD_MON``
-   Monomer library. Overrides the one under ``$CCP4``.
+   Monomer library. Overrides the one under ``$CCP4``. The option ``--monlib`` overrides both.
 ``XPIDER_CCP4``
    CCP4 installation for xpider only. Overrides ``CCP4``.
+``XPIDER_ROTAMER_TABLES``
+   Folder with the rotamer tables ``rota8000-*.data``. Overrides the one of CCP4.
 ``XPIDER_SERVALCAT``
    Servalcat executable. Without it, ``servalcat`` on ``PATH`` is used.
 ``XPIDER_SCRATCH_ROOT``

@@ -3,7 +3,7 @@ Commands
 
 .. code-block:: text
 
-   xpider check
+   xpider check    [--monlib DIR]
    xpider detect   MODEL -o DIR [options]
    xpider restrain MODEL [DATA] -o DIR [options]
    xpider refine   MODEL DATA -o DIR [options]
@@ -15,8 +15,8 @@ Hydrogen atoms in the input are removed and rebuilt. ``detect`` keeps the OH and
 xpider check
 ------------
 
-Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the light
-model, Servalcat and chapi. See :doc:`installation`.
+Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the rotamer
+tables, the light model, Servalcat and chapi. ``--monlib DIR`` checks that library. See :doc:`installation`.
 
 
 xpider detect
@@ -98,6 +98,16 @@ Options common to detect, restrain and refine
 
 ``-o DIR``
    Output directory. Created if needed; files in it are overwritten.
+``--monlib DIR``
+   Monomer library to use: the folder that holds ``ener_lib.cif`` and the folders ``a`` to ``z``. The default is
+   ``$CLIBD_MON``, or the library of the CCP4 installation. XPID, the hydrogen atoms, Servalcat and chapi all use it, and
+   ``xpider.json`` records its path.
+``--sym-contacts``
+   Also list the XH-π contacts between the model and its symmetry copies (crystal packing). The default is off. These
+   contacts are detected at the standard thresholds only and compared with the restraint dictionary. They get no *P*,
+   because the light model was not trained on them, and no restraints, because the XH-π restraints of Servalcat do not take
+   symmetry copies. The other contacts, their *P* and the restraints stay the same. Copies are only searched for crystal
+   structures; for other models a note says that they were not. See :doc:`output` for the symmetry code.
 ``--config FILE``
    JSON file that changes settings, for example ``{"weights": "W2"}``. Unknown keys stop the run. Every output
    records the full settings and a digest of them.
@@ -118,7 +128,7 @@ short steps that the screen leaves out, every warning in full, and the traceback
 
 .. code-block:: text
 
-   xpider 0.7.0: XH-pi interaction detection, evaluation and refinement
+   xpider 0.7.1: XH-pi interaction detection, evaluation and refinement
    Command: xpider detect 5fjj.cif -o detect/
    Started 2026-12-27 10:15 on workstation
 
@@ -157,6 +167,9 @@ After a refinement, a table compares the model before and after it:
      control                 0.1659      0.2328          44
      with restraints         0.1659      0.2326          46
 
+With ``--sym-contacts`` the table has one more column, ``symmetry``: the number of XH-pi with symmetry copies. They are
+not part of the column ``XH-pi``.
+
 On an error xpider prints one line, ``xpider: error: ...``, points to the log, and exits with status 2. A failed
 refinement run exits with status 1.
 
@@ -187,5 +200,5 @@ The settings that can be changed with ``--config``, with their defaults:
 ``light`` (``"v2"``)
    Light model. ``"v1"`` is the slower model of xpider 0.6. ``"off"`` uses none; *P* then comes from the geometry
    models.
-``ncycle`` (``10``), ``control`` (``false``), ``conformers`` (``false``)
-   As the options of the same name.
+``ncycle`` (``10``), ``control`` (``false``), ``conformers`` (``false``), ``sym_contacts`` (``false``), ``monlib`` (none)
+   As the options ``--ncycle``, ``--control``, ``--conformers``, ``--sym-contacts`` and ``--monlib``.

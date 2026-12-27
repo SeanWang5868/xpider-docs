@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.7.0.dev0</title>
+  <title>Commands &mdash; xpider 0.7.1.dev0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=47855553"></script>
+      <script src="_static/documentation_options.js?v=d8c7c1c9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -92,7 +92,7 @@
              
   <section id="commands">
 <h1>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h1>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider check
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider check    [--monlib DIR]
 xpider detect   MODEL -o DIR [options]
 xpider restrain MODEL [DATA] -o DIR [options]
 xpider refine   MODEL DATA -o DIR [options]
@@ -102,8 +102,8 @@ xpider refine   MODEL DATA -o DIR [options]
 Hydrogen atoms in the input are removed and rebuilt. <code class="docutils literal notranslate"><span class="pre">detect</span></code> keeps the OH and SH hydrogens of the input.</p>
 <section id="xpider-check">
 <h2>xpider check<a class="headerlink" href="#xpider-check" title="Link to this heading"></a></h2>
-<p>Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the light
-model, Servalcat and chapi. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>.</p>
+<p>Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the rotamer
+tables, the light model, Servalcat and chapi. <code class="docutils literal notranslate"><span class="pre">--monlib</span> <span class="pre">DIR</span></code> checks that library. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>.</p>
 </section>
 <section id="xpider-detect">
 <h2>xpider detect<a class="headerlink" href="#xpider-detect" title="Link to this heading"></a></h2>
@@ -179,6 +179,16 @@ stops without one. Repeat for several ligands.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">DIR</span></code></dt><dd><p>Output directory. Created if needed; files in it are overwritten.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--monlib</span> <span class="pre">DIR</span></code></dt><dd><p>Monomer library to use: the folder that holds <code class="docutils literal notranslate"><span class="pre">ener_lib.cif</span></code> and the folders <code class="docutils literal notranslate"><span class="pre">a</span></code> to <code class="docutils literal notranslate"><span class="pre">z</span></code>. The default is
+<code class="docutils literal notranslate"><span class="pre">$CLIBD_MON</span></code>, or the library of the CCP4 installation. XPID, the hydrogen atoms, Servalcat and chapi all use it, and
+<code class="docutils literal notranslate"><span class="pre">xpider.json</span></code> records its path.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code></dt><dd><p>Also list the XH-π contacts between the model and its symmetry copies (crystal packing). The default is off. These
+contacts are detected at the standard thresholds only and compared with the restraint dictionary. They get no <em>P</em>,
+because the light model was not trained on them, and no restraints, because the XH-π restraints of Servalcat do not take
+symmetry copies. The other contacts, their <em>P</em> and the restraints stay the same. Copies are only searched for crystal
+structures; for other models a note says that they were not. See <a class="reference internal" href="output.html"><span class="doc">Output files</span></a> for the symmetry code.</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code></dt><dd><p>JSON file that changes settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;weights&quot;:</span> <span class="pre">&quot;W2&quot;}</span></code>. Unknown keys stop the run. Every output
 records the full settings and a digest of them.</p>
 </dd>
@@ -195,7 +205,7 @@ error. Without <code class="docutils literal notranslate"><span class="pre">-v</
 <p>Each command prints its steps in numbered sections, with their results and times, and a summary at the end. On a
 terminal the refinement shows its cycle and Rfree while it runs. <code class="docutils literal notranslate"><span class="pre">xpider.log</span></code> in the output directory also has the
 short steps that the screen leaves out, every warning in full, and the traceback of any error.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.7.0: XH-pi interaction detection, evaluation and refinement
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpider 0.7.1: XH-pi interaction detection, evaluation and refinement
 Command: xpider detect 5fjj.cif -o detect/
 Started 2026-12-27 10:15 on workstation
 
@@ -231,6 +241,8 @@ control                 0.1659      0.2328          44
 with restraints         0.1659      0.2326          46
 </pre></div>
 </div>
+<p>With <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> the table has one more column, <code class="docutils literal notranslate"><span class="pre">symmetry</span></code>: the number of XH-pi with symmetry copies. They are
+not part of the column <code class="docutils literal notranslate"><span class="pre">XH-pi</span></code>.</p>
 <p>On an error xpider prints one line, <code class="docutils literal notranslate"><span class="pre">xpider:</span> <span class="pre">error:</span> <span class="pre">...</span></code>, points to the log, and exits with status 2. A failed
 refinement run exits with status 1.</p>
 </section>
@@ -259,7 +271,7 @@ off.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">light</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;v2&quot;</span></code>)</dt><dd><p>Light model. <code class="docutils literal notranslate"><span class="pre">&quot;v1&quot;</span></code> is the slower model of xpider 0.6. <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> uses none; <em>P</em> then comes from the geometry
 models.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>)</dt><dd><p>As the options of the same name.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">sym_contacts</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">monlib</span></code> (none)</dt><dd><p>As the options <code class="docutils literal notranslate"><span class="pre">--ncycle</span></code>, <code class="docutils literal notranslate"><span class="pre">--control</span></code>, <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>, <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> and <code class="docutils literal notranslate"><span class="pre">--monlib</span></code>.</p>
 </dd>
 </dl>
 </section>

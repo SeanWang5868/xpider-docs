@@ -6,7 +6,8 @@ Limitations
 - Conformational changes (rotamers, Asn/Gln/His flips) are suggested but never applied.
 - The direction of an OH or SH hydrogen that has a ring but no hydrogen-bond acceptor nearby is uncertain
   (see :doc:`validation`).
-- Contacts between symmetry copies of the model are not searched.
+- Contacts with symmetry copies of the model are only listed, with ``--sym-contacts``. They get no *P* and no restraints.
+  In the choice of an OH or SH direction, atoms and rings of symmetry copies are always considered.
 - The light model was trained on X-ray models only. Cryo-EM models get *P* from a geometry model,
   and refinement against cryo-EM maps has not been evaluated.
 - The restraint dictionary covers the rings of Phe, Tyr, Trp and His. Contacts with other rings (ligands,
