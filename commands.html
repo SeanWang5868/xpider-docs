@@ -189,6 +189,14 @@ because the light model was not trained on them, and no restraints, because the 
 symmetry copies. The other contacts, their <em>P</em> and the restraints stay the same. Copies are only searched for crystal
 structures; for other models a note says that they were not. See <a class="reference internal" href="output.html"><span class="doc">Output files</span></a> for the symmetry code.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--max-b</span> <span class="pre">B</span></code></dt><dd><p>Leave out contacts with a high B-factor: those in which the donor atom, an atom of the ring or, for a methyl group,
+the atom next to it is above <code class="docutils literal notranslate"><span class="pre">B</span></code> (Å²). It is the option <code class="docutils literal notranslate"><span class="pre">--max-b</span></code> of XPID, with the same meaning. The default 0
+sets no limit. Contacts that are left out are not listed and not restrained; if the donor atom also has a contact
+with another ring, that one is listed instead. The other contacts, their <em>P</em> and <code class="docutils literal notranslate"><span class="pre">model_H.cif</span></code> do not change. The
+XH-π counts before and after a refinement do not use the limit, because the refinement changes the B-factors. A
+limit in Å² means something different in every model; to find uncertain contacts, the B-factors in the report are
+the better guide (see <a class="reference internal" href="interpreting.html"><span class="doc">Interpreting the results</span></a>).</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code></dt><dd><p>JSON file that changes settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;weights&quot;:</span> <span class="pre">&quot;W2&quot;}</span></code>. Unknown keys stop the run. Every output
 records the full settings and a digest of them.</p>
 </dd>
@@ -223,6 +231,7 @@ Notes
 
 501 contacts detected
   291 good, 141 poor geometry, 69 too close
+  20 with a high B-factor (donor or ring above 1.5 times the mean)
 Output in detect/
   report.md, xpider.json, sites.csv
 Finished in 3.0 s
@@ -271,7 +280,10 @@ off.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">light</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;v2&quot;</span></code>)</dt><dd><p>Light model. <code class="docutils literal notranslate"><span class="pre">&quot;v1&quot;</span></code> is the slower model of xpider 0.6. <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> uses none; <em>P</em> then comes from the geometry
 models.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">sym_contacts</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">monlib</span></code> (none)</dt><dd><p>As the options <code class="docutils literal notranslate"><span class="pre">--ncycle</span></code>, <code class="docutils literal notranslate"><span class="pre">--control</span></code>, <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>, <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> and <code class="docutils literal notranslate"><span class="pre">--monlib</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">high_b</span></code> (<code class="docutils literal notranslate"><span class="pre">1.5</span></code>)</dt><dd><p>A contact is marked <code class="docutils literal notranslate"><span class="pre">high</span></code> in the report when the B-factor of its donor atom or ring is above this multiple of the mean
+of the model. It only changes the mark.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">sym_contacts</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">max_b</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>), <code class="docutils literal notranslate"><span class="pre">monlib</span></code> (none)</dt><dd><p>As the options <code class="docutils literal notranslate"><span class="pre">--ncycle</span></code>, <code class="docutils literal notranslate"><span class="pre">--control</span></code>, <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>, <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>, <code class="docutils literal notranslate"><span class="pre">--max-b</span></code> and <code class="docutils literal notranslate"><span class="pre">--monlib</span></code>.</p>
 </dd>
 </dl>
 </section>

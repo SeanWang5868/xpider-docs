@@ -10,6 +10,9 @@ Limitations
   In the choice of an OH or SH direction, atoms and rings of symmetry copies are always considered.
 - The light model was trained on X-ray models only. Cryo-EM models get *P* from a geometry model,
   and refinement against cryo-EM maps has not been evaluated.
+- The B-factor hint compares atoms within one model. It does not help when all atoms have the same B-factor, and it is wrong
+  when the B-factor column holds something else, such as the confidence (pLDDT) of a predicted model or B-factors without
+  the TLS contribution. The same applies to *P*, which uses the B-factors of C-H and N-H contacts.
 - The restraint dictionary covers the rings of Phe, Tyr, Trp and His. Contacts with other rings (ligands,
   nucleic-acid bases) are reported as ``unrestrainable``.
 - Refinement needs the xpider branch of Servalcat, which is not part of the Servalcat release.

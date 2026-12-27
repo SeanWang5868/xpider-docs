@@ -39,15 +39,16 @@ Detect
 
 .. code-block:: text
 
-   | donor        | ring            | conf | category  | d (A) | theta (deg) | beyond           |
-   |--------------|-----------------|------|-----------|-------|-------------|------------------|
-   | A/25 ILE CD1 | B/132 HIS ring1 |      | too_close | 3.44  | 36.9        | d -0.04          |
-   | A/25 ILE CG1 | A/42 HIS ring1  |      | too_close | 3.38  | 57.3        | d -0.09          |
-   | B/25 ILE CG2 | A/132 HIS ring1 |      | too_close | 3.30  | 22.8        | x_ring_min -0.22 |
+   | donor        | ring            | conf | category  | d (A) | theta (deg) | beyond           | B           |
+   |--------------|-----------------|------|-----------|-------|-------------|------------------|-------------|
+   | A/25 ILE CD1 | B/132 HIS ring1 |      | too_close | 3.44  | 36.9        | d -0.04          | 0.97 / 0.81 |
+   | A/25 ILE CG1 | A/42 HIS ring1  |      | too_close | 3.38  | 57.3        | d -0.09          | 1.02 / 0.81 |
+   | B/25 ILE CG2 | A/132 HIS ring1 |      | too_close | 3.30  | 22.8        | x_ring_min -0.22 | 1.15 / 0.82 |
 
 Ile A/25 CD1 sits 3.44 Å from the centroid of His B/132, 0.04 Å closer than the dictionary allows.
 ``x_ring_min -0.22`` means that Ile B/25 CG2 is 0.22 Å closer to one ring atom than the dictionary's lower
-bound. ``--light`` adds the probability that each interaction exists.
+bound. ``B`` is the B-factor of the donor atom and of the ring, relative to the mean of the model; a contact above 1.5 is
+marked ``high``, and this model has none. ``--light`` adds the probability that each interaction exists.
 
 
 Restrain
@@ -85,8 +86,8 @@ Restrain
 
 ``restrain`` adds 45 near misses, 38 ``potential`` and 7 ``too_close``, and writes restraints for 62 donor
 atoms. The report gives, for each restrained atom, the threshold level at which it was found, *P*, the σ of
-its restraints, and its largest deviations from the dictionary in length and in angle (the angle column is
-left out here):
+its restraints, and its largest deviations from the dictionary in length and in angle (the columns for
+angles and B-factors are left out here):
 
 .. code-block:: text
 

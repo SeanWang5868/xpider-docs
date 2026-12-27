@@ -13,6 +13,12 @@ Changelog
   get no P and no restraints. The other contacts, their P and the restraints do not change.
 - With ``--sym-contacts``, ``xpider.json`` and ``sites.csv`` give the symmetry code of the copy (``symmetry``), and ``refine``
   counts these contacts in a column of their own.
+- The report, ``sites.csv`` and ``xpider.json`` give the B-factors of the donor atom and of the ring relative to the mean of the
+  model, and mark a contact as ``high`` when one is above 1.5 (setting ``high_b``). This is a hint. Categories, P and
+  restraints do not change.
+- New option ``--max-b B`` for ``detect``, ``restrain`` and ``refine``: leave out contacts with a donor or ring atom above this
+  B-factor (Å²), as in XPID. The default is no limit.
+- A wrong setting or settings file now gives a one-line error instead of a traceback.
 
 0.7.0
 -----

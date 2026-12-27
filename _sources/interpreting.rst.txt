@@ -56,6 +56,39 @@ at the ring rather than at an acceptor. *P* says how often such a contact is als
 P(ring) below 0.5 is listed and not restrained.
 
 
+High B-factors
+--------------
+
+A high B-factor means that the position of the atom is less certain. On the training set, 5% of the detected C-H and N-H
+contacts have a donor atom or a ring above 1.5 times the mean B-factor of their model:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Larger of the two relative B-factors
+     - Detected contacts
+     - Also present at higher resolution
+     - Mean *P*
+   * - up to 1.5
+     - 54,026
+     - 84%
+     - 0.84
+   * - above 1.5
+     - 2,810
+     - 67%
+     - 0.70
+   * - above 2
+     - 497
+     - 57%
+     - 0.63
+
+Near misses show no such loss: 20% are present above 1.5 and 17% below.
+
+*P* of C-H and N-H donors in X-ray models already includes the B-factors, so do not lower it again. *P* of OH and SH
+donors and of cryo-EM models does not include them: there a contact marked ``high`` is less certain than its *P* says.
+Look at the density of a marked contact before you rely on it, above all if it is ``good`` and no other sign points to it.
+
+
 Hints
 -----
 

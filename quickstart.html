@@ -116,16 +116,17 @@ Finished in 0.5 s
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">detect/report.md</span></code> lists each interaction, <code class="docutils literal notranslate"><span class="pre">too_close</span></code> first:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>| donor        | ring            | conf | category  | d (A) | theta (deg) | beyond           |
-|--------------|-----------------|------|-----------|-------|-------------|------------------|
-| A/25 ILE CD1 | B/132 HIS ring1 |      | too_close | 3.44  | 36.9        | d -0.04          |
-| A/25 ILE CG1 | A/42 HIS ring1  |      | too_close | 3.38  | 57.3        | d -0.09          |
-| B/25 ILE CG2 | A/132 HIS ring1 |      | too_close | 3.30  | 22.8        | x_ring_min -0.22 |
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>| donor        | ring            | conf | category  | d (A) | theta (deg) | beyond           | B           |
+|--------------|-----------------|------|-----------|-------|-------------|------------------|-------------|
+| A/25 ILE CD1 | B/132 HIS ring1 |      | too_close | 3.44  | 36.9        | d -0.04          | 0.97 / 0.81 |
+| A/25 ILE CG1 | A/42 HIS ring1  |      | too_close | 3.38  | 57.3        | d -0.09          | 1.02 / 0.81 |
+| B/25 ILE CG2 | A/132 HIS ring1 |      | too_close | 3.30  | 22.8        | x_ring_min -0.22 | 1.15 / 0.82 |
 </pre></div>
 </div>
 <p>Ile A/25 CD1 sits 3.44 Å from the centroid of His B/132, 0.04 Å closer than the dictionary allows.
 <code class="docutils literal notranslate"><span class="pre">x_ring_min</span> <span class="pre">-0.22</span></code> means that Ile B/25 CG2 is 0.22 Å closer to one ring atom than the dictionary’s lower
-bound. <code class="docutils literal notranslate"><span class="pre">--light</span></code> adds the probability that each interaction exists.</p>
+bound. <code class="docutils literal notranslate"><span class="pre">B</span></code> is the B-factor of the donor atom and of the ring, relative to the mean of the model; a contact above 1.5 is
+marked <code class="docutils literal notranslate"><span class="pre">high</span></code>, and this model has none. <code class="docutils literal notranslate"><span class="pre">--light</span></code> adds the probability that each interaction exists.</p>
 </section>
 <section id="restrain">
 <h2>Restrain<a class="headerlink" href="#restrain" title="Link to this heading"></a></h2>
@@ -159,8 +160,8 @@ Finished in 5.4 s
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">restrain</span></code> adds 45 near misses, 38 <code class="docutils literal notranslate"><span class="pre">potential</span></code> and 7 <code class="docutils literal notranslate"><span class="pre">too_close</span></code>, and writes restraints for 62 donor
 atoms. The report gives, for each restrained atom, the threshold level at which it was found, <em>P</em>, the σ of
-its restraints, and its largest deviations from the dictionary in length and in angle (the angle column is
-left out here):</p>
+its restraints, and its largest deviations from the dictionary in length and in angle (the columns for
+angles and B-factors are left out here):</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>| donor        | ring            | category  | level | P    | sigma (A) | length beyond    |
 |--------------|-----------------|-----------|-------|------|-----------|------------------|
 | A/25 ILE CD1 | B/132 HIS ring1 | too_close | 0     | 0.95 | 0.051     | d -0.04          |

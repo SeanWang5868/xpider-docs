@@ -104,6 +104,16 @@ other, or in another category.
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.
 
 
+B-factors
+---------
+
+For each contact the report gives two B-factors relative to the model: that of the donor atom, and the mean of the side chain
+of the ring residue (atoms beyond CB), each divided by the mean B-factor of all atoms except hydrogens. A value of 1 is
+average for the model. Alternative conformations have their own values. A contact is marked ``high`` when one of the two is
+above 1.5 (setting ``high_b``). The mark is a hint: it changes neither the category, nor *P*, nor the restraints. See
+:doc:`interpreting`.
+
+
 Contacts with symmetry copies
 -----------------------------
 
@@ -160,11 +170,11 @@ Top-level keys:
 ``mode``
    ``"detect"`` or ``"restrain"``
 ``metadata``
-   Versions, settings and digest, input file and sha256, resolution, monomer library, parameter files and their
+   Versions, settings and digest, input file and sha256, resolution, mean B-factor (``b_mean``), monomer library, parameter files and their
    sha256, light-model status, alternative conformations
 ``summary``
-   Number of contacts per category, number restrained, and with ``--sym-contacts`` the number of contacts with symmetry
-   copies, which are part of the other counts
+   Number of contacts per category, number restrained, number with a high B-factor (``high_b``), and with
+   ``--sym-contacts`` the number of contacts with symmetry copies. The last two are part of the other counts
 ``sites``
    One entry per contact (below)
 ``suspects``
@@ -187,6 +197,10 @@ Main keys of a contact:
    Alternative conformation and its occupancy (empty when there is none)
 ``symmetry``
    With ``--sym-contacts``: symmetry code of the copy that the donor is in, empty for contacts inside the model
+``b_donor``, ``b_ring``
+   B-factor of the donor atom, and mean of the ring side chain (Å²)
+``b_donor_rel``, ``b_ring_rel``, ``high_b``
+   The same divided by the mean of the model (empty when the model has no B-factors), and whether one is above the limit
 ``detected``, ``level``, ``category``
    See above
 ``p``, ``p_source``

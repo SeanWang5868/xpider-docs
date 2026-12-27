@@ -108,6 +108,14 @@ Options common to detect, restrain and refine
    because the light model was not trained on them, and no restraints, because the XH-π restraints of Servalcat do not take
    symmetry copies. The other contacts, their *P* and the restraints stay the same. Copies are only searched for crystal
    structures; for other models a note says that they were not. See :doc:`output` for the symmetry code.
+``--max-b B``
+   Leave out contacts with a high B-factor: those in which the donor atom, an atom of the ring or, for a methyl group,
+   the atom next to it is above ``B`` (Å²). It is the option ``--max-b`` of XPID, with the same meaning. The default 0
+   sets no limit. Contacts that are left out are not listed and not restrained; if the donor atom also has a contact
+   with another ring, that one is listed instead. The other contacts, their *P* and ``model_H.cif`` do not change. The
+   XH-π counts before and after a refinement do not use the limit, because the refinement changes the B-factors. A
+   limit in Å² means something different in every model; to find uncertain contacts, the B-factors in the report are
+   the better guide (see :doc:`interpreting`).
 ``--config FILE``
    JSON file that changes settings, for example ``{"weights": "W2"}``. Unknown keys stop the run. Every output
    records the full settings and a digest of them.
@@ -146,6 +154,7 @@ short steps that the screen leaves out, every warning in full, and the traceback
 
    501 contacts detected
      291 good, 141 poor geometry, 69 too close
+     20 with a high B-factor (donor or ring above 1.5 times the mean)
    Output in detect/
      report.md, xpider.json, sites.csv
    Finished in 3.0 s
@@ -200,5 +209,8 @@ The settings that can be changed with ``--config``, with their defaults:
 ``light`` (``"v2"``)
    Light model. ``"v1"`` is the slower model of xpider 0.6. ``"off"`` uses none; *P* then comes from the geometry
    models.
-``ncycle`` (``10``), ``control`` (``false``), ``conformers`` (``false``), ``sym_contacts`` (``false``), ``monlib`` (none)
-   As the options ``--ncycle``, ``--control``, ``--conformers``, ``--sym-contacts`` and ``--monlib``.
+``high_b`` (``1.5``)
+   A contact is marked ``high`` in the report when the B-factor of its donor atom or ring is above this multiple of the mean
+   of the model. It only changes the mark.
+``ncycle`` (``10``), ``control`` (``false``), ``conformers`` (``false``), ``sym_contacts`` (``false``), ``max_b`` (``0``), ``monlib`` (none)
+   As the options ``--ncycle``, ``--control``, ``--conformers``, ``--sym-contacts``, ``--max-b`` and ``--monlib``.

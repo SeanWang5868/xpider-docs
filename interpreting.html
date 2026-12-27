@@ -56,6 +56,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#what-the-restraints-do">What the restraints do</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reading-the-categories">Reading the categories</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#probability-p">Probability P</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#high-b-factors">High B-factors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#hints">Hints</a></li>
 </ul>
 </li>
@@ -135,6 +136,41 @@ higher-resolution structure. With the default weights, a contact with <em>P</em>
 <p><em>P</em> of an OH or SH donor and P(ring) answer different questions. P(ring) says whether the hydrogen, in this model, points
 at the ring rather than at an acceptor. <em>P</em> says how often such a contact is also seen at higher resolution. A contact with
 P(ring) below 0.5 is listed and not restrained.</p>
+</section>
+<section id="high-b-factors">
+<h2>High B-factors<a class="headerlink" href="#high-b-factors" title="Link to this heading"></a></h2>
+<p>A high B-factor means that the position of the atom is less certain. On the training set, 5% of the detected C-H and N-H
+contacts have a donor atom or a ring above 1.5 times the mean B-factor of their model:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Larger of the two relative B-factors</p></th>
+<th class="head"><p>Detected contacts</p></th>
+<th class="head"><p>Also present at higher resolution</p></th>
+<th class="head"><p>Mean <em>P</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>up to 1.5</p></td>
+<td><p>54,026</p></td>
+<td><p>84%</p></td>
+<td><p>0.84</p></td>
+</tr>
+<tr class="row-odd"><td><p>above 1.5</p></td>
+<td><p>2,810</p></td>
+<td><p>67%</p></td>
+<td><p>0.70</p></td>
+</tr>
+<tr class="row-even"><td><p>above 2</p></td>
+<td><p>497</p></td>
+<td><p>57%</p></td>
+<td><p>0.63</p></td>
+</tr>
+</tbody>
+</table>
+<p>Near misses show no such loss: 20% are present above 1.5 and 17% below.</p>
+<p><em>P</em> of C-H and N-H donors in X-ray models already includes the B-factors, so do not lower it again. <em>P</em> of OH and SH
+donors and of cryo-EM models does not include them: there a contact marked <code class="docutils literal notranslate"><span class="pre">high</span></code> is less certain than its <em>P</em> says.
+Look at the density of a marked contact before you rely on it, above all if it is <code class="docutils literal notranslate"><span class="pre">good</span></code> and no other sign points to it.</p>
 </section>
 <section id="hints">
 <h2>Hints<a class="headerlink" href="#hints" title="Link to this heading"></a></h2>

@@ -104,6 +104,12 @@ model (crystal packing), as in XPID. They are detected at the standard threshold
 get no P and no restraints. The other contacts, their P and the restraints do not change.</p></li>
 <li><p>With <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>, <code class="docutils literal notranslate"><span class="pre">xpider.json</span></code> and <code class="docutils literal notranslate"><span class="pre">sites.csv</span></code> give the symmetry code of the copy (<code class="docutils literal notranslate"><span class="pre">symmetry</span></code>), and <code class="docutils literal notranslate"><span class="pre">refine</span></code>
 counts these contacts in a column of their own.</p></li>
+<li><p>The report, <code class="docutils literal notranslate"><span class="pre">sites.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">xpider.json</span></code> give the B-factors of the donor atom and of the ring relative to the mean of the
+model, and mark a contact as <code class="docutils literal notranslate"><span class="pre">high</span></code> when one is above 1.5 (setting <code class="docutils literal notranslate"><span class="pre">high_b</span></code>). This is a hint. Categories, P and
+restraints do not change.</p></li>
+<li><p>New option <code class="docutils literal notranslate"><span class="pre">--max-b</span> <span class="pre">B</span></code> for <code class="docutils literal notranslate"><span class="pre">detect</span></code>, <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code>: leave out contacts with a donor or ring atom above this
+B-factor (Å²), as in XPID. The default is no limit.</p></li>
+<li><p>A wrong setting or settings file now gives a one-line error instead of a traceback.</p></li>
 </ul>
 </section>
 <section id="id1">

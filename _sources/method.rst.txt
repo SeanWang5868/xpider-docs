@@ -70,7 +70,7 @@ higher-resolution structure of the same protein.
   the B-factors of the two residues;
 - the share of 256 small random rotations of the two residues, scaled by the same error, in which the contact is still
   detected;
-- B-factors, occupancy, residue types, donor class, resolution and Rfree.
+- B-factors (absolute, and relative to the mean of the model), occupancy, residue types, donor class, resolution and Rfree.
 
 It was trained on 140,545 contacts from 781 pairs of structures of the same protein, one at lower and one at higher
 resolution. Each contact in the lower-resolution structure is labelled by whether the higher-resolution structure has

@@ -52,6 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Output files</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#contacts-and-categories">Contacts and categories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#b-factors">B-factors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#contacts-with-symmetry-copies">Contacts with symmetry copies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#probability-p">Probability P</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xpider-json">xpider.json</a></li>
@@ -230,6 +231,14 @@ other, or in another category.</p>
 <p><code class="docutils literal notranslate"><span class="pre">level</span></code> is the first XPID threshold set that detects the donor atom: 0 standard, 1 +0.1 Å and +3°,
 2 +0.2 Å and +7°, 3 +0.3 Å and +10°.</p>
 </section>
+<section id="b-factors">
+<h2>B-factors<a class="headerlink" href="#b-factors" title="Link to this heading"></a></h2>
+<p>For each contact the report gives two B-factors relative to the model: that of the donor atom, and the mean of the side chain
+of the ring residue (atoms beyond CB), each divided by the mean B-factor of all atoms except hydrogens. A value of 1 is
+average for the model. Alternative conformations have their own values. A contact is marked <code class="docutils literal notranslate"><span class="pre">high</span></code> when one of the two is
+above 1.5 (setting <code class="docutils literal notranslate"><span class="pre">high_b</span></code>). The mark is a hint: it changes neither the category, nor <em>P</em>, nor the restraints. See
+<a class="reference internal" href="interpreting.html"><span class="doc">Interpreting the results</span></a>.</p>
+</section>
 <section id="contacts-with-symmetry-copies">
 <h2>Contacts with symmetry copies<a class="headerlink" href="#contacts-with-symmetry-copies" title="Link to this heading"></a></h2>
 <p>With <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>, contacts with symmetry copies of the model are listed too. The ring is in the model and the donor in
@@ -292,11 +301,11 @@ geometry and resolution</p></td>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">mode</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;detect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;restrain&quot;</span></code></p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">metadata</span></code></dt><dd><p>Versions, settings and digest, input file and sha256, resolution, monomer library, parameter files and their
+<dt><code class="docutils literal notranslate"><span class="pre">metadata</span></code></dt><dd><p>Versions, settings and digest, input file and sha256, resolution, mean B-factor (<code class="docutils literal notranslate"><span class="pre">b_mean</span></code>), monomer library, parameter files and their
 sha256, light-model status, alternative conformations</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">summary</span></code></dt><dd><p>Number of contacts per category, number restrained, and with <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> the number of contacts with symmetry
-copies, which are part of the other counts</p>
+<dt><code class="docutils literal notranslate"><span class="pre">summary</span></code></dt><dd><p>Number of contacts per category, number restrained, number with a high B-factor (<code class="docutils literal notranslate"><span class="pre">high_b</span></code>), and with
+<code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> the number of contacts with symmetry copies. The last two are part of the other counts</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">sites</span></code></dt><dd><p>One entry per contact (below)</p>
 </dd>
@@ -319,6 +328,10 @@ each run (<code class="docutils literal notranslate"><span class="pre">arms</spa
 <dt><code class="docutils literal notranslate"><span class="pre">altloc</span></code>, <code class="docutils literal notranslate"><span class="pre">occupancy</span></code></dt><dd><p>Alternative conformation and its occupancy (empty when there is none)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">symmetry</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>: symmetry code of the copy that the donor is in, empty for contacts inside the model</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">b_donor</span></code>, <code class="docutils literal notranslate"><span class="pre">b_ring</span></code></dt><dd><p>B-factor of the donor atom, and mean of the ring side chain (Å²)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">b_donor_rel</span></code>, <code class="docutils literal notranslate"><span class="pre">b_ring_rel</span></code>, <code class="docutils literal notranslate"><span class="pre">high_b</span></code></dt><dd><p>The same divided by the mean of the model (empty when the model has no B-factors), and whether one is above the limit</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">detected</span></code>, <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code></dt><dd><p>See above</p>
 </dd>
