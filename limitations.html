@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Limitations &mdash; xpider 0.7.1</title>
+  <title>Limitations &mdash; xpider 0.7.3</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5a057da9"></script>
+      <script src="_static/documentation_options.js?v=c98573da"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/xpider.js?v=6d385923"></script>
@@ -87,13 +87,29 @@
 <ul class="simple">
 <li><p>The diffraction data do not confirm individual XH-π restraints at 1.5 to 3 Å resolution. Do not expect
 Rfree to improve.</p></li>
-<li><p>Conformational changes (rotamers, Asn/Gln/His flips) are suggested but never applied.</p></li>
+<li><p>Conformational changes are suggested but not applied, with one exception: <code class="docutils literal notranslate"><span class="pre">--remodel</span></code> and <code class="docutils literal notranslate"><span class="pre">remodel</span> <span class="pre">--apply</span></code> rebuild Leu,
+Val, Ile, Thr and Met side chains. Asn/Gln/His flips are never applied.</p></li>
+<li><p><strong>Rebuilt side chains can be wrong.</strong> In a test on 376 proteins, 94% of the changes were right where the structure at higher
+resolution was clear, and 74% when unclear cases are counted as well. Check every change in the map. The step finds only
+about a third (36%) of the wrong side chains.</p></li>
+<li><p>Rebuilding side chains did not measurably improve the XH-π contacts, and Rfree hardly changes (-0.0004 on average). A
+lower Rfree is no evidence for the changes, because changes that make the fit worse are taken back.</p></li>
+<li><p>The accuracy was measured with the free reflections included in the choice of the rotamer. The program leaves them out,
+so that Rfree stays independent. In 20 crystals 80 of 94 decisions were the same both ways; the others had scores near
+the limits.</p></li>
+<li><p>The rebuilding needs amplitudes from an X-ray crystal structure. It was not tested with cryo-EM maps, twinned data or side
+chains with alternative conformations, which it leaves alone, and it was not compared with other programs.</p></li>
 <li><p>The direction of an OH or SH hydrogen that has a ring but no hydrogen-bond acceptor nearby is uncertain
 (see <a class="reference internal" href="validation.html"><span class="doc">Validation</span></a>).</p></li>
 <li><p>Contacts with symmetry copies of the model are only listed, with <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>. They get no <em>P</em> and no restraints.
 In the choice of an OH or SH direction, atoms and rings of symmetry copies are always considered.</p></li>
-<li><p>The light model was trained on X-ray models only. Cryo-EM models get <em>P</em> from a geometry model,
-and refinement against cryo-EM maps has not been evaluated.</p></li>
+<li><p>The light model was trained on X-ray models. For cryo-EM models its <em>P</em> is calibrated on cryo-EM models between 2.8 and
+4.0 Å (see <a class="reference internal" href="method.html"><span class="doc">Method</span></a>); outside this range it is extrapolated. The calibration is provisional. The value for OH and SH
+donors rests on 134 contacts.</p></li>
+<li><p>Restraints in cryo-EM refinement are experimental, but switched on as for X-ray data. In a small test (12
+simulated and 12 real maps) they did not make the models better: atoms of contacts that are present in a better
+structure moved closer to it by 0.3 to 0.4%, atoms of contacts that are absent moved away by 0.2 to 0.7%. The number of
+XH-π contacts increased by 2 to 6%, which is no sign of a better model.</p></li>
 <li><p>The B-factor hint compares atoms within one model. It does not help when all atoms have the same B-factor, and it is wrong
 when the B-factor column holds something else, such as the confidence (pLDDT) of a predicted model or B-factors without
 the TLS contribution. The same applies to <em>P</em>, which uses the B-factors of C-H and N-H contacts.</p></li>

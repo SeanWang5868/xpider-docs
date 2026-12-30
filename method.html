@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Method &mdash; xpider 0.7.1</title>
+  <title>Method &mdash; xpider 0.7.3</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5a057da9"></script>
+      <script src="_static/documentation_options.js?v=c98573da"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/xpider.js?v=6d385923"></script>
@@ -58,6 +58,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#restraint-dictionary">Restraint dictionary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#probability">Probability</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#polar-network">Polar network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#side-chains-in-a-wrong-rotamer">Side chains in a wrong rotamer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#restraints">Restraints</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#alternative-conformations">Alternative conformations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#conformer-search">Conformer search</a></li>
@@ -159,8 +160,21 @@ it. A second model without DPI and Rfree is used for X-ray models whose DPI cann
 <p><strong>OH and SH donors.</strong> <em>P</em> depends only on the level at which the contact is detected with the chosen hydrogen
 direction: 0.62 at the standard thresholds, and 0.18, 0.10 and 0.02 at levels 1, 2 and 3. These are the shares of 827
 training contacts that are present at higher resolution.</p>
-<p><strong>Cryo-EM models.</strong> The light model does not apply. <em>P</em> of C-H and N-H donors comes from a logistic model on the geometry,
-threshold level and resolution.</p>
+<p><strong>Cryo-EM models.</strong> Contacts in a cryo-EM model are less often confirmed than contacts in an X-ray model of the same
+resolution, so <em>P</em> needs a calibration of its own. It was fitted on 94 cryo-EM models between 2.8 and 4.0 Å. The reference was
+a cryo-EM model of the same protein better than 2.2 Å that was deposited later, for proteins without an earlier structure
+better than 2.5 Å.</p>
+<ul class="simple">
+<li><p>C-H and N-H donors: <em>P</em> of the light model without DPI and Rfree, with a new intercept and slope on its logit, separately
+for detected contacts and near misses. <em>P</em> becomes lower: in the 94 models 65% of the detected contacts were present in
+the reference, and the mean <em>P</em> without the calibration was 0.76.</p></li>
+<li><p>OH and SH donors: 0.22 at the standard thresholds instead of 0.62; the other levels keep their values.</p></li>
+</ul>
+<p>This <em>P</em> is provisional: it rests on 94 models, and outside 2.8 to 4.0 Å it is extrapolated.</p>
+<p>A model counts as cryo-EM when its file says so, or when the file gives no method and it is refined against a map.</p>
+<p><strong>Without the light model.</strong> When the light model cannot be used, <em>P</em> of C-H and N-H donors comes from a logistic model on the
+geometry, threshold level and resolution, fitted on the same training contacts from X-ray models. For cryo-EM models it has
+its own calibration.</p>
 <p>The light model of xpider 0.6, which ran XPID on 200 perturbed copies of the model, is still available with the
 setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code>. Both have the same accuracy; the new one is about 40 to 120 times faster.</p>
 <p>The sha256 of every parameter file is written into every output.</p>
@@ -171,6 +185,30 @@ setting <code class="docutils literal notranslate"><span class="pre">&quot;light
 around them, by maximising a score that counts hydrogen bonds and penalises clashes. Flips are reported as hints and
 are never applied. The directions of NH3+ hydrogens and the protonation of His are written into <code class="docutils literal notranslate"><span class="pre">model_H.cif</span></code>.</p>
 </section>
+<section id="side-chains-in-a-wrong-rotamer">
+<h2>Side chains in a wrong rotamer<a class="headerlink" href="#side-chains-in-a-wrong-rotamer" title="Link to this heading"></a></h2>
+<p>This step is off by default (<code class="docutils literal notranslate"><span class="pre">xpider</span> <span class="pre">remodel</span></code>, <code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">--remodel</span></code>). It decides from the diffraction data which rotamer a
+side chain has. XH-π interactions have no influence on the decision.</p>
+<ol class="arabic simple">
+<li><p>A batch of side chains more than 6 Å apart, at most a tenth of the model, is removed. The rest is refined for 20 cycles,
+so that the model does not remember the removed side chains. The bulk solvent is kept out of the space of all their
+rotamers.</p></li>
+<li><p>Each side chain is built in every rotamer of the backbone-dependent rotamer library of Shapovalov and Dunbrack
+(<em>Structure</em> 19, 844-858, 2011), with angles up to 20° around it.</p></li>
+<li><p>The score of a rotamer combines the likelihood of the measured amplitudes, the frequency of the rotamer in the library, its
+contacts with other atoms, and a bonus for the present rotamer. The weights were fitted on crystal structures for which
+the same protein is known at higher resolution. The free reflections are left out.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">--apply</span></code>, Leu, Val, Ile, Thr and Met side chains whose best other rotamer has a score of at least 0.95 are rebuilt.
+Of two changes closer than 3 Å only the one with the higher score is made.</p></li>
+<li><p>The model is refined with and without the changes, twice each. A change is taken back when the side chain leaves its new
+rotamer or overlaps with other atoms. When the likelihood of the model is worse than without the changes, the change
+with the lowest score is taken back too. If two more rounds do not help, all are taken back.</p></li>
+</ol>
+<p>The rebuilt model gets the usual XH-π restraints. In a test on 160 crystals they did no measurable harm to rebuilt side chains.</p>
+<p>The scores depend a little on which side chains are removed together. With <code class="docutils literal notranslate"><span class="pre">--sidechains</span> <span class="pre">sites</span></code> instead of <code class="docutils literal notranslate"><span class="pre">all</span></code> the
+batches are different: in 19 crystals the decision was the same for 99.5% of the side chains, but only 64 of the 74 changes with
+a score of at least 0.95 in one of the two were found by both.</p>
+</section>
 <section id="restraints">
 <h2>Restraints<a class="headerlink" href="#restraints" title="Link to this heading"></a></h2>
 <p>Each restrained contact gets</p>
@@ -179,7 +217,9 @@ are never applied. The directions of NH3+ hydrogens and the protonation of His a
 <li><p>interval restraints on the height above the ring plane and the in-plane offset;</p></li>
 <li><p>lower-bound restraints between X, H and each ring atom.</p></li>
 </ul>
-<p>The interval is the dictionary interval. Every restraint on a donor atom has the same σ, set by <em>P</em>. With the
+<p>The interval is the dictionary interval. For a cryo-EM refinement, Servalcat keeps the hydrogen atoms at nuclear X-H distances,
+about 0.1 Å longer than for X-ray data. The intervals of the hydrogen were derived a second time for these distances, from the
+same interactions, and the restraints use them. Every restraint on a donor atom has the same σ, set by <em>P</em>. With the
 default weights (<code class="docutils literal notranslate"><span class="pre">W1</span></code>) σ = 0.05 Å / √P, so a contact with <em>P</em> = 1 gets σ = 0.05 Å and one with <em>P</em> = 0.25 gets
 σ = 0.1 Å. By default only the donor atom with the highest <em>P</em> is restrained for each pair of donor residue and
 ring.</p>

@@ -3,13 +3,29 @@ Limitations
 
 - The diffraction data do not confirm individual XH-π restraints at 1.5 to 3 Å resolution. Do not expect
   Rfree to improve.
-- Conformational changes (rotamers, Asn/Gln/His flips) are suggested but never applied.
+- Conformational changes are suggested but not applied, with one exception: ``--remodel`` and ``remodel --apply`` rebuild Leu,
+  Val, Ile, Thr and Met side chains. Asn/Gln/His flips are never applied.
+- **Rebuilt side chains can be wrong.** In a test on 376 proteins, 94% of the changes were right where the structure at higher
+  resolution was clear, and 74% when unclear cases are counted as well. Check every change in the map. The step finds only
+  about a third (36%) of the wrong side chains.
+- Rebuilding side chains did not measurably improve the XH-π contacts, and Rfree hardly changes (-0.0004 on average). A
+  lower Rfree is no evidence for the changes, because changes that make the fit worse are taken back.
+- The accuracy was measured with the free reflections included in the choice of the rotamer. The program leaves them out,
+  so that Rfree stays independent. In 20 crystals 80 of 94 decisions were the same both ways; the others had scores near
+  the limits.
+- The rebuilding needs amplitudes from an X-ray crystal structure. It was not tested with cryo-EM maps, twinned data or side
+  chains with alternative conformations, which it leaves alone, and it was not compared with other programs.
 - The direction of an OH or SH hydrogen that has a ring but no hydrogen-bond acceptor nearby is uncertain
   (see :doc:`validation`).
 - Contacts with symmetry copies of the model are only listed, with ``--sym-contacts``. They get no *P* and no restraints.
   In the choice of an OH or SH direction, atoms and rings of symmetry copies are always considered.
-- The light model was trained on X-ray models only. Cryo-EM models get *P* from a geometry model,
-  and refinement against cryo-EM maps has not been evaluated.
+- The light model was trained on X-ray models. For cryo-EM models its *P* is calibrated on cryo-EM models between 2.8 and
+  4.0 Å (see :doc:`method`); outside this range it is extrapolated. The calibration is provisional. The value for OH and SH
+  donors rests on 134 contacts.
+- Restraints in cryo-EM refinement are experimental, but switched on as for X-ray data. In a small test (12
+  simulated and 12 real maps) they did not make the models better: atoms of contacts that are present in a better
+  structure moved closer to it by 0.3 to 0.4%, atoms of contacts that are absent moved away by 0.2 to 0.7%. The number of
+  XH-π contacts increased by 2 to 6%, which is no sign of a better model.
 - The B-factor hint compares atoms within one model. It does not help when all atoms have the same B-factor, and it is wrong
   when the B-factor column holds something else, such as the confidence (pLDDT) of a predicted model or B-factors without
   the TLS contribution. The same applies to *P*, which uses the B-factors of C-H and N-H contacts.

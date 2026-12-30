@@ -80,8 +80,23 @@ it. A second model without DPI and Rfree is used for X-ray models whose DPI cann
 direction: 0.62 at the standard thresholds, and 0.18, 0.10 and 0.02 at levels 1, 2 and 3. These are the shares of 827
 training contacts that are present at higher resolution.
 
-**Cryo-EM models.** The light model does not apply. *P* of C-H and N-H donors comes from a logistic model on the geometry,
-threshold level and resolution.
+**Cryo-EM models.** Contacts in a cryo-EM model are less often confirmed than contacts in an X-ray model of the same
+resolution, so *P* needs a calibration of its own. It was fitted on 94 cryo-EM models between 2.8 and 4.0 Å. The reference was
+a cryo-EM model of the same protein better than 2.2 Å that was deposited later, for proteins without an earlier structure
+better than 2.5 Å.
+
+- C-H and N-H donors: *P* of the light model without DPI and Rfree, with a new intercept and slope on its logit, separately
+  for detected contacts and near misses. *P* becomes lower: in the 94 models 65% of the detected contacts were present in
+  the reference, and the mean *P* without the calibration was 0.76.
+- OH and SH donors: 0.22 at the standard thresholds instead of 0.62; the other levels keep their values.
+
+This *P* is provisional: it rests on 94 models, and outside 2.8 to 4.0 Å it is extrapolated.
+
+A model counts as cryo-EM when its file says so, or when the file gives no method and it is refined against a map.
+
+**Without the light model.** When the light model cannot be used, *P* of C-H and N-H donors comes from a logistic model on the
+geometry, threshold level and resolution, fitted on the same training contacts from X-ray models. For cryo-EM models it has
+its own calibration.
 
 The light model of xpider 0.6, which ran XPID on 200 perturbed copies of the model, is still available with the
 setting ``"light": "v1"``. Both have the same accuracy; the new one is about 40 to 120 times faster.
@@ -97,6 +112,33 @@ around them, by maximising a score that counts hydrogen bonds and penalises clas
 are never applied. The directions of NH3+ hydrogens and the protonation of His are written into ``model_H.cif``.
 
 
+Side chains in a wrong rotamer
+------------------------------
+
+This step is off by default (``xpider remodel``, ``refine --remodel``). It decides from the diffraction data which rotamer a
+side chain has. XH-π interactions have no influence on the decision.
+
+1. A batch of side chains more than 6 Å apart, at most a tenth of the model, is removed. The rest is refined for 20 cycles,
+   so that the model does not remember the removed side chains. The bulk solvent is kept out of the space of all their
+   rotamers.
+2. Each side chain is built in every rotamer of the backbone-dependent rotamer library of Shapovalov and Dunbrack
+   (*Structure* 19, 844-858, 2011), with angles up to 20° around it.
+3. The score of a rotamer combines the likelihood of the measured amplitudes, the frequency of the rotamer in the library, its
+   contacts with other atoms, and a bonus for the present rotamer. The weights were fitted on crystal structures for which
+   the same protein is known at higher resolution. The free reflections are left out.
+4. With ``--apply``, Leu, Val, Ile, Thr and Met side chains whose best other rotamer has a score of at least 0.95 are rebuilt.
+   Of two changes closer than 3 Å only the one with the higher score is made.
+5. The model is refined with and without the changes, twice each. A change is taken back when the side chain leaves its new
+   rotamer or overlaps with other atoms. When the likelihood of the model is worse than without the changes, the change
+   with the lowest score is taken back too. If two more rounds do not help, all are taken back.
+
+The rebuilt model gets the usual XH-π restraints. In a test on 160 crystals they did no measurable harm to rebuilt side chains.
+
+The scores depend a little on which side chains are removed together. With ``--sidechains sites`` instead of ``all`` the
+batches are different: in 19 crystals the decision was the same for 99.5% of the side chains, but only 64 of the 74 changes with
+a score of at least 0.95 in one of the two were found by both.
+
+
 Restraints
 ----------
 
@@ -106,7 +148,9 @@ Each restrained contact gets
 - interval restraints on the height above the ring plane and the in-plane offset;
 - lower-bound restraints between X, H and each ring atom.
 
-The interval is the dictionary interval. Every restraint on a donor atom has the same σ, set by *P*. With the
+The interval is the dictionary interval. For a cryo-EM refinement, Servalcat keeps the hydrogen atoms at nuclear X-H distances,
+about 0.1 Å longer than for X-ray data. The intervals of the hydrogen were derived a second time for these distances, from the
+same interactions, and the restraints use them. Every restraint on a donor atom has the same σ, set by *P*. With the
 default weights (``W1``) σ = 0.05 Å / √P, so a contact with *P* = 1 gets σ = 0.05 Å and one with *P* = 0.25 gets
 σ = 0.1 Å. By default only the donor atom with the highest *P* is restrained for each pair of donor residue and
 ring.

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.7.1</title>
+  <title>Commands &mdash; xpider 0.7.3</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5a057da9"></script>
+      <script src="_static/documentation_options.js?v=c98573da"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/xpider.js?v=6d385923"></script>
@@ -55,6 +55,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#xpider-detect">xpider detect</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xpider-restrain">xpider restrain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xpider-refine">xpider refine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#xpider-remodel">xpider remodel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#options-common-to-detect-restrain-and-refine">Options common to detect, restrain and refine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#screen-output-and-log">Screen output and log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
@@ -97,6 +98,7 @@
 xpider detect   MODEL -o DIR [options]
 xpider restrain MODEL [DATA] -o DIR [options]
 xpider refine   MODEL DATA -o DIR [options]
+xpider remodel  MODEL DATA -o DIR [options]
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">MODEL</span></code> is an mmCIF or PDB file. <code class="docutils literal notranslate"><span class="pre">DATA</span></code> is an MTZ file with amplitudes or intensities and free-set flags.
@@ -104,7 +106,7 @@ Hydrogen atoms in the input are removed and rebuilt. <code class="docutils liter
 <section id="xpider-check">
 <h2>xpider check<a class="headerlink" href="#xpider-check" title="Link to this heading"></a></h2>
 <p>Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the rotamer
-tables, the light model, Servalcat and chapi. <code class="docutils literal notranslate"><span class="pre">--monlib</span> <span class="pre">DIR</span></code> checks that library. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>.</p>
+tables, the rotamer library, the light model, Servalcat and chapi. <code class="docutils literal notranslate"><span class="pre">--monlib</span> <span class="pre">DIR</span></code> checks that library. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>.</p>
 </section>
 <section id="xpider-detect">
 <h2>xpider detect<a class="headerlink" href="#xpider-detect" title="Link to this heading"></a></h2>
@@ -157,6 +159,11 @@ xpider<span class="w"> </span>refine<span class="w"> </span>model.cif<span class
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">--control</span></code></dt><dd><p>Also refine without XH-π restraints, with the same settings, and add a comparison table to the report.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--remodel</span></code></dt><dd><p>First rebuild side chains that are in a wrong rotamer, as <code class="docutils literal notranslate"><span class="pre">xpider</span> <span class="pre">remodel</span> <span class="pre">--apply</span></code>, then restrain and refine the new
+model. The default is off. X-ray data only. The results of this step are in <code class="docutils literal notranslate"><span class="pre">remodel/</span></code>. Contacts, <em>P</em> and restraints
+all come from the new model. With <code class="docutils literal notranslate"><span class="pre">--control</span></code>, the control starts from the new model too, so the comparison shows the
+effect of the restraints alone.</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--ncycle</span> <span class="pre">N</span></code></dt><dd><p>Refinement cycles (default 10).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--refine-h</span> <span class="pre">on|off</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">on</span></code> lets the X-ray data move hydrogen atoms. With the default <code class="docutils literal notranslate"><span class="pre">off</span></code>, hydrogen atoms move only under the
@@ -165,7 +172,9 @@ geometric restraints, including the XH-π restraints and the torsions of OH and 
 <dt><code class="docutils literal notranslate"><span class="pre">--ligand</span> <span class="pre">LIG.cif</span></code></dt><dd><p>Restraint dictionary of a ligand that is not in the monomer library (for example from AceDRG). Servalcat
 stops without one. Repeat for several ligands.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">--halfmaps</span> <span class="pre">H1</span> <span class="pre">H2</span></code>, <code class="docutils literal notranslate"><span class="pre">--map</span> <span class="pre">MAP</span></code>, <code class="docutils literal notranslate"><span class="pre">--resolution</span> <span class="pre">R</span></code></dt><dd><p>Cryo-EM data instead of an MTZ file. Refinement against cryo-EM maps has not been evaluated.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">--halfmaps</span> <span class="pre">H1</span> <span class="pre">H2</span></code>, <code class="docutils literal notranslate"><span class="pre">--map</span> <span class="pre">MAP</span></code>, <code class="docutils literal notranslate"><span class="pre">--resolution</span> <span class="pre">R</span></code></dt><dd><p>Cryo-EM data instead of an MTZ file. Use half maps if you have them: from one map Servalcat cannot estimate the noise.
+The model must be at the position of the map; deposited half maps sometimes have another origin. <code class="docutils literal notranslate"><span class="pre">refine</span></code> warns when the
+FSCaverage of the start model is below 0.3. The restraints are experimental for cryo-EM (see <a class="reference internal" href="limitations.html"><span class="doc">Limitations</span></a>).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--servalcat</span> <span class="pre">PATH</span></code></dt><dd><p>Servalcat executable (default <code class="docutils literal notranslate"><span class="pre">$XPIDER_SERVALCAT</span></code>).</p>
 </dd>
@@ -175,8 +184,35 @@ stops without one. Repeat for several ligands.</p>
 </dd>
 </dl>
 </section>
+<section id="xpider-remodel">
+<h2>xpider remodel<a class="headerlink" href="#xpider-remodel" title="Link to this heading"></a></h2>
+<p>Looks for side chains in a wrong rotamer, using the diffraction data (see <a class="reference internal" href="method.html"><span class="doc">Method</span></a>). Without <code class="docutils literal notranslate"><span class="pre">--apply</span></code> it only lists
+them and changes nothing. Needs an MTZ file with amplitudes, and Servalcat.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>remodel<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>remodel/
+xpider<span class="w"> </span>remodel<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>remodel/<span class="w"> </span>--apply<span class="w"> </span>--jobs<span class="w"> </span><span class="m">8</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--apply</span></code></dt><dd><p>Rebuild Leu, Val, Ile, Thr and Met side chains with a score of at least 0.95, refine the model with and without the
+changes, take back the changes that fail, and write <code class="docutils literal notranslate"><span class="pre">remodelled.cif</span></code>. Everything else in the model stays as it was:
+alternative conformations, ligands, B-factors and header. Waters in the way of a new side chain are removed. The input
+file is never changed.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--sidechains</span> <span class="pre">all|sites</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">all</span></code> (default) examines every side chain. <code class="docutils literal notranslate"><span class="pre">sites</span></code> examines only those of XH-π contacts and near misses, and those within
+6 Å of them. In most proteins this is still about 90% of all side chains, so it saves little time.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--p</span> <span class="pre">P</span></code>, <code class="docutils literal notranslate"><span class="pre">--list-p</span> <span class="pre">P</span></code></dt><dd><p>The score needed to rebuild a side chain (default 0.95) and to list it (default 0.80). Only 0.95 was tested on fresh
+structures; lower values rebuild more side chains wrongly.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--ligand</span></code>, <code class="docutils literal notranslate"><span class="pre">--servalcat</span></code></dt><dd><p>As for <code class="docutils literal notranslate"><span class="pre">refine</span></code>.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">--jobs</span></code> sets how many omit models are refined at the same time. A model with 350 side chains took
+about 20 minutes of computing time, or 3 to 5 minutes with <code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">8</span></code>.</p>
+</section>
 <section id="options-common-to-detect-restrain-and-refine">
 <h2>Options common to detect, restrain and refine<a class="headerlink" href="#options-common-to-detect-restrain-and-refine" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">remodel</span></code> has the options below except <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> and <code class="docutils literal notranslate"><span class="pre">--max-b</span></code>.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">DIR</span></code></dt><dd><p>Output directory. Created if needed; files in it are overwritten.</p>
 </dd>
@@ -201,7 +237,7 @@ the better guide (see <a class="reference internal" href="interpreting.html"><sp
 <dt><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code></dt><dd><p>JSON file that changes settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;weights&quot;:</span> <span class="pre">&quot;W2&quot;}</span></code>. Unknown keys stop the run. Every output
 records the full settings and a digest of them.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for the conformer search, and for the light model with the setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code> (default 4, or
+<dt><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">N</span></code></dt><dd><p>Processes for <code class="docutils literal notranslate"><span class="pre">remodel</span></code>, for the conformer search, and for the light model with the setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code> (default 4, or
 fewer if the computer has fewer cores). The results do not depend on the number of processes.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-v</span></code></dt><dd><p>Print every message of XPID and gemmi in full when it comes, the short steps, and the full traceback of an
@@ -283,6 +319,11 @@ models.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">high_b</span></code> (<code class="docutils literal notranslate"><span class="pre">1.5</span></code>)</dt><dd><p>A contact is marked <code class="docutils literal notranslate"><span class="pre">high</span></code> in the report when the B-factor of its donor atom or ring is above this multiple of the mean
 of the model. It only changes the mark.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">remodel</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">remodel_scope</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">remodel_p</span></code> (<code class="docutils literal notranslate"><span class="pre">0.95</span></code>), <code class="docutils literal notranslate"><span class="pre">remodel_list_p</span></code> (<code class="docutils literal notranslate"><span class="pre">0.80</span></code>)</dt><dd><p>As <code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">--remodel</span></code> and the options <code class="docutils literal notranslate"><span class="pre">--sidechains</span></code>, <code class="docutils literal notranslate"><span class="pre">--p</span></code> and <code class="docutils literal notranslate"><span class="pre">--list-p</span></code> of <code class="docutils literal notranslate"><span class="pre">remodel</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">remodel_residues</span></code> (<code class="docutils literal notranslate"><span class="pre">[&quot;LEU&quot;,</span> <span class="pre">&quot;VAL&quot;,</span> <span class="pre">&quot;ILE&quot;,</span> <span class="pre">&quot;THR&quot;,</span> <span class="pre">&quot;MET&quot;]</span></code>)</dt><dd><p>Residue types that may be rebuilt. Ser, Cys and Asp can be added, but too few of them were tested to know how often a
+change is right.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">ncycle</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">control</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">conformers</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">sym_contacts</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code>), <code class="docutils literal notranslate"><span class="pre">max_b</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>), <code class="docutils literal notranslate"><span class="pre">monlib</span></code> (none)</dt><dd><p>As the options <code class="docutils literal notranslate"><span class="pre">--ncycle</span></code>, <code class="docutils literal notranslate"><span class="pre">--control</span></code>, <code class="docutils literal notranslate"><span class="pre">--conformers</span></code>, <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code>, <code class="docutils literal notranslate"><span class="pre">--max-b</span></code> and <code class="docutils literal notranslate"><span class="pre">--monlib</span></code>.</p>
 </dd>

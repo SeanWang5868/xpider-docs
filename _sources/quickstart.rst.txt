@@ -143,6 +143,7 @@ With ``--control``, the report ends with a comparison of the two runs:
    |                                       | control | XH-pi restraints |
    |---------------------------------------|---------|------------------|
    | Rfree                                 | 0.2328  | 0.2326           |
+   | Rfree - Rwork                         | 0.0669  | 0.0667           |
    | bond r.m.s.d. (A)                     | 0.0125  | 0.0125           |
    | XH-pi detected (all)                  | 44      | 46               |
    | restrained sites detected             | 31      | 33               |

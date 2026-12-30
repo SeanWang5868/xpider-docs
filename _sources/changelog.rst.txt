@@ -6,6 +6,48 @@ Click a version series to see its versions.
 0.7
 ---
 
+0.7.3
+~~~~~
+
+- **New command** ``xpider remodel``**: side chains in a wrong rotamer.** It scores every rotamer of a side chain against
+  the X-ray data and lists the side chains that are probably wrong. With ``--apply`` it rebuilds Leu, Val, Ile, Thr and
+  Met side chains with a score of at least 0.95, refines the model with and without the changes, and takes back those that
+  fail. In a test on 376 proteins 94% of the changes were right where the structure at higher resolution was clear, and 74% of
+  all changes.
+- New option ``refine --remodel``: run this step first, then restrain and refine the new model. It is off by default; without
+  it, results do not change.
+- XH-π interactions do not influence the choice of a rotamer, and the free reflections are left out of it.
+- xpider now includes the backbone-dependent rotamer library of Shapovalov and Dunbrack (2011) in a compact form. It is under
+  the Open Data Commons Attribution License. ``xpider check`` shows it.
+
+0.7.2
+~~~~~
+
+- **Cryo-EM refinement: restraints for the right hydrogen distances.** Servalcat keeps hydrogen atoms at nuclear X-H
+  distances for cryo-EM maps, about 0.1 Å longer than for X-ray data. The restraints on the hydrogen (``dH`` and its distance to
+  the ring atoms) now use dictionary intervals for these distances. The other restraints and all X-ray restraints do not
+  change. ``xpider.json`` records the choice (``hydrogen_distance``); the setting ``hydrogen_distance`` can fix it.
+- After a cryo-EM refinement the contacts are compared with the dictionary at X-ray distances, as before the refinement. The
+  output model is not changed.
+- **P of detected contacts without a light-model P (cryo-EM models, X-ray models that the light model cannot use, and OH and
+  SH donors in ``detect --light``) is now the P of the donor atom**, as for all other contacts. Before, it was the P that
+  any atom of the donor residue has the contact, which is higher: mean 0.89 instead of 0.83 on the training set. The
+  restraints of these contacts become about 4% weaker. The setting ``"scoring": "v3"`` gives the old values.
+- ``refine`` uses ``--resolution`` for P when the model file has no resolution.
+- **P of cryo-EM models is now calibrated on cryo-EM models.** Contacts in a cryo-EM model are less often present in a better
+  structure than contacts in an X-ray model of the same resolution. In 94 cryo-EM models between 2.8 and 4.0 Å, 65% of the
+  detected C-H and N-H contacts were present in a later cryo-EM model better than 2.2 Å, but the mean P was 0.76. P of these
+  contacts now comes from the light model without DPI and Rfree, followed by a calibration for cryo-EM. For OH and SH donors
+  detected at the standard thresholds P is 0.22 instead of 0.62. The restraints of these contacts become weaker. ``p_source``
+  ends in ``_em`` where the calibration was applied. The setting ``"cryo_em_p": false`` gives the P of an X-ray model.
+- P of cryo-EM models is provisional, and extrapolated outside 2.8 to 4.0 Å.
+- XH-π restraints stay on for cryo-EM maps. The report and the screen output call them experimental.
+- The report of ``refine --control`` compares Rfree - Rwork of the two runs (X-ray data).
+- A hydrogen that could not be placed (no coordinates) is left out. Before, it stopped the program.
+- ``refine`` warns when the start model hardly agrees with the cryo-EM map (FSCaverage below 0.3), for example because the
+  half maps have another origin than the model.
+- The report says how P of a cryo-EM model was calibrated, which maps were used, and what Servalcat warned about.
+
 0.7.1
 ~~~~~
 

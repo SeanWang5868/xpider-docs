@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output files &mdash; xpider 0.7.1</title>
+  <title>Output files &mdash; xpider 0.7.3</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5a057da9"></script>
+      <script src="_static/documentation_options.js?v=c98573da"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/xpider.js?v=6d385923"></script>
@@ -56,6 +56,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#b-factors">B-factors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#contacts-with-symmetry-copies">Contacts with symmetry copies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#probability-p">Probability P</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#side-chains">Side chains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xpider-json">xpider.json</a></li>
 </ul>
 </li>
@@ -152,7 +153,19 @@ Asn/Gln/His flips are not applied</p></td>
 <code class="docutils literal notranslate"><span class="pre">refined_control.mtz</span></code> the maps (cryo-EM: <code class="docutils literal notranslate"><span class="pre">..._maps.mtz</span></code> and <code class="docutils literal notranslate"><span class="pre">.mrc</span></code> files), <code class="docutils literal notranslate"><span class="pre">servalcat_xhpi.log</span></code> and
 <code class="docutils literal notranslate"><span class="pre">servalcat_control.log</span></code> the logs</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remodel.json</span></code>, <code class="docutils literal notranslate"><span class="pre">remodel.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">report.md</span></code></p></td>
+<td><p>remodel</p></td>
+<td><p>Scores of all examined side chains, and a report for reading (below)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remodelled.cif</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">remodel</span> <span class="pre">--apply</span></code></p></td>
+<td><p>The model with the rebuilt side chains (<code class="docutils literal notranslate"><span class="pre">.pdb</span></code> for a PDB file)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remodel/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">--remodel</span></code></p></td>
+<td><p>The files of the side-chain step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--conformers</span></code> with data</p></td>
 <td><p>Omit maps and alternative models</p></td>
 </tr>
@@ -281,11 +294,10 @@ it only with <code class="docutils literal notranslate"><span class="pre">--ligh
 resolution</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detected_geometry</span></code></p></td>
-<td><p>Detected contact without a light-model probability (for example a cryo-EM model): a logistic model on the
-geometry and resolution</p></td>
+<td><p>Detected contact without a light-model probability: a logistic model on the geometry and resolution</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">detected_default</span></code></p></td>
-<td><p>Detected contact without a light-model probability, when no geometry model is available: 0.877</p></td>
+<td><p>Detected contact without a light-model probability, when no geometry model is available: 0.83</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_rate</span></code></p></td>
 <td><p>None of the above: 0.121, the share of near misses present at higher resolution in the training set</p></td>
@@ -295,7 +307,54 @@ geometry and resolution</p></td>
 </tr>
 </tbody>
 </table>
+<p>In a cryo-EM model, <code class="docutils literal notranslate"><span class="pre">_em</span></code> at the end (<code class="docutils literal notranslate"><span class="pre">light_v2_nodpi_em</span></code>, <code class="docutils literal notranslate"><span class="pre">detected_geometry_em</span></code>, <code class="docutils literal notranslate"><span class="pre">fallback_em</span></code>, <code class="docutils literal notranslate"><span class="pre">oh_ring_em</span></code>) means
+that <em>P</em> was calibrated for cryo-EM (see <a class="reference internal" href="method.html"><span class="doc">Method</span></a>).</p>
 <p>With the setting <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;:</span> <span class="pre">&quot;v1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">light</span></code> and <code class="docutils literal notranslate"><span class="pre">light_platt</span></code> (near misses) mark the light model of xpider 0.6.</p>
+</section>
+<section id="side-chains">
+<h2>Side chains<a class="headerlink" href="#side-chains" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">remodel.json</span></code> and <code class="docutils literal notranslate"><span class="pre">remodel.csv</span></code> have one entry for each examined side chain:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">present</span></code>, <code class="docutils literal notranslate"><span class="pre">chi_change</span></code></p></td>
+<td><p>Side-chain angles in the model, and those of the best other rotamer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_present</span></code>, <code class="docutils literal notranslate"><span class="pre">p_change</span></code></p></td>
+<td><p>Score of the present rotamer and of the change, between 0 and 1 (<code class="docutils literal notranslate"><span class="pre">score_present</span></code> and <code class="docutils literal notranslate"><span class="pre">score_change</span></code> in
+<code class="docutils literal notranslate"><span class="pre">remodel.csv</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">another_rotamer</span></code></p></td>
+<td><p>Whether the change turns an angle by more than 60°</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">states</span></code></p></td>
+<td><p>Every rotamer with a score of at least 0.01, with the parts of its score: log-likelihood (<code class="docutils literal notranslate"><span class="pre">ll</span></code>), rotamer library
+(<code class="docutils literal notranslate"><span class="pre">log_prior</span></code>), contacts (<code class="docutils literal notranslate"><span class="pre">e_contact</span></code>, <code class="docutils literal notranslate"><span class="pre">e_polar</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">validated</span></code></p></td>
+<td><p>Whether the accuracy was tested for this residue type (Leu, Val, Ile, Thr, Met)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rebuilt</span></code>; <code class="docutils literal notranslate"><span class="pre">undone</span></code>: tried and taken back; <code class="docutils literal notranslate"><span class="pre">proposed</span></code>: would be rebuilt with <code class="docutils literal notranslate"><span class="pre">--apply</span></code>; <code class="docutils literal notranslate"><span class="pre">listed</span></code>: score
+between 0.80 and 0.95, or too close to another change; <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">validated</span></code>: another residue type with a score of at
+least 0.80; <code class="docutils literal notranslate"><span class="pre">kept</span></code>: nothing to do</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reason</span></code></p></td>
+<td><p>Why it was taken back or not proposed</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">metadata</span></code> records the rotamer library, the parameter file, the settings, and why some side chains were not examined.
+<code class="docutils literal notranslate"><span class="pre">refinement</span></code> compares the model before and after the changes. The score is not a probability: it is too high. The report
+gives the share that was right in the tests.</p>
 </section>
 <section id="xpider-json">
 <h2>xpider.json<a class="headerlink" href="#xpider-json" title="Link to this heading"></a></h2>
@@ -306,7 +365,8 @@ geometry and resolution</p></td>
 <dt><code class="docutils literal notranslate"><span class="pre">mode</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;detect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;restrain&quot;</span></code></p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">metadata</span></code></dt><dd><p>Versions, settings and digest, input file and sha256, resolution, mean B-factor (<code class="docutils literal notranslate"><span class="pre">b_mean</span></code>), monomer library, parameter files and their
-sha256, light-model status, alternative conformations</p>
+sha256, light-model status, alternative conformations, X-H distance the restraints are for (<code class="docutils literal notranslate"><span class="pre">hydrogen_distance</span></code>: <code class="docutils literal notranslate"><span class="pre">xray</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">nuclear</span></code> for cryo-EM)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">summary</span></code></dt><dd><p>Number of contacts per category, number restrained, number with a high B-factor (<code class="docutils literal notranslate"><span class="pre">high_b</span></code>), and with
 <code class="docutils literal notranslate"><span class="pre">--sym-contacts</span></code> the number of contacts with symmetry copies. The last two are part of the other counts</p>
@@ -321,6 +381,8 @@ sha256, light-model status, alternative conformations</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">refine</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">refine</span></code>: Servalcat version, settings, the number of XH-π before refinement (<code class="docutils literal notranslate"><span class="pre">start</span></code>), the results of
 each run (<code class="docutils literal notranslate"><span class="pre">arms</span></code>), and the comparison with the control</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">remodel</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">--remodel</span></code>: the number of side chains rebuilt, taken back and listed, and the contacts of each</p>
 </dd>
 </dl>
 <p>Main keys of a contact:</p>

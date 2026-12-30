@@ -45,6 +45,15 @@ Output files
        ``refined_xhpi.mmcif`` and ``refined_control.mmcif`` are the refined models, ``refined_xhpi.mtz`` and
        ``refined_control.mtz`` the maps (cryo-EM: ``..._maps.mtz`` and ``.mrc`` files), ``servalcat_xhpi.log`` and
        ``servalcat_control.log`` the logs
+   * - ``remodel.json``, ``remodel.csv``, ``report.md``
+     - remodel
+     - Scores of all examined side chains, and a report for reading (below)
+   * - ``remodelled.cif``
+     - ``remodel --apply``
+     - The model with the rebuilt side chains (``.pdb`` for a PDB file)
+   * - ``remodel/``
+     - ``refine --remodel``
+     - The files of the side-chain step
    * - ``alternatives/``
      - ``--conformers`` with data
      - Omit maps and alternative models
@@ -151,16 +160,53 @@ it only with ``--light``. ``p_source`` records where it came from:
      - Near miss without a light-model probability: a logistic model on the XPID geometry, threshold level and
        resolution
    * - ``detected_geometry``
-     - Detected contact without a light-model probability (for example a cryo-EM model): a logistic model on the
-       geometry and resolution
+     - Detected contact without a light-model probability: a logistic model on the geometry and resolution
    * - ``detected_default``
-     - Detected contact without a light-model probability, when no geometry model is available: 0.877
+     - Detected contact without a light-model probability, when no geometry model is available: 0.83
    * - ``base_rate``
      - None of the above: 0.121, the share of near misses present at higher resolution in the training set
    * - ``symmetry_copy``
      - Contact with a symmetry copy: no *P*
 
+In a cryo-EM model, ``_em`` at the end (``light_v2_nodpi_em``, ``detected_geometry_em``, ``fallback_em``, ``oh_ring_em``) means
+that *P* was calibrated for cryo-EM (see :doc:`method`).
+
 With the setting ``"light": "v1"``, ``light`` and ``light_platt`` (near misses) mark the light model of xpider 0.6.
+
+
+Side chains
+-----------
+
+``remodel.json`` and ``remodel.csv`` have one entry for each examined side chain:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Key
+     - Meaning
+   * - ``present``, ``chi_change``
+     - Side-chain angles in the model, and those of the best other rotamer
+   * - ``p_present``, ``p_change``
+     - Score of the present rotamer and of the change, between 0 and 1 (``score_present`` and ``score_change`` in
+       ``remodel.csv``)
+   * - ``another_rotamer``
+     - Whether the change turns an angle by more than 60°
+   * - ``states``
+     - Every rotamer with a score of at least 0.01, with the parts of its score: log-likelihood (``ll``), rotamer library
+       (``log_prior``), contacts (``e_contact``, ``e_polar``)
+   * - ``validated``
+     - Whether the accuracy was tested for this residue type (Leu, Val, Ile, Thr, Met)
+   * - ``decision``
+     - ``rebuilt``; ``undone``: tried and taken back; ``proposed``: would be rebuilt with ``--apply``; ``listed``: score
+       between 0.80 and 0.95, or too close to another change; ``not validated``: another residue type with a score of at
+       least 0.80; ``kept``: nothing to do
+   * - ``reason``
+     - Why it was taken back or not proposed
+
+``metadata`` records the rotamer library, the parameter file, the settings, and why some side chains were not examined.
+``refinement`` compares the model before and after the changes. The score is not a probability: it is too high. The report
+gives the share that was right in the tests.
 
 
 xpider.json
@@ -174,7 +220,8 @@ Top-level keys:
    ``"detect"`` or ``"restrain"``
 ``metadata``
    Versions, settings and digest, input file and sha256, resolution, mean B-factor (``b_mean``), monomer library, parameter files and their
-   sha256, light-model status, alternative conformations
+   sha256, light-model status, alternative conformations, X-H distance the restraints are for (``hydrogen_distance``: ``xray``, or
+   ``nuclear`` for cryo-EM)
 ``summary``
    Number of contacts per category, number restrained, number with a high B-factor (``high_b``), and with
    ``--sym-contacts`` the number of contacts with symmetry copies. The last two are part of the other counts
@@ -189,6 +236,8 @@ Top-level keys:
 ``refine``
    With ``refine``: Servalcat version, settings, the number of XH-π before refinement (``start``), the results of
    each run (``arms``), and the comparison with the control
+``remodel``
+   With ``refine --remodel``: the number of side chains rebuilt, taken back and listed, and the contacts of each
 
 Main keys of a contact:
 

@@ -7,6 +7,7 @@ Commands
    xpider detect   MODEL -o DIR [options]
    xpider restrain MODEL [DATA] -o DIR [options]
    xpider refine   MODEL DATA -o DIR [options]
+   xpider remodel  MODEL DATA -o DIR [options]
 
 ``MODEL`` is an mmCIF or PDB file. ``DATA`` is an MTZ file with amplitudes or intensities and free-set flags.
 Hydrogen atoms in the input are removed and rebuilt. ``detect`` keeps the OH and SH hydrogens of the input.
@@ -16,7 +17,7 @@ xpider check
 ------------
 
 Prints the versions of xpider, Python, gemmi, numpy and XPID, and checks the monomer library, the rotamer
-tables, the light model, Servalcat and chapi. ``--monlib DIR`` checks that library. See :doc:`installation`.
+tables, the rotamer library, the light model, Servalcat and chapi. ``--monlib DIR`` checks that library. See :doc:`installation`.
 
 
 xpider detect
@@ -75,6 +76,11 @@ Runs ``restrain``, then refines the model with Servalcat using the restraints.
 
 ``--control``
    Also refine without XH-π restraints, with the same settings, and add a comparison table to the report.
+``--remodel``
+   First rebuild side chains that are in a wrong rotamer, as ``xpider remodel --apply``, then restrain and refine the new
+   model. The default is off. X-ray data only. The results of this step are in ``remodel/``. Contacts, *P* and restraints
+   all come from the new model. With ``--control``, the control starts from the new model too, so the comparison shows the
+   effect of the restraints alone.
 ``--ncycle N``
    Refinement cycles (default 10).
 ``--refine-h on|off``
@@ -84,7 +90,9 @@ Runs ``restrain``, then refines the model with Servalcat using the restraints.
    Restraint dictionary of a ligand that is not in the monomer library (for example from AceDRG). Servalcat
    stops without one. Repeat for several ligands.
 ``--halfmaps H1 H2``, ``--map MAP``, ``--resolution R``
-   Cryo-EM data instead of an MTZ file. Refinement against cryo-EM maps has not been evaluated.
+   Cryo-EM data instead of an MTZ file. Use half maps if you have them: from one map Servalcat cannot estimate the noise.
+   The model must be at the position of the map; deposited half maps sometimes have another origin. ``refine`` warns when the
+   FSCaverage of the start model is below 0.3. The restraints are experimental for cryo-EM (see :doc:`limitations`).
 ``--servalcat PATH``
    Servalcat executable (default ``$XPIDER_SERVALCAT``).
 ``--threads N``
@@ -93,8 +101,39 @@ Runs ``restrain``, then refines the model with Servalcat using the restraints.
    As for ``restrain``.
 
 
+xpider remodel
+--------------
+
+Looks for side chains in a wrong rotamer, using the diffraction data (see :doc:`method`). Without ``--apply`` it only lists
+them and changes nothing. Needs an MTZ file with amplitudes, and Servalcat.
+
+.. code-block:: sh
+
+   xpider remodel model.cif data.mtz -o remodel/
+   xpider remodel model.cif data.mtz -o remodel/ --apply --jobs 8
+
+``--apply``
+   Rebuild Leu, Val, Ile, Thr and Met side chains with a score of at least 0.95, refine the model with and without the
+   changes, take back the changes that fail, and write ``remodelled.cif``. Everything else in the model stays as it was:
+   alternative conformations, ligands, B-factors and header. Waters in the way of a new side chain are removed. The input
+   file is never changed.
+``--sidechains all|sites``
+   ``all`` (default) examines every side chain. ``sites`` examines only those of XH-π contacts and near misses, and those within
+   6 Å of them. In most proteins this is still about 90% of all side chains, so it saves little time.
+``--p P``, ``--list-p P``
+   The score needed to rebuild a side chain (default 0.95) and to list it (default 0.80). Only 0.95 was tested on fresh
+   structures; lower values rebuild more side chains wrongly.
+``--ligand``, ``--servalcat``
+   As for ``refine``.
+
+``--jobs`` sets how many omit models are refined at the same time. A model with 350 side chains took
+about 20 minutes of computing time, or 3 to 5 minutes with ``--jobs 8``.
+
+
 Options common to detect, restrain and refine
 ---------------------------------------------
+
+``remodel`` has the options below except ``--sym-contacts`` and ``--max-b``.
 
 ``-o DIR``
    Output directory. Created if needed; files in it are overwritten.
@@ -120,7 +159,7 @@ Options common to detect, restrain and refine
    JSON file that changes settings, for example ``{"weights": "W2"}``. Unknown keys stop the run. Every output
    records the full settings and a digest of them.
 ``--jobs N``
-   Processes for the conformer search, and for the light model with the setting ``"light": "v1"`` (default 4, or
+   Processes for ``remodel``, for the conformer search, and for the light model with the setting ``"light": "v1"`` (default 4, or
    fewer if the computer has fewer cores). The results do not depend on the number of processes.
 ``-v``
    Print every message of XPID and gemmi in full when it comes, the short steps, and the full traceback of an
@@ -212,5 +251,10 @@ The settings that can be changed with ``--config``, with their defaults:
 ``high_b`` (``1.5``)
    A contact is marked ``high`` in the report when the B-factor of its donor atom or ring is above this multiple of the mean
    of the model. It only changes the mark.
+``remodel`` (``false``), ``remodel_scope`` (``"all"``), ``remodel_p`` (``0.95``), ``remodel_list_p`` (``0.80``)
+   As ``refine --remodel`` and the options ``--sidechains``, ``--p`` and ``--list-p`` of ``remodel``.
+``remodel_residues`` (``["LEU", "VAL", "ILE", "THR", "MET"]``)
+   Residue types that may be rebuilt. Ser, Cys and Asp can be added, but too few of them were tested to know how often a
+   change is right.
 ``ncycle`` (``10``), ``control`` (``false``), ``conformers`` (``false``), ``sym_contacts`` (``false``), ``max_b`` (``0``), ``monlib`` (none)
    As the options ``--ncycle``, ``--control``, ``--conformers``, ``--sym-contacts``, ``--max-b`` and ``--monlib``.

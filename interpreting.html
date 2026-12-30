@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interpreting the results &mdash; xpider 0.7.1</title>
+  <title>Interpreting the results &mdash; xpider 0.7.3</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5a057da9"></script>
+      <script src="_static/documentation_options.js?v=c98573da"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/xpider.js?v=6d385923"></script>
@@ -169,8 +169,8 @@ contacts have a donor atom or a ring above 1.5 times the mean B-factor of their 
 </tbody>
 </table>
 <p>Near misses show no such loss: 20% are present above 1.5 and 17% below.</p>
-<p><em>P</em> of C-H and N-H donors in X-ray models already includes the B-factors, so do not lower it again. <em>P</em> of OH and SH
-donors and of cryo-EM models does not include them: there a contact marked <code class="docutils literal notranslate"><span class="pre">high</span></code> is less certain than its <em>P</em> says.
+<p><em>P</em> of C-H and N-H donors already includes the B-factors, so do not lower it again. <em>P</em> of OH and SH donors does not
+include them: there a contact marked <code class="docutils literal notranslate"><span class="pre">high</span></code> is less certain than its <em>P</em> says.
 Look at the density of a marked contact before you rely on it, above all if it is <code class="docutils literal notranslate"><span class="pre">good</span></code> and no other sign points to it.</p>
 </section>
 <section id="hints">
@@ -178,6 +178,15 @@ Look at the density of a marked contact before you rely on it, above all if it i
 <p>Suspect side chains, polar-network flips and conformer candidates (<code class="docutils literal notranslate"><span class="pre">--conformers</span></code>) are hints. xpider never
 applies them. Check each one against the map. The alternative models written by <code class="docutils literal notranslate"><span class="pre">--conformers</span></code> with data are
 meant for inspection in Coot.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xpider</span> <span class="pre">remodel</span></code> judges side chains from the diffraction data instead, and can rebuild some of them. In its report:</p>
+<ul class="simple">
+<li><p><strong>Rebuilt</strong> side chains: check each one in the map. About 1 in 4 is not confirmed by a structure at higher resolution
+(74% right when unclear cases are counted, 94% when they are not).</p></li>
+<li><p><strong>Listed</strong> side chains, score 0.80 to 0.95: the proposed rotamer was right for about 5 to 8 of 10 in the tests. Look at both
+rotamers in the map. An XH-π contact of such a side chain depends on its rotamer. That does not make the contact wrong: in the
+tests 88% of the contacts of doubtful side chains were real.</p></li>
+<li><p>A side chain that is not listed can still be wrong. About two thirds of the wrong ones are not found.</p></li>
+</ul>
 </section>
 </section>
 

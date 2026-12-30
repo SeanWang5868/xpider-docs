@@ -84,8 +84,8 @@ contacts have a donor atom or a ring above 1.5 times the mean B-factor of their 
 
 Near misses show no such loss: 20% are present above 1.5 and 17% below.
 
-*P* of C-H and N-H donors in X-ray models already includes the B-factors, so do not lower it again. *P* of OH and SH
-donors and of cryo-EM models does not include them: there a contact marked ``high`` is less certain than its *P* says.
+*P* of C-H and N-H donors already includes the B-factors, so do not lower it again. *P* of OH and SH donors does not
+include them: there a contact marked ``high`` is less certain than its *P* says.
 Look at the density of a marked contact before you rely on it, above all if it is ``good`` and no other sign points to it.
 
 
@@ -95,3 +95,12 @@ Hints
 Suspect side chains, polar-network flips and conformer candidates (``--conformers``) are hints. xpider never
 applies them. Check each one against the map. The alternative models written by ``--conformers`` with data are
 meant for inspection in Coot.
+
+``xpider remodel`` judges side chains from the diffraction data instead, and can rebuild some of them. In its report:
+
+- **Rebuilt** side chains: check each one in the map. About 1 in 4 is not confirmed by a structure at higher resolution
+  (74% right when unclear cases are counted, 94% when they are not).
+- **Listed** side chains, score 0.80 to 0.95: the proposed rotamer was right for about 5 to 8 of 10 in the tests. Look at both
+  rotamers in the map. An XH-π contact of such a side chain depends on its rotamer. That does not make the contact wrong: in the
+  tests 88% of the contacts of doubtful side chains were real.
+- A side chain that is not listed can still be wrong. About two thirds of the wrong ones are not found.
