@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; xpider 0.7.3</title>
+  <title>Commands &mdash; xpider 0.7.4</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=c98573da"></script>
+      <script src="_static/documentation_options.js?v=020ce317"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/xpider.js?v=6d385923"></script>
@@ -101,7 +101,8 @@ xpider refine   MODEL DATA -o DIR [options]
 xpider remodel  MODEL DATA -o DIR [options]
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">MODEL</span></code> is an mmCIF or PDB file. <code class="docutils literal notranslate"><span class="pre">DATA</span></code> is an MTZ file with amplitudes or intensities and free-set flags.
+<p><code class="docutils literal notranslate"><span class="pre">MODEL</span></code> is an mmCIF or PDB file. <code class="docutils literal notranslate"><span class="pre">DATA</span></code> is an MTZ file or a structure-factor mmCIF file from
+the PDB (<code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code>), with amplitudes or intensities and free-set flags. Of an mmCIF file the first data block is used.
 Hydrogen atoms in the input are removed and rebuilt. <code class="docutils literal notranslate"><span class="pre">detect</span></code> keeps the OH and SH hydrogens of the input.</p>
 <section id="xpider-check">
 <h2>xpider check<a class="headerlink" href="#xpider-check" title="Link to this heading"></a></h2>
@@ -187,7 +188,7 @@ FSCaverage of the start model is below 0.3. The restraints are experimental for 
 <section id="xpider-remodel">
 <h2>xpider remodel<a class="headerlink" href="#xpider-remodel" title="Link to this heading"></a></h2>
 <p>Looks for side chains in a wrong rotamer, using the diffraction data (see <a class="reference internal" href="method.html"><span class="doc">Method</span></a>). Without <code class="docutils literal notranslate"><span class="pre">--apply</span></code> it only lists
-them and changes nothing. Needs an MTZ file with amplitudes, and Servalcat.</p>
+them and changes nothing. Needs data with amplitudes (intensities alone are not enough), and Servalcat.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>xpider<span class="w"> </span>remodel<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>remodel/
 xpider<span class="w"> </span>remodel<span class="w"> </span>model.cif<span class="w"> </span>data.mtz<span class="w"> </span>-o<span class="w"> </span>remodel/<span class="w"> </span>--apply<span class="w"> </span>--jobs<span class="w"> </span><span class="m">8</span>
 </pre></div>

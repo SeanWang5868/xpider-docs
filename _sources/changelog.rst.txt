@@ -6,6 +6,16 @@ Click a version series to see its versions.
 0.7
 ---
 
+0.7.4
+~~~~~
+
+- ``remodel``, ``refine --remodel`` and ``--conformers`` also read structure-factor mmCIF files (``-sf.cif``), as ``refine``
+  does. Before, they stopped with "Not an MTZ file".
+- ``remodel`` no longer stops at systematic absences without a free flag, which many PDB files list. They are left out, as in
+  Servalcat.
+- The side-chain step needs much less memory for large crystals, and it stops with a message when the computer runs out of
+  memory. Before, it could wait forever. Scores do not change.
+
 0.7.3
 ~~~~~
 

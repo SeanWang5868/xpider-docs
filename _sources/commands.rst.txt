@@ -9,7 +9,8 @@ Commands
    xpider refine   MODEL DATA -o DIR [options]
    xpider remodel  MODEL DATA -o DIR [options]
 
-``MODEL`` is an mmCIF or PDB file. ``DATA`` is an MTZ file with amplitudes or intensities and free-set flags.
+``MODEL`` is an mmCIF or PDB file. ``DATA`` is an MTZ file or a structure-factor mmCIF file from
+the PDB (``-sf.cif``), with amplitudes or intensities and free-set flags. Of an mmCIF file the first data block is used.
 Hydrogen atoms in the input are removed and rebuilt. ``detect`` keeps the OH and SH hydrogens of the input.
 
 
@@ -105,7 +106,7 @@ xpider remodel
 --------------
 
 Looks for side chains in a wrong rotamer, using the diffraction data (see :doc:`method`). Without ``--apply`` it only lists
-them and changes nothing. Needs an MTZ file with amplitudes, and Servalcat.
+them and changes nothing. Needs data with amplitudes (intensities alone are not enough), and Servalcat.
 
 .. code-block:: sh
 
