@@ -1,8 +1,13 @@
 Changelog
 =========
 
-0.7.1 (in development)
-----------------------
+Click a version series to see its versions.
+
+0.7
+---
+
+0.7.1
+~~~~~
 
 - New option ``--monlib DIR`` for all commands: the monomer library to use, instead of ``$CLIBD_MON`` or the one of CCP4. XPID,
   the hydrogen atoms, Servalcat and chapi all use it. With it, ``detect`` runs without CCP4.
@@ -19,9 +24,14 @@ Changelog
 - New option ``--max-b B`` for ``detect``, ``restrain`` and ``refine``: leave out contacts with a donor or ring atom above this
   B-factor (Å²), as in XPID. The default is no limit.
 - A wrong setting or settings file now gives a one-line error instead of a traceback.
+- **The files of the two refinements have different names.** ``refine_xhpi/`` now holds ``refined_xhpi.mmcif``,
+  ``refined_xhpi.mtz`` and so on, and ``refine_control/`` holds ``refined_control.mmcif``, ``refined_control.mtz`` and so on.
+  The logs are ``servalcat_xhpi.log`` and ``servalcat_control.log``. Before, both folders had a ``refined.mmcif`` and a
+  ``servalcat.log``. Scripts that read these files need the new names.
+- Handbook: the changelog is grouped by version series; click a series to see its versions.
 
 0.7.0
------
+~~~~~
 
 - **P no longer needs perturbed copies of the model.** The new light model takes the geometry of the contact itself and
   its distance from the detection limits, relative to the coordinate error. ``restrain`` takes 6 s instead of 39 s
@@ -44,8 +54,11 @@ Changelog
 - Handbook: results of the acceptance tests, and corrections on Asn/Gln/His flips (never applied to ``model_H.cif``),
   contacts between symmetry copies (not searched) and the development set (not used yet).
 
+0.6
+---
+
 0.6.5
------
+~~~~~
 
 - New screen output: numbered sections, progress of long steps on a terminal (perturbed models, refinement cycle
   and Rfree), and a table of Rwork, Rfree and the number of XH-pi before and after refinement. Short steps are only
@@ -57,7 +70,7 @@ Changelog
 - The monomer library is selected before the light model runs, so that both always use the same one.
 
 0.6.4
------
+~~~~~
 
 - Contacts with a ring that has alternative conformations are now restrained. ``restrain``, ``refine`` and ``detect`` reported
   them as ``unrestrainable`` (atoms not found), because the ring atoms of all conformations were counted together.
@@ -68,7 +81,7 @@ Changelog
   measured for all of them.
 
 0.6.3
------
+~~~~~
 
 - The polar-network search is about six times faster on large models: distance searches look only at nearby
   atoms, rings and groups. For alternative conformations only the groups that depend on them are searched
@@ -77,7 +90,7 @@ Changelog
   has no rotamer percentile.
 
 0.6.2
------
+~~~~~
 
 - Warnings, including those of XPID and gemmi, are printed under the step that raised them, one line each;
   repeated warnings are printed once and counted. Warnings of the light model's worker processes are left out.
@@ -85,7 +98,7 @@ Changelog
 - Handbook: the dictionary intervals per donor class and ring type, and how to read the categories.
 
 0.6.1
------
+~~~~~
 
 - ``detect`` runs only the XPID detection, with hydrogens from the monomer library, and the comparison with
   the dictionary. It no longer runs the near-miss search, the polar network or the light model; 5FJJ (30,000
@@ -97,8 +110,8 @@ Changelog
 - ``refine`` reports failed Servalcat runs and exits with status 1. Paths of data and ligand files may be
   relative.
 
-0.6.0 (in development)
-----------------------
+0.6.0
+~~~~~
 
 First release as xpider. Earlier versions were developed under the name xhpi-rescue.
 

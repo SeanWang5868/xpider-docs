@@ -148,7 +148,8 @@ With ``--control``, the report ends with a comparison of the two runs:
    | restrained sites detected             | 31      | 33               |
    | severe clashes at restrained residues | 0       | 0                |
 
-The refined models are ``refine/refine_xhpi/refined.mmcif`` and ``refine/refine_control/refined.mmcif``.
+The refined models are ``refine/refine_xhpi/refined_xhpi.mmcif`` (with the restraints) and
+``refine/refine_control/refined_control.mmcif`` (without them).
 Here Rfree dropped by 0.0002. Do not expect more than this: on the training set the mean change in Rfree was
 close to zero (see :doc:`validation`). More detected XH-π interactions after refinement are expected from the
 restraints and do not show that they are right; see :doc:`interpreting`.

@@ -41,7 +41,10 @@ Output files
      - Intermediate results of the search and of the light model
    * - ``refine_xhpi/``, ``refine_control/``
      - refine
-     - Servalcat runs with the restraints, and without them (``--control``)
+     - Servalcat runs with the restraints, and without them (``--control``). The file names say which run they are from:
+       ``refined_xhpi.mmcif`` and ``refined_control.mmcif`` are the refined models, ``refined_xhpi.mtz`` and
+       ``refined_control.mtz`` the maps (cryo-EM: ``..._maps.mtz`` and ``.mrc`` files), ``servalcat_xhpi.log`` and
+       ``servalcat_control.log`` the logs
    * - ``alternatives/``
      - ``--conformers`` with data
      - Omit maps and alternative models

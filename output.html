@@ -6,18 +6,19 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output files &mdash; xpider 0.7.1.dev0</title>
+  <title>Output files &mdash; xpider 0.7.1</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
+      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=d8c7c1c9"></script>
+      <script src="_static/documentation_options.js?v=5a057da9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/xpider.js?v=6d385923"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -146,7 +147,10 @@ Asn/Gln/His flips are not applied</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code></p></td>
 <td><p>refine</p></td>
-<td><p>Servalcat runs with the restraints, and without them (<code class="docutils literal notranslate"><span class="pre">--control</span></code>)</p></td>
+<td><p>Servalcat runs with the restraints, and without them (<code class="docutils literal notranslate"><span class="pre">--control</span></code>). The file names say which run they are from:
+<code class="docutils literal notranslate"><span class="pre">refined_xhpi.mmcif</span></code> and <code class="docutils literal notranslate"><span class="pre">refined_control.mmcif</span></code> are the refined models, <code class="docutils literal notranslate"><span class="pre">refined_xhpi.mtz</span></code> and
+<code class="docutils literal notranslate"><span class="pre">refined_control.mtz</span></code> the maps (cryo-EM: <code class="docutils literal notranslate"><span class="pre">..._maps.mtz</span></code> and <code class="docutils literal notranslate"><span class="pre">.mrc</span></code> files), <code class="docutils literal notranslate"><span class="pre">servalcat_xhpi.log</span></code> and
+<code class="docutils literal notranslate"><span class="pre">servalcat_control.log</span></code> the logs</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alternatives/</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--conformers</span></code> with data</p></td>

@@ -6,18 +6,19 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog &mdash; xpider 0.7.1.dev0</title>
+  <title>Changelog &mdash; xpider 0.7.1</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=e5df1151" />
+      <link rel="stylesheet" type="text/css" href="_static/xpider.css?v=125c6d5e" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=d8c7c1c9"></script>
+      <script src="_static/documentation_options.js?v=5a057da9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/xpider.js?v=6d385923"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -55,14 +56,8 @@
 <li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#in-development">0.7.1 (in development)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id1">0.7.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id2">0.6.5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id3">0.6.4</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id4">0.6.3</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id5">0.6.2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id6">0.6.1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id7">0.6.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">0.7</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">0.6</a></li>
 </ul>
 </li>
 </ul>
@@ -92,8 +87,11 @@
              
   <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading"></a></h1>
-<section id="in-development">
-<h2>0.7.1 (in development)<a class="headerlink" href="#in-development" title="Link to this heading"></a></h2>
+<p>Click a version series to see its versions.</p>
+<section id="id1">
+<details class="series"><summary><h2>0.7<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<span class="versions">0.7.0 to 0.7.1</span></summary><section id="id2">
+<h3>0.7.1<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>New option <code class="docutils literal notranslate"><span class="pre">--monlib</span> <span class="pre">DIR</span></code> for all commands: the monomer library to use, instead of <code class="docutils literal notranslate"><span class="pre">$CLIBD_MON</span></code> or the one of CCP4. XPID,
 the hydrogen atoms, Servalcat and chapi all use it. With it, <code class="docutils literal notranslate"><span class="pre">detect</span></code> runs without CCP4.</p></li>
@@ -110,10 +108,15 @@ restraints do not change.</p></li>
 <li><p>New option <code class="docutils literal notranslate"><span class="pre">--max-b</span> <span class="pre">B</span></code> for <code class="docutils literal notranslate"><span class="pre">detect</span></code>, <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code>: leave out contacts with a donor or ring atom above this
 B-factor (Å²), as in XPID. The default is no limit.</p></li>
 <li><p>A wrong setting or settings file now gives a one-line error instead of a traceback.</p></li>
+<li><p><strong>The files of the two refinements have different names.</strong> <code class="docutils literal notranslate"><span class="pre">refine_xhpi/</span></code> now holds <code class="docutils literal notranslate"><span class="pre">refined_xhpi.mmcif</span></code>,
+<code class="docutils literal notranslate"><span class="pre">refined_xhpi.mtz</span></code> and so on, and <code class="docutils literal notranslate"><span class="pre">refine_control/</span></code> holds <code class="docutils literal notranslate"><span class="pre">refined_control.mmcif</span></code>, <code class="docutils literal notranslate"><span class="pre">refined_control.mtz</span></code> and so on.
+The logs are <code class="docutils literal notranslate"><span class="pre">servalcat_xhpi.log</span></code> and <code class="docutils literal notranslate"><span class="pre">servalcat_control.log</span></code>. Before, both folders had a <code class="docutils literal notranslate"><span class="pre">refined.mmcif</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">servalcat.log</span></code>. Scripts that read these files need the new names.</p></li>
+<li><p>Handbook: the changelog is grouped by version series; click a series to see its versions.</p></li>
 </ul>
 </section>
-<section id="id1">
-<h2>0.7.0<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>0.7.0<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong>P no longer needs perturbed copies of the model.</strong> The new light model takes the geometry of the contact itself and
 its distance from the detection limits, relative to the coordinate error. <code class="docutils literal notranslate"><span class="pre">restrain</span></code> takes 6 s instead of 39 s
@@ -137,8 +140,11 @@ values were right.</p></li>
 contacts between symmetry copies (not searched) and the development set (not used yet).</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>0.6.5<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+</details></section>
+<section id="id4">
+<details class="series"><summary><h2>0.6<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<span class="versions">0.6.0 to 0.6.5</span></summary><section id="id5">
+<h3>0.6.5<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>New screen output: numbered sections, progress of long steps on a terminal (perturbed models, refinement cycle
 and Rfree), and a table of Rwork, Rfree and the number of XH-pi before and after refinement. Short steps are only
@@ -150,8 +156,8 @@ Rfree.</p></li>
 <li><p>The monomer library is selected before the light model runs, so that both always use the same one.</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>0.6.4<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3>0.6.4<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Contacts with a ring that has alternative conformations are now restrained. <code class="docutils literal notranslate"><span class="pre">restrain</span></code>, <code class="docutils literal notranslate"><span class="pre">refine</span></code> and <code class="docutils literal notranslate"><span class="pre">detect</span></code> reported
 them as <code class="docutils literal notranslate"><span class="pre">unrestrainable</span></code> (atoms not found), because the ring atoms of all conformations were counted together.
@@ -162,8 +168,8 @@ each has its own entry in <code class="docutils literal notranslate"><span class
 measured for all of them.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>0.6.3<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3>0.6.3<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>The polar-network search is about six times faster on large models: distance searches look only at nearby
 atoms, rings and groups. For alternative conformations only the groups that depend on them are searched
@@ -172,8 +178,8 @@ again, instead of the whole network. The results are unchanged.</p></li>
 has no rotamer percentile.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h2>0.6.2<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id8">
+<h3>0.6.2<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Warnings, including those of XPID and gemmi, are printed under the step that raised them, one line each;
 repeated warnings are printed once and counted. Warnings of the light model’s worker processes are left out.
@@ -181,8 +187,8 @@ Errors leave their traceback in <code class="docutils literal notranslate"><span
 <li><p>Handbook: the dictionary intervals per donor class and ring type, and how to read the categories.</p></li>
 </ul>
 </section>
-<section id="id6">
-<h2>0.6.1<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3>0.6.1<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">detect</span></code> runs only the XPID detection, with hydrogens from the monomer library, and the comparison with
 the dictionary. It no longer runs the near-miss search, the polar network or the light model; 5FJJ (30,000
@@ -195,8 +201,8 @@ go to the log (<code class="docutils literal notranslate"><span class="pre">-v</
 relative.</p></li>
 </ul>
 </section>
-<section id="id7">
-<h2>0.6.0 (in development)<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id10">
+<h3>0.6.0<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <p>First release as xpider. Earlier versions were developed under the name xhpi-rescue.</p>
 <ul class="simple">
 <li><p>Commands <code class="docutils literal notranslate"><span class="pre">check</span></code>, <code class="docutils literal notranslate"><span class="pre">detect</span></code>, <code class="docutils literal notranslate"><span class="pre">restrain</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span></code>.</p></li>
@@ -209,6 +215,7 @@ hydrogen.</p></li>
 residue and ring.</p></li>
 </ul>
 </section>
+</details></section>
 </section>
 
 

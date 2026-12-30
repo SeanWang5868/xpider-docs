@@ -4,3 +4,10 @@
 .wy-side-nav-search > div.version { color: #5b6770; }
 .wy-side-nav-search input[type="text"] { border-color: #0083C6; }
 a { color: #0083C6; }
+/* changelog: version series that open on a click */
+details.series { border-top: 1px solid #d5dde2; padding: 12px 0; }
+details.series > summary { cursor: pointer; }
+details.series > summary h2 { display: inline-block; margin: 0 12px 0 4px; }
+details.series > summary .versions { color: #5b6770; }
+details.series[open] > summary { margin-bottom: 16px; }
+#changelog { margin-bottom: 24px; }
